@@ -1,362 +1,110 @@
-﻿src
-+-- app
-|   +-- (app)
-|   |   +-- (shell)
-|   |   |   +-- (padded)
-|   |   |   |   +-- activities
-|   |   |   |   |   \-- page.tsx
-|   |   |   |   +-- goals
-|   |   |   |   |   +-- [id]
-|   |   |   |   |   |   \-- page.tsx
-|   |   |   |   |   +-- loading.tsx
-|   |   |   |   |   \-- page.tsx
-|   |   |   |   +-- notes
-|   |   |   |   |   \-- page.tsx
-|   |   |   |   +-- planner
-|   |   |   |   |   \-- page.tsx
-|   |   |   |   +-- profile
-|   |   |   |   |   \-- page.tsx
-|   |   |   |   +-- subscription
-|   |   |   |   |   \-- page.tsx
-|   |   |   |   +-- layout.tsx
-|   |   |   |   \-- loading.tsx
-|   |   |   +-- dashboard
-|   |   |   |   +-- layout.tsx
-|   |   |   |   \-- page.tsx
-|   |   |   +-- layout.tsx
-|   |   |   \-- loading.tsx
-|   |   +-- ai-assistant
-|   |   |   +-- [conversationId]
-|   |   |   |   \-- page.tsx
-|   |   |   +-- loading.tsx
-|   |   |   \-- page.tsx
-|   |   +-- check-in
-|   |   |   +-- history
-|   |   |   |   +-- loading.tsx
-|   |   |   |   \-- page.tsx
-|   |   |   +-- loading.tsx
-|   |   |   \-- page.tsx
-|   |   +-- countdown
-|   |   |   \-- page.tsx
-|   |   +-- debates
-|   |   |   +-- [debateId]
-|   |   |   |   \-- page.tsx
-|   |   |   +-- loading.tsx
-|   |   |   \-- page.tsx
-|   |   +-- onboarding
-|   |   |   \-- page.tsx
-|   |   +-- qna
-|   |   |   +-- session
-|   |   |   |   \-- page.tsx
-|   |   |   \-- page.tsx
-|   |   +-- subscription
-|   |   |   \-- plan
-|   |   |       \-- page.tsx
-|   |   +-- wrapped
-|   |   |   \-- page.tsx
-|   |   +-- layout.tsx
-|   |   \-- loading.tsx
-|   +-- (auth)
-|   |   +-- login
-|   |   |   \-- page.tsx
-|   |   +-- register
-|   |   |   \-- page.tsx
-|   |   \-- loading.tsx
-|   +-- auth
-|   |   \-- callback
-|   |       \-- route.ts
-|   +-- dev
-|   |   \-- overlay-preview
-|   |       \-- page.tsx
-|   +-- favicon.ico
-|   +-- globals.css
-|   +-- icon.svg
-|   +-- layout.tsx
-|   +-- loading.tsx
-|   \-- page.tsx
-+-- assets
-|   +-- ai-persona
-|   |   +-- formal-ai.png
-|   |   +-- lebay-ai.png
-|   |   +-- lebay-ai-2.png
-|   |   +-- lembut-ai.png
-|   |   \-- nyeletuk-ai.png
-|   +-- emoticon
-|   |   +-- happy-emot.png
-|   |   +-- happy-emot-2.png
-|   |   +-- happy-emot-3.png
-|   |   +-- happy-fluffy.webp
-|   |   +-- happy-fluffy-2.webp
-|   |   +-- happy-fluffy-3.webp
-|   |   +-- neutral-emot.png
-|   |   +-- neutral-fluffy.png
-|   |   +-- neutral-fluffy.webp
-|   |   +-- neutral-fluffy-2.webp
-|   |   +-- neutral-fluffy-3.webp
-|   |   +-- sad-emot.png
-|   |   +-- sad-fluffy.png
-|   |   +-- sad-fluffy.webp
-|   |   +-- sad-fluffy-2.webp
-|   |   +-- sad-fluffy-3.webp
-|   |   +-- stressed-emot.png
-|   |   +-- stressed-emot-2.png
-|   |   +-- stressed-emot-3.png
-|   |   +-- stressed-fluffy.png
-|   |   +-- stressed-fluffy.webp
-|   |   +-- stressed-fluffy-2.webp
-|   |   +-- stressed-fluffy-3.webp
-|   |   +-- tired-emot.png
-|   |   +-- tired-emot-2.png
-|   |   +-- tired-emot-3.png
-|   |   +-- tired-fluffy.png
-|   |   +-- tired-fluffy.webp
-|   |   +-- tired-fluffy-2.webp
-|   |   \-- tired-fluffy-3.webp
-|   +-- landingpage
-|   |   +-- hero-bg-mobile.png
-|   |   +-- hero-bg-mobile-2.png
-|   |   +-- hero-desktop.png
-|   |   +-- hero-desktop-1.png
-|   |   +-- hero-desktop-2.png
-|   |   +-- hero-mobile.png
-|   |   +-- hero-mobile-1.png
-|   |   +-- hero-mobile-1-2.png
-|   |   +-- hero-mobile-2.png
-|   |   \-- hero-mobile-2-2.png
-|   +-- waiting
-|   |   \-- waiting-couple.png
-|   +-- DUONEAR-logo.png
-|   +-- DUONEAR-logo2.png
-|   +-- DUONEAR-logo3.png
-|   +-- logo.png
-|   \-- logo-white.png
-+-- components
-|   +-- layout
-|   |   +-- header.tsx
-|   |   \-- header-without-shell.tsx
-|   \-- ui
-|       +-- dark-card-shell.tsx
-|       +-- love-wave.tsx
-|       +-- studio-backdrop.tsx
-|       \-- studio-backdrop-debate.tsx
-+-- constants
-+-- features
-|   +-- activities
-|   |   +-- components
-|   |   |   \-- activity-feed.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   \-- types.ts
-|   +-- ai-assistant
-|   |   +-- components
-|   |   |   +-- ai-sidebar.tsx
-|   |   |   +-- chat-input.tsx
-|   |   |   +-- conversation-history.tsx
-|   |   |   +-- message-bubble.tsx
-|   |   |   \-- pending-message.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   \-- types.ts
-|   +-- auth
-|   |   +-- components
-|   |   |   +-- login-form.tsx
-|   |   |   \-- register-form.tsx
-|   |   +-- api.ts
-|   |   \-- schemas.ts
-|   +-- checkins
-|   |   +-- components
-|   |   |   +-- checkin-card.tsx
-|   |   |   +-- checkin-form.tsx
-|   |   |   +-- checkin-history-modal.tsx
-|   |   |   +-- checkin-history-skeleton.tsx
-|   |   |   +-- checkin-skeleton.tsx
-|   |   |   +-- mood-selector.tsx
-|   |   |   \-- slider-section.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- schemas.ts
-|   |   +-- types.ts
-|   |   \-- use-checkin-realtime.ts
-|   +-- countdown
-|   |   +-- components
-|   |   |   +-- countdown-card.tsx
-|   |   |   +-- countdown-list.tsx
-|   |   |   +-- countdown-share-card.tsx
-|   |   |   +-- create-countdown-form.tsx
-|   |   |   \-- share-button.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- types.ts
-|   |   \-- utils.ts
-|   +-- dashboard
-|   |   \-- components
-|   |       +-- dashboard-shell.tsx
-|   |       +-- dashboard-skeleton.tsx
-|   |       +-- goal-list-summary.tsx
-|   |       +-- latest-debate-card.tsx
-|   |       +-- latest-qna-card.tsx
-|   |       +-- mobile-bottom-nav.tsx
-|   |       +-- mobile-more-sheet.tsx
-|   |       +-- partner-checkin-card.tsx
-|   |       +-- planner-summary-card.tsx
-|   |       +-- relationship-card.tsx
-|   |       +-- relationship-header.tsx
-|   |       +-- relationship-summary.tsx
-|   |       +-- sidebar.tsx
-|   |       +-- sidebar-desktop.tsx
-|   |       +-- sidebar-nav.tsx
-|   |       \-- waiting-for-partner.tsx
-|   +-- debates
-|   |   +-- components
-|   |   |   +-- ai-memory-pocket.tsx
-|   |   |   +-- ai-response-overlay.tsx
-|   |   |   +-- ai-typing-indicator.tsx
-|   |   |   +-- create-debate-modal.tsx
-|   |   |   +-- date-separator.tsx
-|   |   |   +-- debate-composer.tsx
-|   |   |   +-- debate-intro.tsx
-|   |   |   +-- debate-list.tsx
-|   |   |   +-- debate-message-bubble.tsx
-|   |   |   \-- debate-room.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   \-- types.ts
-|   +-- goals
-|   |   +-- components
-|   |   |   +-- checklist.tsx
-|   |   |   +-- create-goal-form-modal.tsx
-|   |   |   +-- edit-goal-form.tsx
-|   |   |   +-- empty-goals.tsx
-|   |   |   +-- goal-card.tsx
-|   |   |   +-- goal-detail.tsx
-|   |   |   +-- goal-list.tsx
-|   |   |   +-- goal-skeleton.tsx
-|   |   |   \-- total-savings-card.tsx
-|   |   +-- api.ts
-|   |   +-- checklist-api.ts
-|   |   +-- checklist-queries.ts
-|   |   +-- queries.ts
-|   |   +-- schemas.ts
-|   |   \-- types.ts
-|   +-- notes
-|   |   +-- components
-|   |   |   +-- note-board.tsx
-|   |   |   \-- note-card.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- schemas.ts
-|   |   +-- types.ts
-|   |   \-- utils.ts
-|   +-- notifications
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   \-- types.ts
-|   +-- planner
-|   |   +-- components
-|   |   |   +-- create-event-form-modal.tsx
-|   |   |   +-- event-calendar.tsx
-|   |   |   +-- event-card.tsx
-|   |   |   +-- event-list.tsx
-|   |   |   +-- event-timeline.tsx
-|   |   |   \-- planner-skeleton.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- schemas.ts
-|   |   +-- types.ts
-|   |   \-- use-planner-realtime.ts
-|   +-- profiles
-|   |   +-- components
-|   |   |   +-- profile-form.tsx
-|   |   |   \-- profile-skeleton.tsx
-|   |   +-- api.ts
-|   |   \-- queries.ts
-|   +-- qna
-|   |   +-- components
-|   |   |   +-- answer-input.tsx
-|   |   |   +-- category-picker.tsx
-|   |   |   +-- qna-history.tsx
-|   |   |   +-- qna-reveal.tsx
-|   |   |   \-- question-card.tsx
-|   |   +-- api.ts
-|   |   +-- category-info.ts
-|   |   +-- queries.ts
-|   |   +-- types.ts
-|   |   \-- use-qna-realtime.ts
-|   +-- relationship
-|   |   +-- components
-|   |   |   +-- create-relationship-form.tsx
-|   |   |   +-- delete-relationship-section.tsx
-|   |   |   +-- join-relationship-form.tsx
-|   |   |   +-- relationship-form.tsx
-|   |   |   \-- relationship-onboarding.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- schemas.ts
-|   |   \-- types.ts
-|   +-- savings
-|   |   +-- components
-|   |   |   +-- create-saving-form.tsx
-|   |   |   +-- savings-history.tsx
-|   |   |   \-- savings-progress.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- schemas.ts
-|   |   +-- types.ts
-|   |   \-- use-savings-realtime.ts
-|   +-- screen-time
-|   |   +-- components
-|   |   |   +-- icon-customizer.tsx
-|   |   |   +-- icon-customizer-section.tsx
-|   |   |   +-- screen-time-tracker.tsx
-|   |   |   \-- tier-icon.tsx
-|   |   +-- api.ts
-|   |   +-- icon-themes.ts
-|   |   +-- queries.ts
-|   |   +-- tiers.ts
-|   |   +-- types.ts
-|   |   \-- use-icon-style.ts
-|   +-- share-template
-|   |   +-- components
-|   |   |   \-- template-picker.tsx
-|   |   +-- api.ts
-|   |   +-- presets.ts
-|   |   +-- queries.ts
-|   |   +-- types.ts
-|   |   \-- utils.ts
-|   +-- subscription
-|   |   +-- components
-|   |   |   +-- expiry-warning-modal.tsx
-|   |   |   +-- plan-badge.tsx
-|   |   |   \-- trial-active-modal.tsx
-|   |   +-- api.ts
-|   |   +-- queries.ts
-|   |   +-- types.ts
-|   |   \-- utils.ts
-|   \-- wrapped
-|       +-- components
-|       |   +-- templates
-|       |   |   +-- wrapped-card-bloom.tsx
-|       |   |   +-- wrapped-card-bold.tsx
-|       |   |   +-- wrapped-card-minimal.tsx
-|       |   |   +-- wrapped-card-night.tsx
-|       |   |   +-- wrapped-card-noir.tsx
-|       |   |   \-- wrapped-card-soft.tsx
-|       |   +-- wrapped-card.tsx
-|       |   +-- wrapped-card-switcher.tsx
-|       |   +-- wrapped-generator.tsx
-|       |   \-- wrapped-preference-picker.tsx
-|       +-- api.ts
-|       +-- queries.ts
-|       +-- template-registry.ts
-|       +-- types.ts
-|       \-- utils.ts
-+-- lib
-|   +-- supabase
-|   |   +-- client.ts
-|   |   \-- server.ts
-|   \-- utils.ts
-+-- providers
-|   \-- query-provider.tsx
-+-- schemas
-+-- types
-\-- proxy.ts
+﻿.github
+messages
+public
+src
+supabase
+.github\workflows
+src\app
+src\assets
+src\components
+src\constants
+src\features
+src\i18n
+src\lib
+src\providers
+src\schemas
+src\types
+src\app\(app)
+src\app\(auth)
+src\app\api
+src\app\auth
+src\app\dev
+src\app\(app)\(shell)
+src\app\(app)\ai-assistant
+src\app\(app)\check-in
+src\app\(app)\countdown
+src\app\(app)\debates
+src\app\(app)\draw-guess
+src\app\(app)\onboarding
+src\app\(app)\qna
+src\app\(app)\subscription
+src\app\(app)\wrapped
+src\app\(app)\(shell)\(padded)
+src\app\(app)\(shell)\dashboard
+src\app\(app)\(shell)\(padded)\activities
+src\app\(app)\(shell)\(padded)\goals
+src\app\(app)\(shell)\(padded)\notes
+src\app\(app)\(shell)\(padded)\planner
+src\app\(app)\(shell)\(padded)\profile
+src\app\(app)\(shell)\(padded)\subscription
+src\app\(app)\(shell)\(padded)\goals\[id]
+src\app\(app)\ai-assistant\[conversationId]
+src\app\(app)\check-in\history
+src\app\(app)\debates\[debateId]
+src\app\(app)\qna\session
+src\app\(app)\subscription\plan
+src\app\(auth)\login
+src\app\(auth)\register
+src\app\api\payments
+src\app\api\webhooks
+src\app\api\payments\create
+src\app\api\payments\[orderId]
+src\app\api\payments\[orderId]\status
+src\app\api\webhooks\mayar
+src\app\auth\callback
+src\app\dev\overlay-preview
+src\assets\ai-persona
+src\assets\emoticon
+src\assets\landingpage
+src\assets\waiting
+src\components\layout
+src\components\ui
+src\features\activities
+src\features\ai-assistant
+src\features\auth
+src\features\checkins
+src\features\countdown
+src\features\dashboard
+src\features\debates
+src\features\draw-guess
+src\features\goals
+src\features\notes
+src\features\notifications
+src\features\payments
+src\features\planner
+src\features\profiles
+src\features\qna
+src\features\relationship
+src\features\savings
+src\features\screen-time
+src\features\share-template
+src\features\subscription
+src\features\wrapped
+src\features\activities\components
+src\features\ai-assistant\components
+src\features\auth\components
+src\features\checkins\components
+src\features\countdown\components
+src\features\dashboard\components
+src\features\debates\components
+src\features\draw-guess\components
+src\features\goals\components
+src\features\notes\components
+src\features\payments\components
+src\features\planner\components
+src\features\profiles\components
+src\features\qna\components
+src\features\relationship\components
+src\features\savings\components
+src\features\screen-time\components
+src\features\share-template\components
+src\features\subscription\components
+src\features\wrapped\components
+src\features\wrapped\components\templates
+src\lib\mayar
+src\lib\payments
+src\lib\supabase
+supabase\.temp
+supabase\functions
+supabase\functions\ai-assistant-chat
+supabase\functions\analyze-debate
