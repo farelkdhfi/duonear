@@ -143,13 +143,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Jalankan middleware di semua path KECUALI:
-     * - _next/static (file statis)
-     * - _next/image (optimasi gambar)
-     * - favicon.ico
-     * - file dengan ekstensi (gambar, svg, dll)
-     */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/webhooks|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }
