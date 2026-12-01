@@ -176,7 +176,8 @@ describe.skipIf(!integrationReady)('Draw & Guess (database)', () => {
     const first = (await guesser.client.rpc('get_draw_clue', { p_round_id: roundId })).data[0]
     const again = (await guesser.client.rpc('get_draw_clue', { p_round_id: roundId })).data[0]
 
-    const revealed = (p: string) => p.split('').filter((c) => c !== '_' && c !== ' ').length
+    const revealed = (pattern: string): number =>
+      (pattern.match(/[\p{L}\p{N}]/gu) ?? []).length
     const alnum = secret.replace(/[^a-z0-9]/gi, '').length
 
     if (alnum >= 4) {
