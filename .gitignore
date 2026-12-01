@@ -41,5 +41,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Test coverage
-coverage/
+# Supabase local metadata
+/supabase/.temp/
+/supabase/.branches/
+
+# Testing reports
+/coverage/
+/test-results/
+/playwright-report/
+/playwright/.cache/

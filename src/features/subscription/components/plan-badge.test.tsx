@@ -1,10 +1,15 @@
+import type { ComponentPropsWithoutRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MySubscription } from '../types'
 
 vi.mock('../queries', () => ({ useMySubscription: vi.fn() }))
 vi.mock('next/link', () => ({
-  default: ({ href, children, ...rest }: any) => (
+  default: ({
+    href,
+    children,
+    ...rest
+  }: ComponentPropsWithoutRef<'a'>) => (
     <a href={href} {...rest}>
       {children}
     </a>

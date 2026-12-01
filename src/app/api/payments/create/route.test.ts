@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createFakeSupabase, callsFor } from '@/tests/helpers/fake-supabase'
+import {
+  createFakeSupabase,
+  callsFor,
+  type Call,
+  type FakeSupabaseConfig,
+} from '@/tests/helpers/fake-supabase'
 
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: vi.fn() }))
@@ -22,7 +27,7 @@ function request(body: unknown) {
 }
 
 function setup(
-  adminConfig: Record<string, any> = {},
+  adminConfig: FakeSupabaseConfig = {},
   user: typeof USER | null = USER,
 ) {
   vi.mocked(createClient).mockResolvedValue(createFakeSupabase({}, user) as never)
@@ -95,7 +100,7 @@ describe('POST /api/payments/create', () => {
           current_period_end: new Date(Date.now() + 5 * 86_400_000).toISOString(),
         },
       },
-      'subscription_plans.select': (call: any) =>
+      'subscription_plans.select': (call: Call) =>
         call.filters.some((f: unknown[]) => f[0] === 'eq' && f[1] === 'id')
           ? { data: { plan_type: 'pro' } }
           : { data: { price_monthly: 17999 } },

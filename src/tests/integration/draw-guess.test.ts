@@ -7,6 +7,7 @@ import {
   integrationReady,
   type TestCouple,
 } from '../helpers/integration'
+import type { DrawChoice } from '@/features/draw-guess/types'
 
 describe.skipIf(!integrationReady)('Draw & Guess (database)', () => {
   let admin: SupabaseClient
@@ -35,16 +36,24 @@ describe.skipIf(!integrationReady)('Draw & Guess (database)', () => {
     admin = adminClient()
     couple = await createTestCouple(admin)
 
-    const { count } = await admin
+    const { count, error: countError } = await admin
       .from('draw_words')
       .select('*', { count: 'exact', head: true })
       .eq('is_active', true)
 
-    if ((count ?? 0) < 12) {
-      const rows = ['kucing', 'burger', 'pelangi', 'sepeda', 'gunung', 'payung', 'jembatan', 'roket', 'es krim', 'kamera', 'tenda', 'lampu']
-        .map((word, i) => ({ word: `${word}`, difficulty: (['easy', 'medium', 'hard'] as const)[i % 3] }))
-      await admin.from('draw_words').upsert(rows, { onConflict: 'word', ignoreDuplicates: true })
+    if (countError) {
+      throw new Error(
+        `Gagal memeriksa draw_words: ${countError.message}`,
+      )
     }
+
+    if ((count ?? 0) < 12) {
+      throw new Error(
+        'Draw & Guess membutuhkan minimal 12 kata aktif. ' +
+        'Pastikan supabase/seed.sql sudah diterapkan.',
+      )
+    }
+
   })
 
   afterAll(async () => {
@@ -89,14 +98,14 @@ describe.skipIf(!integrationReady)('Draw & Guess (database)', () => {
     const { data, error } = await drawer.client.rpc('get_draw_choices', { p_round_id: roundId })
     expect(error).toBeNull()
     expect(data).toHaveLength(3)
-    expect(new Set(data.map((c: any) => c.word_id)).size).toBe(3)
-    expect(data.map((c: any) => c.difficulty).length).toBe(3)
+    expect(new Set(data.map((c: DrawChoice) => c.word_id)).size).toBe(3)
+    expect(data.map((c: DrawChoice) => c.difficulty).length).toBe(3)
   })
 
   it('kata di luar 3 pilihan ditolak', async () => {
     const { data: outside } = await admin.from('draw_words').select('id').limit(50)
     const { data: choices } = await drawer.client.rpc('get_draw_choices', { p_round_id: roundId })
-    const allowed = new Set(choices.map((c: any) => c.word_id))
+    const allowed = new Set(choices.map((c: DrawChoice) => c.word_id))
     const notAllowed = outside!.find((w) => !allowed.has(w.id))
 
     const { error } = await drawer.client.rpc('choose_draw_word', {
@@ -247,11 +256,11 @@ describe.skipIf(!integrationReady)('Draw & Guess (database)', () => {
     const { data: choices } = await guesser.client.rpc('get_draw_choices', {
       p_round_id: round.round_id,
     })
-    expect(choices.map((c: any) => c.word_id)).not.toContain(solvedWordId)
+    expect(choices.map((c: DrawChoice) => c.word_id)).not.toContain(solvedWordId)
 
     // simpan state untuk test timeout
     roundId = round.round_id
-    ;[drawer, guesser] = [guesser, drawer]
+      ;[drawer, guesser] = [guesser, drawer]
     secret = choices[0].word
     solvedWordId = choices[0].word_id
     await drawer.client.rpc('choose_draw_word', { p_round_id: roundId, p_word_id: solvedWordId })

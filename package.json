@@ -9,9 +9,9 @@
     "lint": "eslint",
     "test": "vitest",
     "test:unit": "vitest run --project unit",
-    "test:integration": "vitest run --project integration",
+    "test:integration": "node scripts/run-tests.mjs integration",
     "test:coverage": "vitest run --project unit --coverage",
-    "test:all": "vitest run",
+    "test:all": "node scripts/run-tests.mjs all",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -51,7 +51,6 @@
     "supabase": "^2.114.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   }
 }

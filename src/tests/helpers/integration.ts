@@ -4,29 +4,47 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
  * Helper untuk integration test terhadap Supabase LOKAL (supabase start).
  * JANGAN diarahkan ke project produksi: test ini membuat dan menghapus user/data.
  */
+
 const url = process.env.SUPABASE_TEST_URL
 const anonKey = process.env.SUPABASE_TEST_ANON_KEY
 const serviceKey = process.env.SUPABASE_TEST_SERVICE_ROLE_KEY
 
-if (url) {
-  const parsed = new URL(url)
-
-  const allowedHosts = [
-    'localhost',
-    '127.0.0.1',
-    '[::1]',
-  ]
-
-  if (!allowedHosts.includes(parsed.hostname)) {
-    throw new Error(
-      'Integration testing hanya diizinkan menggunakan Supabase lokal.'
-    )
-  }
+if (!url || !anonKey || !serviceKey) {
+  throw new Error(
+    [
+      'Environment integration testing belum dikonfigurasi.',
+      'Pastikan Supabase lokal berjalan.',
+      'SUPABASE_TEST_URL, SUPABASE_TEST_ANON_KEY,',
+      'dan SUPABASE_TEST_SERVICE_ROLE_KEY wajib tersedia.',
+    ].join(' ')
+  )
 }
 
-export const integrationReady = Boolean(
-  url && anonKey && serviceKey
-)
+const parsed = new URL(url)
+
+const allowedHosts = [
+  'localhost',
+  '127.0.0.1',
+  '[::1]',
+]
+
+if (
+  parsed.protocol !== 'http:' ||
+  !allowedHosts.includes(parsed.hostname) ||
+  parsed.port !== '54321' ||
+  parsed.pathname !== '/' ||
+  parsed.username ||
+  parsed.password ||
+  parsed.search ||
+  parsed.hash
+) {
+  throw new Error(
+    'Integration testing hanya diizinkan menggunakan Supabase lokal pada port 54321.'
+  )
+}
+
+export const integrationReady = true
+
 
 const opts = { auth: { persistSession: false, autoRefreshToken: false } }
 

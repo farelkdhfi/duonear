@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createFakeSupabase } from '@/tests/helpers/fake-supabase'
+import {
+  createFakeSupabase,
+  type FakeSupabaseConfig,
+} from '@/tests/helpers/fake-supabase'
 
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: vi.fn() }))
 vi.mock('@/lib/payments/settle', () => ({ settlePayment: vi.fn() }))
@@ -26,7 +29,7 @@ const paidEvent = {
   data: { id: 'inv-1', transactionId: 'tx-1', status: 'SUCCESS' },
 }
 
-function setupAdmin(perTable: Record<string, any> = {}) {
+function setupAdmin(perTable: FakeSupabaseConfig = {}) {
   const admin = createFakeSupabase({ 'payments.select': { data: null }, ...perTable })
   vi.mocked(createAdminClient).mockReturnValue(admin as never)
   return admin

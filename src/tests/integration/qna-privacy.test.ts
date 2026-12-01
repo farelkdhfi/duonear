@@ -7,6 +7,7 @@ import {
   integrationReady,
   type TestCouple,
 } from '../helpers/integration'
+import type { QnaHistoryItem } from '@/features/qna/types'
 
 describe.skipIf(!integrationReady)('Q&A: privasi dan siklus sesi (database)', () => {
   let admin: SupabaseClient
@@ -113,7 +114,9 @@ describe.skipIf(!integrationReady)('Q&A: privasi dan siklus sesi (database)', ()
     expect(active).toEqual([])
 
     const { data: history } = await couple.a.client.rpc('get_qna_history', { p_limit: 20, p_offset: 0 })
-    expect(history.map((h: any) => h.session_id)).toContain(sessionId)
+    expect(
+      history.map((h: QnaHistoryItem) => h.session_id),
+    ).toContain(sessionId)
   })
 
   it('jawaban kosong ditolak dan sesi yang sudah selesai tidak bisa dijawab lagi', async () => {
