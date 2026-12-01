@@ -39,6 +39,9 @@ jobs:
 
       - name: TypeScript validation
         run: npm run typecheck
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-key
 
       - name: Next.js production build
         run: npm run build
