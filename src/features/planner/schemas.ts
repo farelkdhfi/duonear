@@ -45,7 +45,7 @@ export function createPlannerEventSchema(t: ValidationT) {
           return true
         }
 
-        return data.endTime >= data.startTime
+        return data.endTime > data.startTime
       },
       {
         message: t('endBeforeStart'),
