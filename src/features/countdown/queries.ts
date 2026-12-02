@@ -21,7 +21,10 @@ export const countdownKeys = {
   list: (relationshipId: string) =>
     [...countdownKeys.lists(), relationshipId] as const,
   details: () => [...countdownKeys.all, "detail"] as const,
-  detail: (id: string) => [...countdownKeys.details(), id] as const,
+  detail: (id: string) =>
+    [...countdownKeys.details(), id] as const,
+  activeCount: (relationshipId: string) =>
+    [...countdownKeys.all, "active-count", relationshipId] as const,
 };
 
 export function useCountdowns(relationshipId: string | undefined) {
@@ -49,6 +52,9 @@ export function useCreateCountdown() {
       queryClient.invalidateQueries({
         queryKey: countdownKeys.list(data.relationship_id),
       });
+      queryClient.invalidateQueries({
+        queryKey: countdownKeys.activeCount(data.relationship_id),
+      });
     },
   });
 }
@@ -65,6 +71,9 @@ export function useUpdateCountdown() {
       queryClient.invalidateQueries({
         queryKey: countdownKeys.detail(data.id),
       });
+      queryClient.invalidateQueries({
+        queryKey: countdownKeys.activeCount(data.relationship_id),
+      });
     },
   });
 }
@@ -77,6 +86,9 @@ export function useDeleteCountdown(relationshipId: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: countdownKeys.list(relationshipId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: countdownKeys.activeCount(relationshipId),
       });
     },
   });
@@ -94,13 +106,18 @@ export function useMarkCountdownCompleted() {
       queryClient.invalidateQueries({
         queryKey: countdownKeys.detail(data.id),
       });
+      queryClient.invalidateQueries({
+        queryKey: countdownKeys.activeCount(data.relationship_id),
+      });
     },
   });
 }
 
-export function useActiveCountdownsCount(relationshipId: string | undefined) {
+export function useActiveCountdownsCount(
+  relationshipId: string | undefined,
+) {
   return useQuery({
-    queryKey: [...countdownKeys.all, "active-count", relationshipId ?? ""],
+    queryKey: countdownKeys.activeCount(relationshipId ?? ""),
     queryFn: () => getActiveCountdownsCount(relationshipId as string),
     enabled: !!relationshipId,
   });
