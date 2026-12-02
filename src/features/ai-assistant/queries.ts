@@ -17,7 +17,10 @@ export const aiAssistantKeys = {
     [...aiAssistantKeys.all, "active-conversation", relationshipId] as const,
   messages: (conversationId: string) =>
     [...aiAssistantKeys.all, "messages", conversationId] as const,
-  messagesToday: () => [...aiAssistantKeys.all, "messages-today"] as const,
+  messagesToday: () =>
+    [...aiAssistantKeys.all, "messages-today"] as const,
+  conversations: (relationshipId: string) =>
+    [...aiAssistantKeys.all, "conversations", relationshipId] as const,
 };
 
 export function useActiveConversation(relationshipId: string | undefined) {
@@ -66,13 +69,17 @@ export function useStartNewConversation(relationshipId: string) {
       queryClient.invalidateQueries({
         queryKey: aiAssistantKeys.activeConversation(relationshipId),
       });
+
+      queryClient.invalidateQueries({
+        queryKey: aiAssistantKeys.conversations(relationshipId),
+      });
     },
   });
 }
 
 export function useMyConversations(relationshipId: string | undefined) {
   return useQuery({
-    queryKey: [...aiAssistantKeys.all, "conversations", relationshipId ?? ""],
+    queryKey: aiAssistantKeys.conversations(relationshipId ?? ""),
     queryFn: () => getMyConversations(relationshipId as string),
     enabled: !!relationshipId,
   });
@@ -82,10 +89,11 @@ export function useDeleteConversation(relationshipId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (conversationId: string) => deleteConversation(conversationId),
+    mutationFn: (conversationId: string) =>
+      deleteConversation(conversationId),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [...aiAssistantKeys.all, "conversations", relationshipId],
+        queryKey: aiAssistantKeys.conversations(relationshipId),
       });
     },
   });

@@ -250,19 +250,20 @@ export function useAutoFinalVerdict(
           filter: `id=eq.${debateId}`,
         },
         (payload) => {
-          const newStatus = (
-            payload.new as Debate
-          ).status
+          const updatedDebate = payload.new as Debate
+          const newStatus = updatedDebate.status
 
           queryClient.invalidateQueries({
-            queryKey:
-              debatesKeys.detail(debateId),
+            queryKey: debatesKeys.detail(debateId),
           })
 
-          queryClient.invalidateQueries({
-            queryKey:
-              debatesKeys.list(debateId),
-          })
+          if (updatedDebate.relationship_id) {
+            queryClient.invalidateQueries({
+              queryKey: debatesKeys.list(
+                updatedDebate.relationship_id,
+              ),
+            })
+          }
 
           if (
             newStatus === 'pending_verdict' &&
