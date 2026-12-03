@@ -1,36 +1,78 @@
-// screen-time/components/screen-time-tracker.tsx
-
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useAddScreenTime } from "../queries";
 
-const HEARTBEAT_INTERVAL_MS = 30_000; // kirim tiap 30 detik
+const HEARTBEAT_INTERVAL_MS = 30_000;
+const MAX_HEARTBEAT_SECONDS = 60;
 
 export function ScreenTimeTracker() {
   const { mutate: addTime } = useAddScreenTime();
-  const isVisibleRef = useRef(true);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    function handleVisibilityChange() {
-      isVisibleRef.current = document.visibilityState === "visible";
+    let visibleSince: number | null =
+      document.visibilityState === "visible"
+        ? Date.now()
+        : null;
+
+    let accumulatedMs = 0;
+
+    function accumulateVisibleTime() {
+      if (visibleSince === null) return;
+
+      const now = Date.now();
+
+      accumulatedMs += Math.max(
+        0,
+        now - visibleSince,
+      );
+
+      visibleSince = now;
     }
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    isVisibleRef.current = document.visibilityState === "visible";
+    function handleVisibilityChange() {
+      accumulateVisibleTime();
 
-    intervalRef.current = setInterval(() => {
-      if (isVisibleRef.current) {
-        addTime(HEARTBEAT_INTERVAL_MS / 1000);
-      }
-    }, HEARTBEAT_INTERVAL_MS);
+      visibleSince =
+        document.visibilityState === "visible"
+          ? Date.now()
+          : null;
+    }
+
+    function sendHeartbeat() {
+      accumulateVisibleTime();
+
+      const seconds = Math.min(
+        Math.floor(accumulatedMs / 1000),
+        MAX_HEARTBEAT_SECONDS,
+      );
+
+      if (seconds <= 0) return;
+
+      accumulatedMs -= seconds * 1000;
+
+      addTime(seconds);
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange,
+    );
+
+    const interval = setInterval(
+      sendHeartbeat,
+      HEARTBEAT_INTERVAL_MS,
+    );
 
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange,
+      );
+
+      clearInterval(interval);
     };
   }, [addTime]);
 
-  return null; // komponen invisible, cuma jalanin logic di background
+  return null;
 }
