@@ -284,4 +284,128 @@ describe('personalization database boundaries', () => {
       await setTestPlan('free')
     })
   })
+
+    describe('subscription entitlement boundaries', () => {
+    it('rejects Pro-exclusive Night template for Plus', async () => {
+      await setTestPlan('plus')
+
+      const { error } = await couple.a.client
+        .from('wrapped_preferences')
+        .upsert({
+          relationship_id: couple.relationshipId,
+          template_id: 'night',
+          custom_color_primary: null,
+          custom_color_secondary: null,
+        }, { onConflict: 'relationship_id' })
+
+      expect(error?.code).toBe('42501')
+    })
+
+    it('rejects Night template during Plus trial', async () => {
+      await setTestPlan('plus', 'trialing')
+
+      const { error } = await couple.b.client
+        .from('wrapped_preferences')
+        .upsert({
+          relationship_id: couple.relationshipId,
+          template_id: 'night',
+        }, { onConflict: 'relationship_id' })
+
+      expect(error?.code).toBe('42501')
+    })
+
+    it.each([
+      'active',
+      'trialing',
+    ] as const)(
+      'rejects premium preferences after %s subscription expires',
+      async status => {
+        await setTestPlan('plus', status, true)
+
+        const share = await couple.a.client
+          .from('share_template_preferences')
+          .upsert({
+            relationship_id: couple.relationshipId,
+            template_mode: 'preset',
+            preset_id: 'ocean',
+          }, { onConflict: 'relationship_id' })
+
+        expect(share.error?.code).toBe('42501')
+
+        const wrapped = await couple.b.client
+          .from('wrapped_preferences')
+          .upsert({
+            relationship_id: couple.relationshipId,
+            template_id: 'minimal',
+          }, { onConflict: 'relationship_id' })
+
+        expect(wrapped.error?.code).toBe('42501')
+      },
+    )
+
+    it('preserves existing preferences after a rejected update', async () => {
+      await setTestPlan('free')
+
+      const before = await couple.a.client
+        .from('wrapped_preferences')
+        .upsert({
+          relationship_id: couple.relationshipId,
+          template_id: 'soft',
+          custom_color_primary: null,
+          custom_color_secondary: null,
+        }, { onConflict: 'relationship_id' })
+        .select()
+        .single()
+
+      expect(before.error).toBeNull()
+
+      const rejected = await couple.a.client
+        .from('wrapped_preferences')
+        .upsert({
+          relationship_id: couple.relationshipId,
+          template_id: 'night',
+        }, { onConflict: 'relationship_id' })
+
+      expect(rejected.error?.code).toBe('42501')
+
+      const after = await couple.a.client
+        .from('wrapped_preferences')
+        .select('*')
+        .eq('relationship_id', couple.relationshipId)
+        .single()
+
+      expect(after.error).toBeNull()
+      expect(after.data).toEqual(before.data)
+    })
+
+    it('restores premium access after subscription renewal', async () => {
+      await setTestPlan('plus', 'active', true)
+
+      const expired = await couple.a.client
+        .from('share_template_preferences')
+        .upsert({
+          relationship_id: couple.relationshipId,
+          template_mode: 'preset',
+          preset_id: 'forest',
+        }, { onConflict: 'relationship_id' })
+
+      expect(expired.error?.code).toBe('42501')
+
+      await setTestPlan('plus')
+
+      const renewed = await couple.a.client
+        .from('share_template_preferences')
+        .upsert({
+          relationship_id: couple.relationshipId,
+          template_mode: 'preset',
+          preset_id: 'forest',
+        }, { onConflict: 'relationship_id' })
+
+      expect(renewed.error).toBeNull()
+    })
+
+    afterAll(async () => {
+      await setTestPlan('free')
+    })
+  })
 })

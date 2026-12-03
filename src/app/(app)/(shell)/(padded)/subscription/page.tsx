@@ -11,7 +11,6 @@ import {
   CalendarDays,
   Smile,
   Palette,
-  ArrowUpRight,
   HeartPlus,
   Loader2,
 } from "lucide-react";
@@ -87,7 +86,6 @@ export default function SubscriptionPage() {
   const nearingExpiry = isNearingExpiry(subscription);
   const daysLeft = getDaysUntilExpiry(subscription);
 
-  const isFree = planType === "free";
   const isPlus = planType === "plus";
   const isPro = planType === "pro";
   const isPaid = isPlus || isPro;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
-import { Download, Share2, Sparkles } from "lucide-react";
+import { Download, Share2 } from "lucide-react";
 
 import { WrappedCardSwitcher } from "./wrapped-card-switcher";
 import { WrappedPreferencePicker } from "./wrapped-preference-picker";

@@ -187,4 +187,105 @@ describe('ScreenTimeTracker', () => {
     expect(addTime).toHaveBeenCalledTimes(1)
     expect(addTime).toHaveBeenCalledWith(10)
   })
+
+    it('does not track while waiting for the exclusive lock', () => {
+    const original = Object.getOwnPropertyDescriptor(
+      navigator,
+      'locks',
+    )
+
+    const request = vi.fn(
+      () => new Promise<void>(() => {}),
+    )
+
+    Object.defineProperty(navigator, 'locks', {
+      configurable: true,
+      value: { request },
+    })
+
+    const { unmount } = render(<ScreenTimeTracker />)
+
+    try {
+      advance(90_000)
+
+      expect(request).toHaveBeenCalledTimes(1)
+      expect(request).toHaveBeenCalledWith(
+        'duonear:screen-time-tracker',
+        expect.objectContaining({
+          mode: 'exclusive',
+        }),
+        expect.any(Function),
+      )
+      expect(addTime).not.toHaveBeenCalled()
+    } finally {
+      unmount()
+
+      if (original) {
+        Object.defineProperty(
+          navigator,
+          'locks',
+          original,
+        )
+      } else {
+        Reflect.deleteProperty(navigator, 'locks')
+      }
+    }
+  })
+
+  it('tracks only after acquiring the exclusive lock', async () => {
+    const original = Object.getOwnPropertyDescriptor(
+      navigator,
+      'locks',
+    )
+
+    let acquire: (() => void) | undefined
+
+    const request = vi.fn(
+      (
+        _name: string,
+        _options: unknown,
+        callback: () => Promise<void>,
+      ) =>
+        new Promise<void>((resolve, reject) => {
+          acquire = () => {
+            callback().then(resolve, reject)
+          }
+        }),
+    )
+
+    Object.defineProperty(navigator, 'locks', {
+      configurable: true,
+      value: { request },
+    })
+
+    const { unmount } = render(<ScreenTimeTracker />)
+
+    try {
+      advance(30_000)
+      expect(addTime).not.toHaveBeenCalled()
+
+      await act(async () => {
+        acquire?.()
+      })
+
+      advance(30_000)
+
+      expect(addTime).toHaveBeenCalledTimes(1)
+      expect(addTime).toHaveBeenCalledWith(30)
+    } finally {
+      await act(async () => {
+        unmount()
+      })
+
+      if (original) {
+        Object.defineProperty(
+          navigator,
+          'locks',
+          original,
+        )
+      } else {
+        Reflect.deleteProperty(navigator, 'locks')
+      }
+    }
+  })
 })

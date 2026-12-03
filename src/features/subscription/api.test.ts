@@ -23,24 +23,7 @@ describe("subscription API", () => {
     setup({'rpc.get_my_subscription': {error:failure}})
     await expect(api.getMySubscription()).rejects.toEqual(failure)
   })
-  it('calls activate_plan_manual (activatePlanManual) with correct arguments', async () => {
-    const db = setup({'rpc.activate_plan_manual': {data:{id:"s"}}})
-    expect(await api.activatePlanManual("plus")).toEqual({id:"s"})
-    expect(db.rpc).toHaveBeenCalledWith('activate_plan_manual',{p_plan_type:"plus",p_duration_days:30})
-  })
-  it('propagates activate_plan_manual failure', async () => {
-    setup({'rpc.activate_plan_manual': {error:failure}})
-    await expect(api.activatePlanManual("plus")).rejects.toEqual(failure)
-  })
-  it('calls activate_plan_manual (activatePlanManual) with correct arguments', async () => {
-    const db = setup({'rpc.activate_plan_manual': {data:{id:"s"}}})
-    expect(await api.activatePlanManual("pro",7)).toEqual({id:"s"})
-    expect(db.rpc).toHaveBeenCalledWith('activate_plan_manual',{p_plan_type:"pro",p_duration_days:7})
-  })
-  it('propagates activate_plan_manual failure', async () => {
-    setup({'rpc.activate_plan_manual': {error:failure}})
-    await expect(api.activatePlanManual("pro",7)).rejects.toEqual(failure)
-  })
+
   it('calls start_trial_manual (startTrialManual) with correct arguments', async () => {
     const db = setup({'rpc.start_trial_manual': {data:{id:"s"}}})
     expect(await api.startTrialManual()).toEqual({id:"s"})

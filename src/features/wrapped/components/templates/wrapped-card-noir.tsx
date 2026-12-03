@@ -23,7 +23,6 @@ import stressedEmot from "@/assets/emoticon/stressed-fluffy-2.webp";
 import tiredEmot from "@/assets/emoticon/tired-fluffy-2.webp";
 import logoImg from "@/assets/logo.png";
 
-import { TierIcon } from "@/features/screen-time/components/tier-icon";
 import { formatHours } from "@/features/screen-time/tiers";
 
 import { WrappedCard } from "../wrapped-card";
