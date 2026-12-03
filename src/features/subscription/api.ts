@@ -1,7 +1,7 @@
 // subscription/api.ts
 
 import { createClient } from "@/lib/supabase/client";
-import type { MySubscription, SubscriptionPlanType } from "./types";
+import type { MySubscription } from "./types";
 
 const supabase = createClient();
 
@@ -9,20 +9,6 @@ export async function getMySubscription(): Promise<MySubscription | null> {
   const { data, error } = await supabase.rpc("get_my_subscription");
   if (error) throw error;
   return data?.[0] ?? null;
-}
-
-// GANTI: activatePremiumManual -> activatePlanManual, terima parameter plan
-export async function activatePlanManual(
-  planType: "plus" | "pro",
-  durationDays: number = 30
-): Promise<MySubscription> {
-  const { data, error } = await supabase.rpc("activate_plan_manual", {
-    p_plan_type: planType,
-    p_duration_days: durationDays,
-  });
-
-  if (error) throw error;
-  return data;
 }
 
 export async function startTrialManual(): Promise<MySubscription> {

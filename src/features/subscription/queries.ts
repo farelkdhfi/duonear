@@ -3,7 +3,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getMySubscription,
-  activatePlanManual,
   startTrialManual,
   markTrialModalSeen,
   markExpiryWarningShown,
@@ -20,24 +19,6 @@ export function useMySubscription() {
     queryKey: subscriptionKeys.mine(),
     queryFn: getMySubscription,
     staleTime: 1000 * 60,
-  });
-}
-
-// GANTI nama hook: useActivatePremiumManual -> useActivatePlanManual
-export function useActivatePlanManual() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({
-      planType,
-      durationDays,
-    }: {
-      planType: "plus" | "pro";
-      durationDays?: number;
-    }) => activatePlanManual(planType, durationDays),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: subscriptionKeys.mine() });
-    },
   });
 }
 

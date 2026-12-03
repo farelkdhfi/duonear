@@ -86,17 +86,17 @@ describe('PlanBadge', () => {
   })
 
   it('Plus trial ditampilkan sebagai Trial', () => {
-  renderWith(sub({
-    plan_type: 'plus',
-    status: 'trialing',
-    trial_ends_at: new Date(
-      NOW.getTime() + 3 * DAY
-    ).toISOString()
-  }))
+    renderWith(sub({
+      plan_type: 'plus',
+      status: 'trialing',
+      trial_ends_at: new Date(
+        NOW.getTime() + 3 * DAY
+      ).toISOString()
+    }))
 
-  expect(screen.getByText('Trial')).toBeInTheDocument()
-  expect(screen.getByText('Trial active')).toBeInTheDocument()
-})
+    expect(screen.getByText('Trial')).toBeInTheDocument()
+    expect(screen.getByText('Trial active')).toBeInTheDocument()
+  })
 
   it('Pro aktif', () => {
     renderWith(sub({
@@ -116,9 +116,22 @@ describe('PlanBadge', () => {
     expect(screen.getByText('1 hari lagi')).toBeInTheDocument()
   })
 
-  it('peringatan "Berakhir hari ini" kalau tanggal akhir sudah lewat tapi status masih active', () => {
-    renderWith(sub({ plan_type: 'pro', current_period_end: new Date(NOW.getTime() - 1000).toISOString() }))
-    expect(screen.getByText('Berakhir hari ini')).toBeInTheDocument()
+  it('menampilkan Free ketika periode Pro sudah berakhir walaupun status masih active', () => {
+    renderWith(
+      sub({
+        plan_type: 'pro',
+        current_period_end: new Date(
+          NOW.getTime() - 1000,
+        ).toISOString(),
+      }),
+    )
+
+    expect(screen.getByText('Free')).toBeInTheDocument()
+    expect(
+      screen.getByText('Upgrade to unlock more'),
+    ).toBeInTheDocument()
+
+    expect(screen.queryByText('Pro')).not.toBeInTheDocument()
   })
 
   it('status expired kembali tampil sebagai Free walau plan_type masih pro', () => {

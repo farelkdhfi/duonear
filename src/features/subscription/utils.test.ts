@@ -58,7 +58,15 @@ describe('getActivePlanType', () => {
   })
 
   it('mengembalikan plan_type kalau sedang trialing', () => {
-    expect(getActivePlanType(makeSub({ status: 'trialing', plan_type: 'plus' }))).toBe('plus')
+    expect(
+      getActivePlanType(
+        makeSub({
+          status: 'trialing',
+          plan_type: 'plus',
+          trial_ends_at: iso(DAY),
+        }),
+      ),
+    ).toBe('plus')
   })
 
   it.each(['expired', 'canceled'] as const)(
@@ -206,5 +214,85 @@ describe('shouldShowExpiryWarning', () => {
 describe('planLabels', () => {
   it('memetakan semua plan', () => {
     expect(planLabels).toEqual({ free: 'Free', plus: 'Plus', pro: 'Pro' })
+  })
+})
+
+describe('subscription expiration boundaries', () => {
+  it.each(['plus', 'pro'] as const)(
+    'rejects expired active %s',
+    plan => {
+      expect(
+        getActivePlanType(
+          makeSub({
+            plan_type: plan,
+            status: 'active',
+            current_period_end: iso(-DAY),
+          }),
+        ),
+      ).toBe('free')
+    },
+  )
+
+  it('rejects expired trial', () => {
+    expect(
+      getActivePlanType(
+        makeSub({
+          status: 'trialing',
+          trial_ends_at: iso(-DAY),
+        }),
+      ),
+    ).toBe('free')
+  })
+
+  it('rejects subscription at exact expiry', () => {
+    expect(
+      getActivePlanType(
+        makeSub({
+          current_period_end: iso(0),
+        }),
+      ),
+    ).toBe('free')
+  })
+
+  it('rejects invalid expiration date', () => {
+    expect(
+      getActivePlanType(
+        makeSub({
+          current_period_end: 'invalid',
+        }),
+      ),
+    ).toBe('free')
+  })
+
+  it('rejects paid plan without expiration', () => {
+    expect(
+      getActivePlanType(
+        makeSub({
+          current_period_end: null,
+        }),
+      ),
+    ).toBe('free')
+  })
+
+  it('rejects trial without expiration', () => {
+    expect(
+      getActivePlanType(
+        makeSub({
+          status: 'trialing',
+          trial_ends_at: null,
+        }),
+      ),
+    ).toBe('free')
+  })
+
+  it('preserves active Free plan without expiration', () => {
+    expect(
+      getActivePlanType(
+        makeSub({
+          plan_type: 'free',
+          current_period_end: null,
+        }),
+      ),
+    ).toBe('free')
   })
 })

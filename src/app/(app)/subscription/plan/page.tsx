@@ -118,7 +118,6 @@ export default function SubscriptionPlanPage() {
 
   const isFree = plan.id === "free";
   const isPlus = plan.id === "plus";
-  const isPro = plan.id === "pro";
 
   return (
     <main className="h-dvh overflow-y-auto overflow-x-hidden bg-primary">

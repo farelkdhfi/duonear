@@ -2,7 +2,6 @@
 
 import { Sparkles } from "lucide-react";
 
-import Header from "@/components/layout/header";
 import { useMyRelationshipDetails } from "@/features/relationship/queries";
 import { WrappedGenerator } from "@/features/wrapped/components/wrapped-generator";
 import HeaderWithoutShell from "@/components/layout/header-without-shell";

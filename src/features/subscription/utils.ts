@@ -2,13 +2,37 @@
 
 import type { MySubscription, SubscriptionPlanType } from "./types";
 
-export function getActivePlanType(subscription: MySubscription | null): SubscriptionPlanType {
+export function getActivePlanType(
+  subscription: MySubscription | null,
+): SubscriptionPlanType {
   if (!subscription) return "free";
 
-  const isActiveOrTrialing =
-    subscription.status === "active" || subscription.status === "trialing";
+  if (
+    subscription.status !== "active" &&
+    subscription.status !== "trialing"
+  ) {
+    return "free";
+  }
 
-  if (!isActiveOrTrialing) return "free";
+  if (subscription.plan_type === "free") {
+    return "free";
+  }
+
+  const expiryDate =
+    subscription.status === "trialing"
+      ? subscription.trial_ends_at
+      : subscription.current_period_end;
+
+  if (!expiryDate) return "free";
+
+  const expiresAt = new Date(expiryDate).getTime();
+
+  if (
+    !Number.isFinite(expiresAt) ||
+    expiresAt <= Date.now()
+  ) {
+    return "free";
+  }
 
   return subscription.plan_type;
 }
