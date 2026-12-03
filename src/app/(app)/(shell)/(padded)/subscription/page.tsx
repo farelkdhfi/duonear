@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useHydrated } from "@/features/subscription/use-hydrated";
 import {
   Crown,
   Sparkles,
@@ -49,7 +50,9 @@ export default function SubscriptionPage() {
 
   const [trialSuccess, setTrialSuccess] = useState(false);
 
-  if (isLoading) {
+  const hydrated = useHydrated();
+
+  if (!hydrated || isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center bg-primary">
         <div className="flex items-center gap-2 text-xs text-description">

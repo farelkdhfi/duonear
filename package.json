@@ -12,7 +12,8 @@
     "test:integration": "node scripts/run-tests.mjs integration",
     "test:coverage": "vitest run --project unit --coverage",
     "test:all": "node scripts/run-tests.mjs all",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "node scripts/run-e2e.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
@@ -22,7 +23,7 @@
     "framer-motion": "^14.0.0",
     "html-to-image": "^1.11.13",
     "lucide-react": "^1.31.0",
-    "next": "16.3.0",
+    "next": "16.5.0",
     "next-intl": "^4.14.9",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -34,6 +35,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -46,7 +48,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.5.0",
     "jsdom": "^31.0.1",
     "supabase": "^2.114.0",
     "tailwindcss": "^4",
