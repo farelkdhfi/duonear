@@ -19,8 +19,8 @@ export async function login(page: Page, account: Account) {
   await page.locator('form button[type=submit]').click()
 }
 export const test = base.extend<{ accounts: { create: () => Promise<Account>; pair: () => Promise<[Account, Account]>; invite: (account: Account) => Promise<string> } }>({
-  context: async ({ context }, use) => { await prepareContext(context); await use(context) },
-  accounts: async ({}, use) => {
+  context: async ({ context }, provideFixture) => { await prepareContext(context); await provideFixture(context) },
+  accounts: async ({}, provideFixture) => {
     if (process.env.SUPABASE_TEST_URL !== url) throw new Error('Local database required')
     const options = { auth: { persistSession: false, autoRefreshToken: false } }
     const admin = createClient(url, process.env.SUPABASE_TEST_SERVICE_ROLE_KEY!, options)
@@ -61,7 +61,7 @@ export const test = base.extend<{ accounts: { create: () => Promise<Account>; pa
       if (rel.error) throw rel.error
       return rel.data.invite_code as string
     }
-    try { await use({ create, pair, invite }) } finally {
+    try { await provideFixture({ create, pair, invite }) } finally {
       const errors: string[] = []
       if (ids.length) {
         const members = await admin.from('relationship_members').select('relationship_id').in('user_id', ids)
