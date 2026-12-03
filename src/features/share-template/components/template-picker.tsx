@@ -21,6 +21,8 @@ import {
 } from "../queries";
 import { useMySubscription } from "@/features/subscription/queries";
 
+import { getActivePlanType } from "@/features/subscription/utils";
+
 interface TemplatePickerProps {
   relationshipId: string;
 }
@@ -50,11 +52,7 @@ export function TemplatePicker({
   );
 
   const currentPlan: CountdownPlanAccess =
-    subscription?.plan_type === "pro"
-      ? "pro"
-      : subscription?.plan_type === "plus"
-        ? "plus"
-        : "free";
+  getActivePlanType(subscription ?? null);
 
   const canCustomize =
     currentPlan !== "free";

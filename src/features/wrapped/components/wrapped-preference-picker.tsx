@@ -28,6 +28,8 @@ import type {
 } from "../types";
 import { IconCustomizerSection } from "@/features/screen-time/components/icon-customizer-section";
 
+import { getActivePlanType } from "@/features/subscription/utils";
+
 interface WrappedPreferencePickerProps {
   relationshipId: string;
   onTemplateSelect?: () => void;
@@ -52,11 +54,7 @@ export function WrappedPreferencePicker({
   } = useUpsertWrappedPreference();
 
   const currentPlan: WrappedPlanAccess =
-    subscription?.plan_type === "pro"
-      ? "pro"
-      : subscription?.plan_type === "plus"
-        ? "plus"
-        : "free";
+  getActivePlanType(subscription ?? null);
 
   const [templateId, setTemplateId] =
     useState<WrappedTemplateId>(
