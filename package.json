@@ -12,7 +12,8 @@
     "test:integration": "node scripts/run-tests.mjs integration",
     "test:coverage": "vitest run --project unit --coverage",
     "test:all": "node scripts/run-tests.mjs all",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "node scripts/run-e2e.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
@@ -34,6 +35,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",

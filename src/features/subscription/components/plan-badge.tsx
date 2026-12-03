@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useHydrated } from '../use-hydrated'
 import { Crown, Sparkles, AlertTriangle, ArrowUpRight } from 'lucide-react'
 import { useMySubscription } from '../queries'
 import {
@@ -17,7 +18,9 @@ interface PlanBadgeProps {
 export function PlanBadge({ onNavigate }: PlanBadgeProps) {
   const { data: subscription, isLoading } = useMySubscription()
 
-  if (isLoading) return null
+  const hydrated = useHydrated()
+
+  if (!hydrated || isLoading) return null
 
   const planType = getActivePlanType(subscription ?? null)
   const trial = isOnTrial(subscription ?? null)
