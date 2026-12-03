@@ -1,0 +1,50 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { ChatInput } from './chat-input'
+describe('ChatInput', () => {
+  it('disables sending an empty message', () => {
+    render(<ChatInput onSend={vi.fn()} isSending={false} />)
+    expect(screen.getByRole('button', { name: 'Kirim pesan' })).toBeDisabled()
+  })
+  it('blocks whitespace-only messages', () => {
+    const onSend = vi.fn()
+    render(<ChatInput onSend={onSend} isSending={false} />)
+    const input = screen.getByRole('textbox')
+    fireEvent.change(input, { target: { value: '  ' } })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(onSend).not.toHaveBeenCalled()
+  })
+  it.each(['button', 'enter'])('sends trimmed text and clears input via %s', method => {
+    const onSend = vi.fn()
+    render(<ChatInput onSend={onSend} isSending={false} />)
+    const input = screen.getByRole('textbox')
+    fireEvent.change(input, { target: { value: '  Halo  ' } })
+    if (method === 'button') fireEvent.click(screen.getByRole('button', { name: 'Kirim pesan' }))
+    else fireEvent.keyDown(input, { key: 'Enter' })
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('Halo')
+    expect(input).toHaveValue('')
+  })
+  it('does not submit on Shift+Enter', () => {
+    const onSend = vi.fn()
+    render(<ChatInput onSend={onSend} isSending={false} />)
+    const input = screen.getByRole('textbox')
+    fireEvent.change(input, { target: { value: 'Halo' } })
+    fireEvent.keyDown(input, { key: 'Enter', shiftKey: true })
+    expect(onSend).not.toHaveBeenCalled()
+    expect(input).toHaveValue('Halo')
+  })
+  it('blocks submission while sending', () => {
+    const onSend = vi.fn()
+    render(<ChatInput onSend={onSend} isSending />)
+    const input = screen.getByRole('textbox')
+    fireEvent.change(input, { target: { value: 'Halo' } })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(screen.getByRole('button', { name: 'Kirim pesan' })).toBeDisabled()
+    expect(onSend).not.toHaveBeenCalled()
+  })
+  it('shows the limit state instead of the form', () => {
+    render(<ChatInput onSend={vi.fn()} isSending={false} disabled disabledMessage="Limit reached" />)
+    expect(screen.getByText('Limit reached')).toBeInTheDocument()
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+})
