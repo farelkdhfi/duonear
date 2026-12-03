@@ -1,55 +1,511 @@
 # DUONEAR — A Digital Space for Couples
 
-DUONEAR is a web application designed to help couples manage and grow their relationship in a structured way — from shared financial goals, daily mood journals, and idea notes to an AI-assisted discussion space for resolving disagreements in a healthy and constructive way.
+![Next.js](https://img.shields.io/badge/Next.js-16.5.0-black?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33)
+![Tests](https://img.shields.io/badge/Tests-1193%20Passed-brightgreen)
+![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)
 
-## ✨ Key Features
+DUONEAR is a full-stack relationship management platform designed to help couples communicate, collaborate, and grow together through shared goals, emotional check-ins, financial planning, interactive activities, and AI-powered conversations.
 
-### 🎯 Shared Goals & Savings
+Beyond its user-facing features, DUONEAR demonstrates practical software engineering through database-level authorization, real-time synchronization, automated testing, subscription management, payment integration, and continuous integration.
 
-Create shared financial or non-financial goals with your partner, such as a vacation fund, wedding fund, or personal milestones. Each goal includes progress checklists and contribution history from both partners.
+**Live Demo:** [duonear.com](https://duonear.com)
 
-### 💭 Mood Check-in
+---
 
-A daily journal for each partner to record their mood, energy level, and stress level — along with notes about what they liked or disliked that day and what they need from their partner. This helps couples stay aware of each other's emotional state, even on busy days when direct communication is difficult.
+## Key Features
 
-### 📝 Notes
+### Relationship Management
 
-A shared space for date ideas, travel plans, small messages, and other thoughts. Notes support categories, pinning, favorites, and simple checklists, and are displayed in an editable masonry board with inline editing.
+- Secure authentication and personalized user profiles.
+- Relationship onboarding through invitation codes.
+- Shared and private spaces with relationship-scoped access control.
+- Personalized dashboard displaying relationship activities and progress.
 
-### 📊 Activity Feed
+### Shared Goals & Savings
 
-An automatic timeline that records all couple activities — goals created, savings added, checklists completed, mood check-ins, and more. The entire feed is powered by database triggers, without requiring manual logging code in the application layer.
+- Financial and non-financial shared goals.
+- Progress tracking through interactive checklists.
+- Individual savings contributions and contribution history.
+- Shared financial progress synchronized between partners.
 
-### 🤖 AI Debate — AI-Powered Discussion Mediator
+### Mood Check-in
 
-The most complex feature in the application: a real-time chat space where couples can discuss topics they disagree on, with AI acting as a neutral mediator that:
+- Daily emotional journaling with mood, energy, and stress indicators.
+- Personal reflections and emotional needs.
+- Partner check-ins and historical records.
+- Real-time synchronization of check-in updates.
 
-* Separates **opinions** from **facts** in each person's arguments
-* Responds contextually throughout the discussion rather than providing a single response and stopping
-* Provides a **final conclusion** that evaluates which arguments are more logically sound from an objective perspective — without taking sides personally
-* Supports customizable **communication styles**: Formal, Gentle, Playful, or Dramatic
-* Uses **dual AI providers** (OpenRouter + Groq) with automatic fallback — if one provider is unavailable or reaches its rate limit, the system automatically switches to the backup provider without disrupting the user experience
+### Shared Notes
 
-## 🛠️ Tech Stack
+- Collaborative space for ideas, messages, travel plans, and personal thoughts.
+- Categorization, favorites, pinning, and interactive checklists.
+- Editable masonry board with inline editing.
 
-* **Frontend**: Next.js (App Router), TypeScript, Tailwind CSS
-* **State & Data Fetching**: TanStack Query (React Query)
-* **Backend**: Supabase (PostgreSQL, Row Level Security, Edge Functions, Realtime)
-* **AI**: OpenRouter & Groq APIs with automatic fallback
-* **Validation**: Zod + React Hook Form
+### Planner & Countdown
 
-## 🏗️ Architecture Highlights
+- Shared calendar for important events and relationship activities.
+- Event scheduling and timeline management.
+- Countdown tracking for meaningful upcoming dates.
+- Shareable countdown cards.
 
-* **Database-driven activity logging** — the entire activity feed is powered by PostgreSQL triggers rather than application code, ensuring consistent activity logs even when new endpoints are added without explicitly implementing activity logging.
+### AI Assistant
 
-* **Full Row Level Security** — every table is protected by database-level access policies, ensuring data access is validated at the database layer rather than relying solely on application-level checks.
+- Conversational AI assistant for relationship-related discussions.
+- Conversation history and contextual interactions.
+- Dedicated server-side AI processing through Supabase Edge Functions.
 
-* **Real-time architecture** — Supabase Realtime (Postgres Changes) is used for chat messages, discussion status, and list synchronization without relying on polling.
+### AI Debate
 
-* **Race-condition-safe AI trigger** — a unique partial index at the database level ensures that only one final AI conclusion can be stored, even when both partners access the application simultaneously.
+An AI-assisted discussion space designed to help couples navigate disagreements constructively.
 
-* **Resilient AI pipeline** — automatic fallback between AI providers, safeguards against malformed AI responses, and automatic recovery from processing failures prevent the application from becoming stuck in an inconsistent state.
+- Real-time communication between partners.
+- Context-aware AI mediation throughout discussions.
+- Separation of opinions and factual claims.
+- Structured final conclusions based on the discussion.
+- Customizable communication styles: Formal, Gentle, Playful, and Dramatic.
+- Dual AI provider integration using OpenRouter and Groq with automatic fallback.
+- Database-level safeguards against duplicate AI conclusions.
 
-## 🚀 Live Demo
+### Couple Q&A
 
-https://DUONEAR-grow-together.vercel.app
+- Interactive relationship questions across multiple categories.
+- Shared question sessions and answer history.
+- Privacy boundaries that prevent unauthorized access to answers.
+- Real-time session synchronization between partners.
+
+### Draw & Guess
+
+- Interactive drawing and guessing game for couples.
+- Shared game sessions, timed rounds, and guessing mechanics.
+- Chemistry scoring and shareable results.
+- Real-time game-state updates.
+
+### Activity Feed
+
+- Automatically generated relationship activity timeline.
+- Database-triggered activity logging.
+- Consistent tracking of goals, savings, checklists, check-ins, and other shared activities.
+
+### Personalization & Relationship Wrapped
+
+- Customizable share-card templates.
+- Relationship activity summaries and visual memories.
+- Screen-time tracking and relationship progression tiers.
+- Personalized icons and visual preferences.
+- Subscription-based access to premium customization.
+
+### Subscription & Payments
+
+- Free, Plus, and Pro subscription tiers.
+- Time-limited premium trials.
+- Integrated checkout through Mayar.
+- Server-side payment verification and subscription activation.
+- Idempotent payment settlement.
+- Subscription expiration handling and database-level premium entitlement enforcement.
+
+### Localization & Responsive Design
+
+- Indonesian and English localization support.
+- Responsive layouts for desktop and mobile devices.
+- Consistent navigation and reusable UI components.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS, Framer Motion, Lucide Icons |
+| State & Server Data | TanStack Query |
+| Forms & Validation | React Hook Form, Zod |
+| Backend | Supabase, PostgreSQL |
+| Authentication | Supabase Auth |
+| Authorization | PostgreSQL Row Level Security |
+| Serverless Functions | Supabase Edge Functions, Deno |
+| Real-time Communication | Supabase Realtime |
+| AI Integration | OpenRouter, Groq |
+| Payment Gateway | Mayar |
+| Internationalization | next-intl |
+| Unit & Component Testing | Vitest, React Testing Library |
+| Integration Testing | Vitest, Local Supabase |
+| End-to-End Testing | Playwright, Chromium |
+| Local Infrastructure | Docker, Supabase CLI |
+| Continuous Integration | GitHub Actions |
+| Version Control | Git, GitHub |
+| Deployment | Vercel |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U[Web Browser] --> N[Next.js App Router]
+    N --> Q[TanStack Query]
+    N --> API[Next.js API Routes]
+
+    Q --> AUTH[Supabase Auth]
+    Q --> DB[PostgreSQL]
+    Q --> RT[Supabase Realtime]
+    Q --> EF[Supabase Edge Functions]
+
+    AUTH --> DB
+    DB --> RLS[Row Level Security]
+    DB --> TR[Database Triggers]
+    DB --> RPC[Database Functions / RPC]
+
+    EF --> AI1[OpenRouter]
+    EF --> AI2[Groq]
+    EF --> DB
+
+    API --> PAY[Mayar Payment Gateway]
+    PAY --> WH[Payment Webhook]
+    WH --> SET[Server-side Payment Settlement]
+    SET --> DB
+```
+
+The application uses a feature-oriented architecture, separating presentation, server-state management, validation, API access, and database operations into dedicated modules.
+
+Business-critical authorization and data integrity rules are enforced at the database and server layers rather than relying exclusively on frontend restrictions.
+
+---
+
+## Architecture Highlights
+
+### Feature-Oriented Modular Architecture
+
+Application functionality is organized into independent feature modules containing API clients, query hooks, validation schemas, types, utilities, components, and automated tests.
+
+This structure improves maintainability, separation of concerns, and testability as the application grows.
+
+### Database-Level Authorization
+
+PostgreSQL Row Level Security policies enforce user and relationship-scoped data access.
+
+Integration tests verify that unauthorized users cannot access or modify another relationship's protected resources, including private Q&A sessions and subscription-related data.
+
+### Database-Driven Activity Logging
+
+Relationship activity records are generated through PostgreSQL triggers rather than manual logging in individual frontend operations.
+
+This centralizes activity logging and reduces inconsistencies across application workflows.
+
+### Real-Time Synchronization
+
+Supabase Realtime subscriptions synchronize selected application states between partners.
+
+TanStack Query manages server-state caching and invalidation, while dedicated Realtime hooks handle subscription lifecycle, event filtering, and cleanup.
+
+### Resilient AI Processing
+
+The AI discussion pipeline uses multiple AI providers with fallback mechanisms, response validation, and processing recovery safeguards.
+
+Database constraints help prevent duplicate final conclusions during concurrent requests.
+
+### Secure Payment Processing
+
+Payment creation, status verification, webhook handling, and subscription settlement are processed through server-side endpoints.
+
+Payment settlement includes invoice and amount verification, idempotency safeguards, and restricted subscription activation.
+
+### Subscription Entitlement Enforcement
+
+Premium features are protected through both application-level checks and database-level policies.
+
+Subscription expiration and trial eligibility are handled independently of frontend display state, reducing the risk of unauthorized premium access.
+
+### Screen-Time Coordination
+
+Screen-time tracking measures elapsed visible-page usage rather than blindly incrementing fixed counters.
+
+Browser Web Locks provide multi-tab coordination where supported, reducing duplicate tracking within the same browser environment.
+
+---
+
+## Project Structure
+
+```text
+duonear/
+├── .github/
+│   └── workflows/           # Continuous integration
+├── e2e/                     # Playwright browser tests
+├── messages/                # Localization resources
+├── public/                  # Static assets
+├── scripts/                 # Automated test runners
+├── src/
+│   ├── app/                 # Next.js routes, layouts and API endpoints
+│   ├── assets/              # Application visual assets
+│   ├── components/          # Shared UI and layout components
+│   ├── features/            # Feature-oriented application modules
+│   ├── i18n/                # Internationalization configuration
+│   ├── lib/                 # Shared utilities and service clients
+│   ├── providers/           # Application-level providers
+│   └── tests/               # Test infrastructure and integration tests
+├── supabase/
+│   ├── functions/           # Serverless Edge Functions
+│   └── migrations/          # Version-controlled database migrations
+├── playwright.config.ts
+└── package.json
+```
+
+Individual feature modules typically follow this structure:
+
+```text
+feature/
+├── api.ts
+├── queries.ts
+├── schemas.ts
+├── types.ts
+├── utils.ts
+├── components/
+└── *.test.ts
+```
+
+---
+
+## Automated Testing & Quality Assurance
+
+DUONEAR implements a multi-layered testing strategy covering isolated business logic, database behavior, UI components, and browser-based user workflows.
+
+### Testing Results
+
+| Testing Layer | Passed | Framework |
+|---|---:|---|
+| Unit & Component Tests | 1,052 | Vitest |
+| Database Integration Tests | 128 | Vitest + Supabase |
+| End-to-End Tests | 13 | Playwright |
+| **Total** | **1,193** | |
+
+All 1,193 automated tests passed during the Batch 7 validation cycle.
+
+### Unit & Component Testing
+
+- Input validation and error mapping.
+- API client behavior.
+- React Query cache management and invalidation.
+- Subscription expiration and premium entitlement utilities.
+- Payment processing and webhook behavior.
+- React component interactions.
+- Realtime subscription lifecycle and cleanup using mocks.
+
+### Database Integration Testing
+
+Integration tests run against a local Supabase environment with actual PostgreSQL operations.
+
+Coverage includes:
+
+- Authentication and relationship membership boundaries.
+- Row Level Security and unauthorized access rejection.
+- Shared goals, savings, notes, planner, and check-ins.
+- Q&A answer privacy.
+- Interactive game database workflows.
+- AI and debate authorization.
+- Subscription activation, expiration, and personalization entitlements.
+
+### End-to-End Testing
+
+Playwright tests execute user workflows in a real Chromium browser.
+
+Covered scenarios include:
+
+- Guest redirects and protected routes.
+- Authentication validation.
+- Relationship onboarding.
+- Two-account relationship pairing.
+- Authenticated feature navigation.
+- Indonesian and English login localization.
+- Mobile viewport usability.
+- Subscription hydration regression testing.
+
+### Unit Test Coverage
+
+| Metric | Coverage |
+|---|---:|
+| Statements | 33.67% |
+| Branches | 27.26% |
+| Functions | 34.39% |
+| Lines | 33.34% |
+
+Coverage was measured using the V8 coverage provider after Batch 6. The report reflects unit testing only and excludes database integration and browser-based E2E execution.
+
+Testing prioritizes business-critical logic, authorization boundaries, payment processing, and regression prevention. Broader UI component coverage remains an area for future improvement.
+
+---
+
+## Security & Reliability
+
+Security and reliability improvements implemented throughout development include:
+
+- Relationship-scoped database access policies.
+- Unauthorized data access regression tests.
+- Server-side payment verification.
+- Idempotent subscription settlement.
+- Restricted subscription activation.
+- Database-level premium entitlement enforcement.
+- Trial eligibility and subscription expiration handling.
+- AI and debate authorization safeguards.
+- Input validation through Zod.
+- Multi-tab screen-time coordination.
+- React hydration mismatch remediation.
+- Dependency vulnerability remediation.
+
+### Quality Gate
+
+| Check | Latest Recorded Result |
+|---|---|
+| Automated tests | 1,193 passed |
+| TypeScript validation | Passed |
+| Production build | Passed |
+| ESLint errors | 0 |
+| NPM dependency audit | 0 known vulnerabilities |
+| Production dependency audit | 0 known vulnerabilities |
+| Git diff validation | Passed |
+
+These results reflect the recorded Batch 7 validation cycle and are not a guarantee of complete security or defect-free behavior.
+
+---
+
+## Engineering Workflow
+
+Development follows an incremental, test-driven quality assurance workflow:
+
+1. Define a focused implementation or testing milestone.
+2. Create a dedicated Git feature branch.
+3. Implement tests and necessary application improvements.
+4. Execute targeted regression tests.
+5. Validate integration tests, TypeScript, linting, and production builds.
+6. Commit changes with descriptive commit messages.
+7. Push changes and open a Pull Request.
+8. Review automated CI checks before merging into the main branch.
+
+Seven structured testing and hardening batches have been completed and merged, covering authentication, core features, interactive features, AI functionality, subscription management, Realtime hooks, and browser-based testing.
+
+GitHub Actions provides automated CI validation. Playwright E2E tests currently run locally.
+
+---
+
+## Local Development
+
+### Prerequisites
+
+- Node.js and npm
+- Git
+- Docker
+- Supabase CLI
+
+### Installation
+
+```bash
+git clone https://github.com/farelkdhfi/duonear.git
+cd duonear
+npm ci
+```
+
+Configure the required environment variables for Supabase, AI providers, and payment integration before running the application.
+
+Never commit environment files containing credentials or service-role keys.
+
+### Start the Local Backend
+
+```bash
+npx supabase start
+```
+
+### Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+---
+
+## Running Tests
+
+### Unit Tests
+
+```bash
+npm run test:unit
+```
+
+### Integration Tests
+
+```bash
+npm run test:integration
+```
+
+### Full Unit & Integration Regression
+
+```bash
+npm run test:all
+```
+
+### Code Coverage
+
+```bash
+npm run test:coverage
+```
+
+### End-to-End Tests
+
+Install the Chromium browser:
+
+```bash
+npx playwright install chromium
+```
+
+Run the E2E suite:
+
+```bash
+npm run test:e2e
+```
+
+Open the browser test report:
+
+```bash
+npx playwright show-report
+```
+
+The E2E runner uses a local Supabase environment and isolated test accounts. Integration and E2E tests should not be executed against production user data.
+
+### Additional Quality Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm audit
+```
+
+---
+
+## Future Improvements
+
+- Dedicated Supabase Edge Function testing with mocked AI providers.
+- Live multi-client Realtime synchronization testing.
+- Expanded browser-level CRUD and user journey coverage.
+- Playwright integration into GitHub Actions.
+- Additional UI component and accessibility testing.
+- Further performance optimization and lint warning remediation.
+- Production observability and operational reliability improvements.
+
+---
+
+## Live Demo
+
+**Experience DUONEAR:** https://duonear.com
+
+---
+
+## Author
+
+Developed by [farelkdhfi](https://github.com/farelkdhfi).
+
+DUONEAR reflects an end-to-end approach to full-stack product development, combining user-centered design, relational database engineering, AI integration, payment processing, security boundaries, automated testing, and maintainable application architecture.
