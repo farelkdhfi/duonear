@@ -6,7 +6,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33)
-![Tests](https://img.shields.io/badge/Tests-1228%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-1238%20Passed-brightgreen)
 ![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)
 
 DUONEAR is a full-stack relationship management platform designed to help couples communicate, collaborate, and grow together through shared goals, emotional check-ins, financial planning, interactive activities, and AI-powered conversations.
@@ -89,6 +89,10 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 
 - Interactive drawing and guessing game for couples.
 - Shared game sessions, timed rounds, and guessing mechanics.
+- 500 database-backed words in Indonesian and English across three difficulty levels.
+- Locale-aware word selection, secret words, letter clues, round results, and chemistry cards.
+- Cross-language guess validation within shared game sessions, with existing scores and history preserved.
+- Restricted access to secret-word metadata and locale-aware query caching.
 - Chemistry scoring and shareable results.
 - Real-time game-state updates.
 
@@ -285,13 +289,13 @@ DUONEAR implements a multi-layered testing strategy covering isolated business l
 
 | Testing Layer | Passed | Framework |
 |---|---:|---|
-| Unit & Component Tests | 1,074 | Vitest |
-| Database Integration Tests | 137 | Vitest + Supabase |
+| Unit & Component Tests | 1,079 | Vitest |
+| Database Integration Tests | 142 | Vitest + Supabase |
 | Edge Function Authorization Tests | 4 | Vitest + Supabase Edge Runtime |
 | End-to-End Tests | 13 | Playwright |
-| **Total** | **1,228** | |
+| **Total** | **1,238** | |
 
-A total of 1,228 distinct automated tests passed across validation runs: 1,196 unit and database integration tests in the AI hardening regression run, 15 additional Q&A localization tests in subsequent targeted runs, four Edge Function authorization tests in a separate runtime-enabled run, and 13 Playwright tests at the preceding localization checkpoint. The four runtime tests are skipped by default unless explicitly enabled. The Q&A patch passed 76 targeted unit and component tests and 15 targeted integration tests, including existing tests. A full regression run after the Q&A patch has not been recorded.
+A total of 1,238 distinct automated tests passed across validation runs: 1,196 unit and database integration tests in the AI hardening regression run, 15 additional Q&A localization tests and 10 additional Draw & Guess localization tests in subsequent targeted runs, four Edge Function authorization tests in a separate runtime-enabled run, and 13 Playwright tests at the preceding localization checkpoint. The four runtime tests are skipped by default unless explicitly enabled. The Q&A patch passed 76 targeted unit and component tests and 15 targeted integration tests, including existing tests. The Draw & Guess patch passed 75 targeted unit tests and 25 targeted database integration tests, including existing tests. Production migration checks confirmed all 512 Q&A questions and 500 game words have English translations. Manual UI testing was reported successful after both deployments. A full regression run after these two patches has not been recorded.
 
 ### Unit & Component Testing
 
@@ -314,7 +318,7 @@ Coverage includes:
 - Shared goals, savings, notes, planner, and check-ins.
 - Q&A answer privacy and bilingual RPC access boundaries.
 - Locale selection, translation fallback, and answer-draft preservation.
-- Interactive game database workflows.
+- Interactive game database workflows, bilingual guess validation, and secret-word access restrictions.
 - AI and debate authorization.
 - Subscription activation, expiration, and personalization entitlements.
 - Atomic AI Assistant quota enforcement, concurrent requests, subscription upgrades, and usage retention after conversation deletion.
@@ -366,6 +370,7 @@ Security and reliability improvements implemented throughout development include
 - Trial eligibility and subscription expiration handling.
 - AI and debate authorization safeguards at the Edge Function boundary.
 - Atomic database-backed AI Assistant daily quotas resistant to concurrent requests and conversation deletion.
+- Restricted access to Draw & Guess secret-word metadata.
 - Input validation through Zod.
 - Multi-tab screen-time coordination.
 - React hydration mismatch remediation.
@@ -375,7 +380,7 @@ Security and reliability improvements implemented throughout development include
 
 | Check | Latest Recorded Result |
 |---|---|
-| Automated tests | 1,228 passed across validation runs |
+| Automated tests | 1,238 passed across validation runs |
 | TypeScript validation | Passed |
 | Production build | Passed |
 | ESLint errors | 0 |
@@ -383,7 +388,7 @@ Security and reliability improvements implemented throughout development include
 | Production dependency audit | 0 known vulnerabilities |
 | Git diff validation | Passed |
 
-These results reflect the localization, AI backend hardening, and targeted Q&A validation cycles, except for dependency audit results recorded during Batch 7. They are not a guarantee of complete security or defect-free behavior.
+These results reflect the localization, AI backend hardening, and targeted Q&A and Draw & Guess validation cycles, except for dependency audit results recorded during Batch 7. They are not a guarantee of complete security or defect-free behavior.
 
 ---
 
@@ -523,7 +528,7 @@ npm audit
 - Expanded Supabase Edge Function testing with mocked AI providers and successful bilingual response scenarios.
 - Server-side AI Debate request-frequency enforcement.
 - Further localization of database-backed content where appropriate.
-- Live multi-client Realtime synchronization testing.
+- Expanded automated live multi-client Realtime synchronization testing.
 - Expanded browser-level CRUD and user journey coverage.
 - Playwright integration into GitHub Actions.
 - Additional UI component and accessibility testing.
