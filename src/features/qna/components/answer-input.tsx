@@ -20,7 +20,7 @@ export function AnswerInput({ session, disabled = false }: AnswerInputProps) {
   const [answer, setAnswer] = useState(session.my_answer ?? "");
   const [prevQuestion, setPrevQuestion] = useState({
     id: session.session_id,
-    text: session.question_text,
+    questionId: session.question_id,
   });
 
   const { mutate: submitAnswer, isPending, error } = useSubmitAnswer();
@@ -34,9 +34,9 @@ export function AnswerInput({ session, disabled = false }: AnswerInputProps) {
    */
   if (
     prevQuestion.id !== session.session_id ||
-    prevQuestion.text !== session.question_text
+    prevQuestion.questionId !== session.question_id
   ) {
-    setPrevQuestion({ id: session.session_id, text: session.question_text });
+    setPrevQuestion({ id: session.session_id, questionId: session.question_id });
     setAnswer(session.my_answer ?? "");
   }
 

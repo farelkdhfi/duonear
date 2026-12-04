@@ -8,7 +8,8 @@ import {
   Loader2,
   Trash2,
 } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { getLocalizedQuestion } from "../localization";
 import { useQnaHistory, useDeleteSession, useSessionDetail } from "../queries";
 
 interface QnaHistoryProps {
@@ -104,6 +105,7 @@ function HistoryReveal({
 }
 
 export function QnaHistoryList({ currentUserId }: QnaHistoryProps) {
+  const locale = useLocale();
   const t = useTranslations("qna.history");
   const tcat = useTranslations("qna.categories");
   const format = useFormatter();
@@ -220,7 +222,7 @@ export function QnaHistoryList({ currentUserId }: QnaHistoryProps) {
 
                   <div className="mt-5">
                     <p className="line-clamp-2 text-[14px] font-medium leading-6 tracking-[-0.015em] text-white">
-                      {item.question_text}
+                      {getLocalizedQuestion(item, locale)}
                     </p>
 
                     <p className="mt-2 text-[10px] uppercase tracking-[0.12em] text-white/35">

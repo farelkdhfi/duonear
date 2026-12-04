@@ -43,7 +43,7 @@ export async function submitAnswer(sessionId: string, answerText: string) {
 }
 
 export async function getActiveSession(): Promise<ActiveQnaSession | null> {
-  const { data, error } = await supabase.rpc("get_active_qna_session");
+  const { data, error } = await supabase.rpc("get_active_qna_session_bilingual");
   if (error) throw toQnaError(error);
   return data?.[0] ?? null;
 }
@@ -51,7 +51,7 @@ export async function getActiveSession(): Promise<ActiveQnaSession | null> {
 export async function getSessionDetail(
   sessionId: string
 ): Promise<QnaSessionDetail> {
-  const { data, error } = await supabase.rpc("get_qna_session_detail", {
+  const { data, error } = await supabase.rpc("get_qna_session_detail_bilingual", {
     p_session_id: sessionId,
   });
 
@@ -63,7 +63,7 @@ export async function getHistory(
   limit: number = 20,
   offset: number = 0
 ): Promise<QnaHistoryItem[]> {
-  const { data, error } = await supabase.rpc("get_qna_history", {
+  const { data, error } = await supabase.rpc("get_qna_history_bilingual", {
     p_limit: limit,
     p_offset: offset,
   });

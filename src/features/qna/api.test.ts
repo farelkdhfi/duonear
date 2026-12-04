@@ -36,7 +36,7 @@ describe('qna API', () => {
   it('getActiveSession calls the expected RPC and returns its result', async () => {
     db.rpc.mockResolvedValue({data:[{session_id:'s'}],error:null})
     expect(await api.getActiveSession()).toEqual({session_id:'s'})
-    expect(db.rpc).toHaveBeenCalledWith('get_active_qna_session')
+    expect(db.rpc).toHaveBeenCalledWith('get_active_qna_session_bilingual')
   })
   it('getActiveSession propagates errors', async () => {
     db.rpc.mockResolvedValue({data:null,error:denied})
@@ -45,7 +45,7 @@ describe('qna API', () => {
   it('getSessionDetail calls the expected RPC and returns its result', async () => {
     db.rpc.mockResolvedValue({data:[{session_id:'s'}],error:null})
     expect(await api.getSessionDetail('s')).toEqual({session_id:'s'})
-    expect(db.rpc).toHaveBeenCalledWith('get_qna_session_detail',{p_session_id:'s'})
+    expect(db.rpc).toHaveBeenCalledWith('get_qna_session_detail_bilingual',{p_session_id:'s'})
   })
   it('getSessionDetail propagates errors', async () => {
     db.rpc.mockResolvedValue({data:null,error:denied})
@@ -54,7 +54,7 @@ describe('qna API', () => {
   it('getHistory calls the expected RPC and returns its result', async () => {
     db.rpc.mockResolvedValue({data:[{session_id:'s'}],error:null})
     expect(await api.getHistory(2, 4)).toEqual([{session_id:'s'}])
-    expect(db.rpc).toHaveBeenCalledWith('get_qna_history',{p_limit:2,p_offset:4})
+    expect(db.rpc).toHaveBeenCalledWith('get_qna_history_bilingual',{p_limit:2,p_offset:4})
   })
   it('getHistory propagates errors', async () => {
     db.rpc.mockResolvedValue({data:null,error:denied})
@@ -102,6 +102,6 @@ describe('qna API', () => {
   it('uses default pagination', async () => {
     db.rpc.mockResolvedValue({data:[],error:null})
     await api.getHistory()
-    expect(db.rpc).toHaveBeenCalledWith('get_qna_history',{p_limit:20,p_offset:0})
+    expect(db.rpc).toHaveBeenCalledWith('get_qna_history_bilingual',{p_limit:20,p_offset:0})
   })
 })

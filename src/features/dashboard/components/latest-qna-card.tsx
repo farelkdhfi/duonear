@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useFormatter, useTranslations } from 'next-intl'
+import { useFormatter, useLocale, useTranslations } from 'next-intl'
 import { ArrowUpRight, MessagesSquare } from 'lucide-react'
 
 import DarkCardShell from '@/components/ui/dark-card-shell'
 import { useQnaHistory } from '@/features/qna/queries'
+import { getLocalizedQuestion } from '@/features/qna/localization'
+import { getQnaErrorKey } from '@/features/qna/errors'
 
 const openButtonClass =
   'flex size-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/10 text-neutral-300 backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-neutral-900'
@@ -32,6 +34,9 @@ function CardHeader() {
 }
 
 export default function LatestQnaCard() {
+  const locale = useLocale()
+  const tcat = useTranslations('qna.categories')
+  const te = useTranslations('qna.errors')
   const t = useTranslations('dashboard.qna')
   const format = useFormatter()
 
@@ -58,7 +63,6 @@ export default function LatestQnaCard() {
   }
 
   if (error) {
-    // TODO i18n: error.message masih mentah, diganti error bertipe di Fase 6 (qna/api.ts)
     return (
       <DarkCardShell variant="violet" compact>
         <h3 className="break-words text-sm font-medium leading-snug tracking-[-0.04em] text-neutral-50">
@@ -66,7 +70,7 @@ export default function LatestQnaCard() {
         </h3>
 
         <p className="mt-1 text-[11px] leading-relaxed text-neutral-400">
-          {error.message}
+          {te(getQnaErrorKey(error))}
         </p>
       </DarkCardShell>
     )
@@ -111,14 +115,13 @@ export default function LatestQnaCard() {
       >
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-3 min-w-0 text-[13px] text-neutral-50">
-            {latest.question_text}
+            {getLocalizedQuestion(latest, locale)}
           </h3>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
-          {/* TODO Fase 4: category masih nilai mentah dari DB, nanti lewat category-info */}
           <span className="rounded-full border border-white/[0.08] bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium capitalize text-violet-300">
-            {latest.category}
+            {tcat(`${latest.category}.name`)}
           </span>
 
           <span className="text-[10px] tabular-nums text-neutral-500">
