@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useFormatter, useTimeZone, useTranslations } from 'next-intl'
+import { useFormatter, useTimeZone, useTranslations, useLocale } from 'next-intl'
 
 import { isSameZonedDay } from '@/lib/date'
 
@@ -140,6 +140,7 @@ function formatThoughtCount(count: number) {
 }
 
 function formatTime(dateString: string) {
+
   return new Date(dateString).toLocaleTimeString(
     'id-ID',
     {
@@ -862,6 +863,7 @@ export default function DebateRoom({
   currentUserId,
   members,
 }: DebateRoomProps) {
+  const locale = useLocale() === 'en' ? 'en' : 'id'
   const t = useTranslations('debates.room')
   const te = useTranslations('debates.errors')
   const tp = useTranslations('debates.personas')
@@ -904,9 +906,9 @@ export default function DebateRoom({
     useResolveDebate(relationshipId)
 
   const requestAiMutation =
-    useRequestAiAnalysis(debateId)
+    useRequestAiAnalysis(debateId, locale)
 
-  useAutoFinalVerdict(debateId)
+  useAutoFinalVerdict(debateId, locale)
 
   const isAiProcessingStale =
     !!debate?.ai_processing_started_at &&

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { forwardRef } from "react";
 import Image from "next/image";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
@@ -46,6 +47,9 @@ export const CountdownShareCard = forwardRef<
     },
     ref
   ) => {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
     const { data: preference } = useTemplatePreference(relationshipId);
 
     const { gradientClass } = resolveTemplateColors(preference ?? null);
@@ -54,24 +58,24 @@ export const CountdownShareCard = forwardRef<
 
     const meetupDate = new Date(countdown.meetup_date);
 
-    const formattedDate = meetupDate.toLocaleDateString("id-ID", {
+    const formattedDate = meetupDate.toLocaleDateString(uiLocale, {
       day: "numeric",
       month: "long",
       year: "numeric",
     });
 
-    const formattedTime = meetupDate.toLocaleTimeString("id-ID", {
+    const formattedTime = meetupDate.toLocaleTimeString(uiLocale, {
       hour: "2-digit",
       minute: "2-digit",
     });
 
-    const formattedDay = meetupDate.toLocaleDateString("id-ID", {
+    const formattedDay = meetupDate.toLocaleDateString(uiLocale, {
       weekday: "long",
     });
 
     const distance =
       countdown.distance_km !== null
-        ? Math.round(countdown.distance_km).toLocaleString("id-ID")
+        ? Math.round(countdown.distance_km).toLocaleString(uiLocale)
         : null;
 
     const locationA = countdown.location_user_a_text || "-";
@@ -83,10 +87,10 @@ export const CountdownShareCard = forwardRef<
       Boolean(countdown.location_user_b_text);
 
     const timeItems = [
-      { label: "Hari", value: timeLeft.days },
-      { label: "Jam", value: timeLeft.hours },
-      { label: "Menit", value: timeLeft.minutes },
-      { label: "Detik", value: timeLeft.seconds },
+      { label: featureText("days2"), value: timeLeft.days },
+      { label: featureText("hours"), value: timeLeft.hours },
+      { label: featureText("minutes"), value: timeLeft.minutes },
+      { label: featureText("seconds"), value: timeLeft.seconds },
     ];
 
     // Ukuran angka disamakan untuk semua kolom dan mengecil otomatis
@@ -123,9 +127,7 @@ export const CountdownShareCard = forwardRef<
           {/* Header */}
           <header className="flex shrink-0 items-start justify-between">
             <div className="min-w-0 flex-1 pr-4">
-              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
-                Your next moment
-              </p>
+              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-400">{featureText("yourNextMoment")}</p>
 
               <h1 className="mt-2 line-clamp-2 break-words text-[22px] font-semibold leading-[1.08] tracking-[-0.055em] text-neutral-900">
                 {countdown.title}
@@ -156,9 +158,7 @@ export const CountdownShareCard = forwardRef<
           <main className="flex min-h-0 flex-1 flex-col justify-center">
             {/* Countdown */}
             <section>
-              <p className="text-center text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
-                Counting down to
-              </p>
+              <p className="text-center text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-400">{featureText("countingDownTo")}</p>
 
               <div className="mt-7 grid grid-cols-4 gap-1">
                 {timeItems.map((item) => (
@@ -253,9 +253,7 @@ export const CountdownShareCard = forwardRef<
 
                 {distance && (
                   <div className="mt-2.5 flex items-center justify-between border-t border-neutral-900/5 pt-2.5">
-                    <p className="text-[7px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-                      Distance
-                    </p>
+                    <p className="text-[7px] font-semibold uppercase tracking-[0.16em] text-neutral-400">{featureText("distance")}</p>
 
                     <p className="text-[8px] font-medium text-neutral-500">
                       {distance} km
@@ -272,9 +270,7 @@ export const CountdownShareCard = forwardRef<
               }`}
             >
               <div className="min-w-0">
-                <p className="text-[7px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
-                  Together
-                </p>
+                <p className="text-[7px] font-semibold uppercase tracking-[0.2em] text-neutral-400">{featureText("together")}</p>
 
                 <p className="mt-1 truncate text-[9px] font-medium text-neutral-500">
                   {partnerAName}
@@ -284,9 +280,7 @@ export const CountdownShareCard = forwardRef<
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="text-[7px] font-semibold uppercase tracking-[0.2em] text-neutral-300">
-                  made with DUONEAR
-                </span>
+                <span className="text-[7px] font-semibold uppercase tracking-[0.2em] text-neutral-300">{featureText("madeWithDuonear")}</span>
 
                 <span className="size-1 rounded-full bg-neutral-300" />
               </div>

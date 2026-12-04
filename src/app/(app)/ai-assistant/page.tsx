@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Menu, Sparkles } from "lucide-react";
@@ -20,6 +22,7 @@ import { AiSidebar } from "@/features/ai-assistant/components/ai-sidebar";
 
 export default function AiAssistantLandingPage() {
   const router = useRouter();
+  const t = useTranslations("aiAssistant");
 
   const {
     data: relationshipDetails,
@@ -86,7 +89,7 @@ export default function AiAssistantLandingPage() {
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary">
         <div className="flex items-center gap-3 text-sm text-neutral-400">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-500" />
-          Memuat DUONEAR AI...
+          {t("loading")}
         </div>
       </div>
     );
@@ -101,12 +104,11 @@ export default function AiAssistantLandingPage() {
           </div>
 
           <h1 className="mt-5 text-lg font-semibold tracking-tight text-neutral-900">
-            Hubungkan pasanganmu dulu
+            {t("connectTitle")}
           </h1>
 
           <p className="mt-2 text-sm leading-6 text-neutral-500">
-            DUONEAR AI membutuhkan hubungan yang terhubung agar dapat
-            memahami konteks hubungan kalian.
+            {t("connectDescription")}
           </p>
         </div>
       </div>
@@ -133,8 +135,7 @@ export default function AiAssistantLandingPage() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-neutral-500">
-            Assistant pribadi untuk membantu memahami hubungan,
-            membaca pola, dan menemukan perspektif baru tentang kalian.
+            {t("premiumDescription")}
           </p>
 
           <div className="mt-7 rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-sm">
@@ -148,12 +149,11 @@ export default function AiAssistantLandingPage() {
 
               <div>
                 <p className="text-sm font-medium text-neutral-900">
-                  Tersedia di Plus & Pro
+                  {t("premiumTitle")}
                 </p>
 
                 <p className="mt-1 text-xs leading-5 text-neutral-500">
-                  Upgrade untuk mulai menggunakan DUONEAR AI
-                  dan mendapatkan insight yang lebih personal.
+                  {t("premiumUpgrade")}
                 </p>
               </div>
             </div>
@@ -207,12 +207,12 @@ export default function AiAssistantLandingPage() {
                   onSend={handleFirstMessage}
                   isSending={isStartingChat}
                   disabled={isLimitReached}
-                  disabledMessage={`Batas ${dailyLimit} pesan hari ini sudah tercapai. Coba lagi besok.`}
+                  disabledMessage={t("limitTomorrow", { limit: dailyLimit })}
                 />
 
                 <div className="mt-2 flex items-center justify-center">
                   <span className="text-[10px] text-description">
-                    DUONEAR AI dapat membuat kesalahan
+                    {t("disclaimer")}
                   </span>
                 </div>
               </div>
@@ -231,13 +231,11 @@ export default function AiAssistantLandingPage() {
 
                     <div className="-mt-1">
                       <h1 className="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-[36px]">
-                        Ceritakan tentang kalian.
+                        {t("welcome")}
                       </h1>
 
                       <p className="mx-auto mt-3 max-w-xl text-[13px] leading-6 text-description sm:text-sm">
-                        Tanyakan apa pun tentang hubungan kalian.
-                        DUONEAR AI dapat memahami konteks dari mood,
-                        goals, planner, Q&A, dan percakapan sebelumnya.
+                        {t("welcomeDescription")}
                       </p>
                     </div>
                   </div>
@@ -254,18 +252,18 @@ export default function AiAssistantLandingPage() {
                   onSend={handleFirstMessage}
                   isSending={false}
                   disabled={isLimitReached}
-                  disabledMessage={`Batas ${dailyLimit} pesan hari ini sudah tercapai. Coba lagi besok.`}
+                  disabledMessage={t("limitTomorrow", { limit: dailyLimit })}
                 />
 
                 <div className="mt-2.5 flex items-center justify-center gap-2">
                   <span className="text-[10px] text-neutral-400">
-                    {messagesSentToday ?? 0}/{dailyLimit} pesan hari ini
+                    {t("dailyCount", { used: messagesSentToday ?? 0, limit: dailyLimit })}
                   </span>
 
                   <span className="h-0.5 w-0.5 rounded-full bg-neutral-300" />
 
                   <span className="text-[10px] text-neutral-400">
-                    DUONEAR AI dapat membuat kesalahan
+                    {t("disclaimer")}
                   </span>
                 </div>
               </div>

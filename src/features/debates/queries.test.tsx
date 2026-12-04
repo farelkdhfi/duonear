@@ -143,6 +143,14 @@ describe('debates query behavior', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: hooks.debatesKeys.detail('d') })
     unmount(); client.clear()
   })
+  it('passes the selected locale to the AI mutation', async () => {
+    vi.mocked(api.requestAiAnalysis).mockResolvedValue({})
+    const { client, wrapper } = setup()
+    const { result, unmount } = renderHook(() => hooks.useRequestAiAnalysis('d', 'en'), { wrapper })
+    await act(async () => { await result.current.mutateAsync({ debateId: 'd' }) })
+    expect(api.requestAiAnalysis).toHaveBeenLastCalledWith({ debateId: 'd', locale: 'en' })
+    unmount(); client.clear()
+  })
   it('useRequestAiAnalysis does not invalidate on failure', async () => {
     vi.mocked(api.requestAiAnalysis).mockRejectedValue(new Error('failed'))
     const { client, wrapper, invalidate } = setup()

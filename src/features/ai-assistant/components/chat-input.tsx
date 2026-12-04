@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Loader2, SendHorizonal } from "lucide-react";
 
@@ -16,6 +18,7 @@ export function ChatInput({
   disabled,
   disabledMessage,
 }: ChatInputProps) {
+  const t = useTranslations("aiAssistant");
   const [input, setInput] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -59,12 +62,12 @@ export function ChatInput({
     return (
       <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 px-4 py-3.5 text-center shadow-sm">
         <p className="text-xs font-medium text-amber-400">
-          Batas pesan hari ini sudah tercapai
+          {t("limitReached")}
         </p>
 
         <p className="mt-1 text-[10px] leading-4 text-amber-400/70">
           {disabledMessage ??
-            "Coba lagi besok untuk melanjutkan percakapan."}
+            t("tryTomorrow")}
         </p>
       </div>
     );
@@ -89,7 +92,7 @@ export function ChatInput({
             handleSubmit(e);
           }
         }}
-        placeholder="Tanya sesuatu..."
+        placeholder={t("placeholder")}
         rows={1}
         className={`min-h-[44px] max-h-[180px] min-w-0 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-sm leading-6 text-secondary outline-none placeholder:text-description ${
           isExpanded ? "w-full" : "flex-1"
@@ -107,7 +110,7 @@ export function ChatInput({
         <button
           type="submit"
           disabled={!canSend}
-          aria-label="Kirim pesan"
+          aria-label={t("send")}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-subprimary text-secondary transition disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSending ? (

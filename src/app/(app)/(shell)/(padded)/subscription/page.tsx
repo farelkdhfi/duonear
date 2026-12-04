@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { useState } from "react";
 import { useHydrated } from "@/features/subscription/use-hydrated";
 import {
@@ -29,10 +30,10 @@ import {
 import Header from "@/components/layout/header";
 import Link from "next/link";
 
-function formatDate(dateString: string | null): string {
+function formatDate(dateString: string | null, locale: string): string {
   if (!dateString) return "-";
 
-  return new Date(dateString).toLocaleDateString("id-ID", {
+  return new Date(dateString).toLocaleDateString(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -40,6 +41,9 @@ function formatDate(dateString: string | null): string {
 }
 
 export default function SubscriptionPage() {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
   const { data: subscription, isLoading } = useMySubscription();
 
   const {
@@ -56,9 +60,7 @@ export default function SubscriptionPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center bg-primary">
         <div className="flex items-center gap-2 text-xs text-description">
-          <Loader2 size={14} className="animate-spin" />
-          Memuat langganan...
-        </div>
+          <Loader2 size={14} className="animate-spin" />{featureText("loadingSubscription")}</div>
       </div>
     );
   }
@@ -71,14 +73,9 @@ export default function SubscriptionPage() {
             <HeartPlus size={17} className="text-pink-400" />
           </div>
 
-          <h2 className="mt-5 text-lg font-semibold tracking-[-0.04em] text-secondary">
-            Belum terhubung
-          </h2>
+          <h2 className="mt-5 text-lg font-semibold tracking-[-0.04em] text-secondary">{featureText("notConnectedYet")}</h2>
 
-          <p className="mt-2 text-sm leading-6 text-description">
-            Hubungkan relationship kamu terlebih dahulu untuk mengelola
-            langganan DUONEAR.
-          </p>
+          <p className="mt-2 text-sm leading-6 text-description">{featureText("connectWithYourPartnerBeforeManagingYourDuonearSubscription")}</p>
         </div>
       </div>
     );
@@ -108,46 +105,46 @@ export default function SubscriptionPage() {
       icon: MessageSquare,
       label: "AI Debate",
       value: isPro
-        ? "Unlimited"
+        ? featureText("unlimited")
         : isPlus
-          ? "10 pesan / room"
-          : "3 pesan / room",
+          ? featureText("10MessagesRoom")
+          : featureText("3MessagesRoom"),
     },
     {
       icon: CalendarDays,
-      label: "Debate room",
+      label: featureText("debateRoom"),
       value: isPro
-        ? "Unlimited / bulan"
+        ? featureText("unlimitedMonth")
         : isPlus
-          ? "10 room / bulan"
-          : "3 room / bulan",
+          ? featureText("10RoomsMonth")
+          : featureText("3RoomsMonth"),
     },
     {
       icon: CalendarDays,
-      label: "Countdown aktif",
+      label: featureText("activeCountdowns2"),
       value: isPro
-        ? "Unlimited"
+        ? featureText("unlimited")
         : isPlus
-          ? "3 countdown"
+          ? featureText("3Countdowns")
           : "1 countdown",
     },
     {
       icon: Smile,
-      label: "Mood check-in",
+      label: featureText("moodCheckIn"),
       value: isPro
-        ? "Unlimited"
+        ? featureText("unlimited")
         : isPlus
-          ? "10x / hari"
-          : "3x / hari",
+          ? featureText("10EditsDay")
+          : featureText("3EditsDay"),
     },
     {
       icon: Palette,
-      label: "Share card",
+      label: featureText("shareCard"),
       value: isPro
-        ? "Semua + custom"
+        ? featureText("allCustom")
         : isPlus
-          ? "5 template + custom"
-          : "2 template gratis",
+          ? featureText("5TemplatesCustom")
+          : featureText("2FreeTemplates"),
     },
   ];
 
@@ -157,8 +154,8 @@ export default function SubscriptionPage() {
         <div className="mx-auto">
           {/* HEADER */}
           <Header
-            title="Subscription"
-            description="Kelola akses DUONEAR dan lihat ruang yang tersedia untuk relationship kalian."
+            title={featureText("subscription")}
+            description={featureText("manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship")}
           />
 
           {/* CURRENT PLAN */}
@@ -217,7 +214,7 @@ export default function SubscriptionPage() {
                         }`}
                       >
                         {trial
-                          ? "Trial Premium"
+                          ? featureText("premiumTrial")
                           : isPro
                             ? "Pro"
                             : isPlus
@@ -233,12 +230,12 @@ export default function SubscriptionPage() {
                         }`}
                       >
                         {trial
-                          ? "Akses premium kamu sedang aktif."
+                          ? featureText("yourPremiumAccessIsActive")
                           : isPro
-                            ? "Akses penuh untuk semua ruang DUONEAR."
+                            ? featureText("fullAccessToEverythingInDuonear")
                             : isPlus
-                              ? "Lebih banyak ruang untuk relationship kalian."
-                              : "Ruang dasar untuk tetap connected."}
+                              ? featureText("moreRoomForYourRelationship")
+                              : featureText("theEssentialsForStayingConnected")}
                       </p>
                     </div>
                   </div>
@@ -270,18 +267,17 @@ export default function SubscriptionPage() {
                       <span>
                         <span className="font-medium">
                           {daysLeft === 0
-                            ? "Berakhir hari ini"
-                            : `Berakhir dalam ${daysLeft} hari`}
+                            ? featureText("endsToday")
+                            : featureText("endsInDays", { days: daysLeft ?? 0 })}
                         </span>
                         <span className="ml-1.5 opacity-60">
-                          · {formatDate(expiryDate)}
+                          · {formatDate(expiryDate, uiLocale)}
                         </span>
                       </span>
                     ) : (
-                      <span>
-                        Berakhir pada{" "}
+                      <span>{featureText("endsOn")}{" "}
                         <span className="text-secondary">
-                          {formatDate(expiryDate)}
+                          {formatDate(expiryDate, uiLocale)}
                         </span>
                       </span>
                     )}
@@ -295,13 +291,9 @@ export default function SubscriptionPage() {
           <section className="mb-10">
             <div className="mb-3 flex items-end justify-between">
               <div>
-                <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-description">
-                  Current access
-                </span>
+                <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-description">{featureText("currentAccess")}</span>
 
-                <h3 className="mt-2 text-sm font-semibold tracking-[-0.045em] text-secondary">
-                  Fitur yang kamu punya
-                </h3>
+                <h3 className="mt-2 text-sm font-semibold tracking-[-0.045em] text-secondary">{featureText("yourAvailableFeatures")}</h3>
               </div>
             </div>
 
@@ -347,9 +339,7 @@ export default function SubscriptionPage() {
           {/* TRIAL */}
           <section className="mb-10">
             <div className="mb-3">
-              <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-description">
-                Free experience
-              </span>
+              <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-description">{featureText("freeExperience")}</span>
             </div>
 
             <div className="rounded-[1.5rem] border border-white/10 bg-primary p-5 sm:p-6">
@@ -366,14 +356,14 @@ export default function SubscriptionPage() {
                   <div>
                     <h3 className="text-sm font-semibold tracking-[-0.035em] text-secondary">
                       {subscription.has_used_trial
-                        ? "Trial sudah digunakan"
-                        : "Coba DUONEAR+ gratis"}
+                        ? featureText("trialAlreadyUsed")
+                        : featureText("tryDuonearForFree")}
                     </h3>
 
                     <p className="mt-1.5 max-w-md text-xs leading-5 text-description">
                       {subscription.has_used_trial
-                        ? "Kamu sudah pernah menggunakan trial premium selama 3 hari."
-                        : "Nikmati akses Plus selama 3 hari tanpa biaya."}
+                        ? featureText("youHaveAlreadyUsedYour3DayPremiumTrial")
+                        : featureText("enjoyPlusAccessFor3DaysAtNoCost")}
                     </p>
                   </div>
                 </div>
@@ -386,29 +376,23 @@ export default function SubscriptionPage() {
                   >
                     {isTrialPending ? (
                       <>
-                        <Loader2 size={13} className="animate-spin" />
-                        Mengaktifkan...
-                      </>
+                        <Loader2 size={13} className="animate-spin" />{featureText("activating")}</>
                     ) : (
-                      <>
-                        Mulai trial
-                      </>
+                      <>{featureText("startTrial")}</>
                     )}
                   </button>
                 )}
 
                 {trialSuccess && (
                   <div className="flex shrink-0 items-center gap-2 text-sm font-medium text-emerald-500">
-                    <CheckCircle2 size={15} />
-                    Trial aktif
-                  </div>
+                    <CheckCircle2 size={15} />{featureText("trialActive")}</div>
                 )}
               </div>
 
               {trialError && (
                 <div className="mt-5 border-t border-white/10 pt-4">
                   <p className="text-xs text-rose-500">
-                    {trialError.message}
+                    {featureText(trialError.message.includes("Trial sudah pernah digunakan") ? "trialErrorUsed" : "trialErrorUnknown")}
                   </p>
                 </div>
               )}
@@ -426,29 +410,22 @@ export default function SubscriptionPage() {
                   <div className="flex items-center gap-2">
                     <Crown size={14} className="text-pink-200" />
 
-                    <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-description">
-                      DUONEAR plan
-                    </span>
+                    <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-description">{featureText("duonearPlan")}</span>
                   </div>
 
                   <h3 className="mt-5 max-w-lg text-lg font-semibold leading-[1.05] tracking-[-0.055em] sm:text-3xl">
                     {nearingExpiry
-                      ? "Keep your premium moments going."
-                      : "Make more space for your relationship."}
+                      ? featureText("keepYourPremiumMomentsGoing")
+                      : featureText("makeMoreSpaceForYourRelationship")}
                   </h3>
 
-                  <p className="mt-3 max-w-md text-xs leading-6 text-description">
-                    Lebih banyak ruang untuk debate, countdown, check-in, dan
-                    momen yang ingin kalian simpan bersama.
-                  </p>
+                  <p className="mt-3 max-w-md text-xs leading-6 text-description">{featureText("moreRoomForDebatesCountdownsCheckInsAndMemoriesYouWantToKeepTogether")}</p>
 
                   <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <Link
                       href="/subscription/plan"
                       className="group flex items-center justify-center gap-3 rounded-full border border-white/10 bg-subprimary px-5 py-3 text-sm font-medium text-secondary transition hover:bg-subprimary"
-                    >
-                      Lihat Premium
-                    </Link>
+                    >{featureText("explorePremium")}</Link>
                   </div>
                 </div>
               </div>
@@ -458,14 +435,10 @@ export default function SubscriptionPage() {
           {/* FOOTER */}
           {isPaid && !nearingExpiry && (
             <div className="mt-7 flex flex-col gap-2 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-              <p className="text-[9px] text-description">
-                DUONEAR gives you more room for the moments that matter.
-              </p>
+              <p className="text-[9px] text-description">{featureText("duonearGivesYouMoreRoomForTheMomentsThatMatter")}</p>
 
               <div className="flex items-center justify-center gap-2 text-[8px] uppercase tracking-[0.14em] text-description">
-                <span className="size-1 rounded-full bg-pink-300" />
-                Private for two
-              </div>
+                <span className="size-1 rounded-full bg-pink-300" />{featureText("privateForTwo")}</div>
             </div>
           )}
         </div>

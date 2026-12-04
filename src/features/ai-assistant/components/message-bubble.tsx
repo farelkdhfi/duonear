@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { memo, useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -11,13 +13,7 @@ interface MessageBubbleProps {
   message: AiAssistantMessage;
 }
 
-const TOOL_LABELS: Record<string, string> = {
-  get_mood_summary: "Mood Check-in",
-  get_goals_summary: "Couple Goals",
-  get_qna_history: "Riwayat Q&A",
-  get_debate_history: "Riwayat AI Debate",
-  get_planner_events: "Planner",
-};
+
 
 
 export function UserBubble({ children }: { children: React.ReactNode }) {
@@ -141,6 +137,7 @@ const remarkPlugins = [remarkGfm, remarkBreaks];
 /* ---------- Message bubble ---------- */
 
 function MessageBubbleBase({ message }: MessageBubbleProps) {
+  const t = useTranslations("aiAssistant");
   const [copied, setCopied] = useState(false);
   const isUser = message.role === "user";
 
@@ -159,6 +156,13 @@ function MessageBubbleBase({ message }: MessageBubbleProps) {
   }
 
   const tools = message.tools_used ?? [];
+  const toolLabels: Record<string, string> = {
+    get_mood_summary: t("get_mood_summary"),
+    get_goals_summary: t("get_goals_summary"),
+    get_qna_history: t("get_qna_history"),
+    get_debate_history: t("get_debate_history"),
+    get_planner_events: t("get_planner_events"),
+  };
 
   return (
     <div className="group flex items-start gap-3">
@@ -179,18 +183,18 @@ function MessageBubbleBase({ message }: MessageBubbleProps) {
               className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-primary px-2 py-0.5 text-[10px] font-medium text-description"
             >
               <Database size={9} />
-              {TOOL_LABELS[tool] ?? tool}
+              {toolLabels[tool] ?? tool}
             </span>
           ))}
 
           <button
             type="button"
             onClick={handleCopy}
-            aria-label="Salin balasan"
+            aria-label={t("copyReply")}
             className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[10px] font-medium text-description transition hover:bg-white/10 hover:text-secondary md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
           >
             {copied ? <Check size={11} /> : <Copy size={11} />}
-            {copied ? "Tersalin" : "Salin"}
+            {copied ? t("copied") : t("copy")}
           </button>
         </div>
       </div>

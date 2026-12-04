@@ -6,7 +6,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33)
-![Tests](https://img.shields.io/badge/Tests-1193%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-1213%20Passed-brightgreen)
 ![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)
 
 DUONEAR is a full-stack relationship management platform designed to help couples communicate, collaborate, and grow together through shared goals, emotional check-ins, financial planning, interactive activities, and AI-powered conversations.
@@ -58,6 +58,9 @@ Beyond its user-facing features, DUONEAR demonstrates practical software enginee
 - Conversational AI assistant for relationship-related discussions.
 - Conversation history and contextual interactions.
 - Dedicated server-side AI processing through Supabase Edge Functions.
+- Conversation-owner and relationship-membership authorization at the Edge Function boundary.
+- Atomic daily usage quotas enforced in PostgreSQL (Free: 0, Plus: 5, Pro: 20 messages per user per UTC day).
+- Locale-aware AI response instructions for Indonesian and English.
 
 ### AI Debate
 
@@ -70,6 +73,8 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 - Customizable communication styles: Formal, Gentle, Playful, and Dramatic.
 - Dual AI provider integration using OpenRouter and Groq with automatic fallback.
 - Database-level safeguards against duplicate AI conclusions.
+- Edge Function authentication and relationship-membership checks before transcript retrieval.
+- Locale-aware mediation and final-verdict response instructions.
 
 ### Couple Q&A
 
@@ -110,7 +115,8 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 
 ### Localization & Responsive Design
 
-- Indonesian and English localization support.
+- Expanded Indonesian and English localization across AI features, Draw & Guess, subscriptions, checkout, Wrapped, screen time, share templates, and countdowns.
+- Locale-aware presentation of dates, numbers, and durations, while preserving existing user-generated content.
 - Responsive layouts for desktop and mobile devices.
 - Consistent navigation and reusable UI components.
 
@@ -277,12 +283,13 @@ DUONEAR implements a multi-layered testing strategy covering isolated business l
 
 | Testing Layer | Passed | Framework |
 |---|---:|---|
-| Unit & Component Tests | 1,052 | Vitest |
-| Database Integration Tests | 128 | Vitest + Supabase |
+| Unit & Component Tests | 1,063 | Vitest |
+| Database Integration Tests | 133 | Vitest + Supabase |
+| Edge Function Authorization Tests | 4 | Vitest + Supabase Edge Runtime |
 | End-to-End Tests | 13 | Playwright |
-| **Total** | **1,193** | |
+| **Total** | **1,213** | |
 
-All 1,193 automated tests passed during the Batch 7 validation cycle.
+A total of 1,213 automated tests passed across validation runs: 1,196 unit and database integration tests in the final regression run, four Edge Function authorization tests in a separate runtime-enabled run, and 13 Playwright tests at the preceding localization checkpoint. The four runtime tests are skipped by default unless explicitly enabled.
 
 ### Unit & Component Testing
 
@@ -307,6 +314,11 @@ Coverage includes:
 - Interactive game database workflows.
 - AI and debate authorization.
 - Subscription activation, expiration, and personalization entitlements.
+- Atomic AI Assistant quota enforcement, concurrent requests, subscription upgrades, and usage retention after conversation deletion.
+
+### Edge Function Authorization Testing
+
+Four runtime-enabled integration tests exercise direct requests to the local AI Edge Functions, including rejection of unauthorized conversation access, cross-relationship debate access, and Free-tier AI Assistant requests before provider invocation.
 
 ### End-to-End Testing
 
@@ -349,7 +361,8 @@ Security and reliability improvements implemented throughout development include
 - Restricted subscription activation.
 - Database-level premium entitlement enforcement.
 - Trial eligibility and subscription expiration handling.
-- AI and debate authorization safeguards.
+- AI and debate authorization safeguards at the Edge Function boundary.
+- Atomic database-backed AI Assistant daily quotas resistant to concurrent requests and conversation deletion.
 - Input validation through Zod.
 - Multi-tab screen-time coordination.
 - React hydration mismatch remediation.
@@ -359,7 +372,7 @@ Security and reliability improvements implemented throughout development include
 
 | Check | Latest Recorded Result |
 |---|---|
-| Automated tests | 1,193 passed |
+| Automated tests | 1,213 passed across validation runs |
 | TypeScript validation | Passed |
 | Production build | Passed |
 | ESLint errors | 0 |
@@ -367,7 +380,7 @@ Security and reliability improvements implemented throughout development include
 | Production dependency audit | 0 known vulnerabilities |
 | Git diff validation | Passed |
 
-These results reflect the recorded Batch 7 validation cycle and are not a guarantee of complete security or defect-free behavior.
+These results reflect the latest localization and AI backend hardening validation cycle, except for dependency audit results recorded during Batch 7. They are not a guarantee of complete security or defect-free behavior.
 
 ---
 
@@ -447,6 +460,22 @@ npm run test:integration
 npm run test:all
 ```
 
+### Edge Function Authorization Tests
+
+With local Supabase running, start the Edge Runtime in a separate terminal:
+
+```bash
+npx supabase functions serve
+```
+
+Run the opt-in suite in PowerShell:
+
+```powershell
+$env:DUONEAR_TEST_EDGE = "1"
+npm run test:integration -- src/tests/integration/ai-edge-authorization.test.ts
+Remove-Item Env:DUONEAR_TEST_EDGE
+```
+
 ### Code Coverage
 
 ```bash
@@ -488,7 +517,9 @@ npm audit
 
 ## Future Improvements
 
-- Dedicated Supabase Edge Function testing with mocked AI providers.
+- Expanded Supabase Edge Function testing with mocked AI providers and successful bilingual response scenarios.
+- Server-side AI Debate request-frequency enforcement.
+- Further localization of database-backed content where appropriate.
 - Live multi-client Realtime synchronization testing.
 - Expanded browser-level CRUD and user journey coverage.
 - Playwright integration into GitHub Actions.

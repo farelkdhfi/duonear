@@ -1,6 +1,7 @@
 import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { TestLocale } from '@/tests/helpers/locale'
 import { createTestQueryClient, renderWithQuery } from '@/tests/helpers/render'
 
 vi.mock('../api', () => ({
@@ -36,11 +37,12 @@ const statusOf = (status: 'pending' | 'paid' | 'expired' | 'failed') => ({
 function renderPanel(
   props: Partial<React.ComponentProps<typeof CheckoutPanel>> = {},
   client = createTestQueryClient(),
+  locale: 'id' | 'en' = 'id',
 ) {
   const onBack = vi.fn()
   const onClose = vi.fn()
   const utils = renderWithQuery(
-    <CheckoutPanel plan="plus" onBack={onBack} onClose={onClose} {...props} />,
+    <TestLocale locale={locale}><CheckoutPanel plan="plus" onBack={onBack} onClose={onClose} {...props} /></TestLocale>,
     client,
   )
   return { onBack, onClose, ...utils }
@@ -54,6 +56,13 @@ describe('CheckoutPanel', () => {
   })
 
   describe('form', () => {
+    it('localizes the checkout and invalid phone feedback in English', async () => {
+      renderPanel({}, createTestQueryClient(), 'en')
+      await userEvent.type(screen.getByLabelText(/phone number/i), '123')
+      await userEvent.click(screen.getByRole('button', { name: /pay/i }))
+      expect(screen.getByText(/enter a valid phone number/i)).toBeInTheDocument()
+      expect(createPayment).not.toHaveBeenCalled()
+    })
     it('menampilkan nama paket dan harga', () => {
       renderPanel({ plan: 'plus' })
       expect(screen.getByText('DUONEAR Plus')).toBeInTheDocument()

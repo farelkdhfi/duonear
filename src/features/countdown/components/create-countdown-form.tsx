@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCreateCountdown } from "../queries";
 import type { CountdownMember } from "../types";
@@ -41,6 +42,8 @@ export function CreateCountdownForm({
   onClose,
   onSuccess,
 }: CreateCountdownFormProps) {
+  const featureText = useTranslations("featureUi");
+
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
@@ -137,18 +140,11 @@ export function CreateCountdownForm({
             {/* Header */}
             <div className="flex items-start justify-between gap-6">
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-description">
-                  Couple countdown
-                </p>
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-description">{featureText("coupleCountdown")}</p>
 
-                <h2 className="mt-4 text-3xl font-semibold leading-none tracking-[-0.055em] text-secondary sm:text-4xl">
-                  Count the days.
-                </h2>
+                <h2 className="mt-4 text-3xl font-semibold leading-none tracking-[-0.055em] text-secondary sm:text-4xl">{featureText("countTheDays")}</h2>
 
-                <p className="mt-4 max-w-md text-[13px] leading-6 text-description sm:text-sm">
-                  Create something worth waiting for and make the distance
-                  feel a little closer.
-                </p>
+                <p className="mt-4 max-w-md text-[13px] leading-6 text-description sm:text-sm">{featureText("createSomethingWorthWaitingForAndMakeTheDistanceFeelALittleCloser")}</p>
               </div>
 
               <button
@@ -156,9 +152,7 @@ export function CreateCountdownForm({
                 onClick={handleClose}
                 disabled={isPending}
                 className="shrink-0 rounded-full bg-subprimary px-4 py-2 text-[12px] font-medium text-description transition hover:text-secondary disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Close
-              </button>
+              >{featureText("close")}</button>
             </div>
 
             {/* Form */}
@@ -167,23 +161,21 @@ export function CreateCountdownForm({
                 {/* Moment */}
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-description">
-                      Moment
-                    </span>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-description">{featureText("moment")}</span>
                     <div className="h-px flex-1 bg-white/10" />
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     {/* Title */}
                     <div className="sm:col-span-2">
-                      <FieldLabel htmlFor="countdown-title">Title</FieldLabel>
+                      <FieldLabel htmlFor="countdown-title">{featureText("title")}</FieldLabel>
 
                       <input
                         id="countdown-title"
                         type="text"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        placeholder="Ketemu di Jakarta"
+                        placeholder={featureText("meetUpInJakarta")}
                         required
                         className={inputClass}
                       />
@@ -191,9 +183,7 @@ export function CreateCountdownForm({
 
                     {/* Location */}
                     <div className="sm:col-span-2">
-                      <FieldLabel htmlFor="countdown-location">
-                        Meeting location
-                      </FieldLabel>
+                      <FieldLabel htmlFor="countdown-location">{featureText("meetingLocation")}</FieldLabel>
 
                       <input
                         id="countdown-location"
@@ -204,29 +194,23 @@ export function CreateCountdownForm({
                         className={inputClass}
                       />
 
-                      <p className={hintClass}>
-                        Optional · Tempat kalian akan bertemu.
-                      </p>
+                      <p className={hintClass}>{featureText("optionalWhereYouWillMeet2")}</p>
                     </div>
 
                     {/* Description */}
                     <div className="sm:col-span-2">
-                      <FieldLabel htmlFor="countdown-description">
-                        Description
-                      </FieldLabel>
+                      <FieldLabel htmlFor="countdown-description">{featureText("description")}</FieldLabel>
 
                       <textarea
                         id="countdown-description"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        placeholder="Ga sabar ketemu kamu..."
+                        placeholder={featureText("canTWaitToSeeYou")}
                         rows={4}
                         className={`${inputClass} min-h-[100px] resize-none leading-6`}
                       />
 
-                      <p className={hintClass}>
-                        Optional · Tambahkan catatan kecil untuk momen ini.
-                      </p>
+                      <p className={hintClass}>{featureText("optionalAddALittleNoteForThisMoment")}</p>
                     </div>
                   </div>
                 </div>
@@ -234,16 +218,14 @@ export function CreateCountdownForm({
                 {/* When */}
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-description">
-                      When
-                    </span>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-description">{featureText("when")}</span>
                     <div className="h-px flex-1 bg-white/10" />
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     {/* Date */}
                     <div>
-                      <FieldLabel htmlFor="meetupDate">Meetup date</FieldLabel>
+                      <FieldLabel htmlFor="meetupDate">{featureText("meetupDate")}</FieldLabel>
 
                       <input
                         id="meetupDate"
@@ -256,15 +238,13 @@ export function CreateCountdownForm({
                       />
 
                       {!meetupDate && (
-                        <p className={hintClass}>
-                          Pilih tanggal yang ingin kalian tunggu.
-                        </p>
+                        <p className={hintClass}>{featureText("chooseTheDateYouAreLookingForwardTo")}</p>
                       )}
                     </div>
 
                     {/* Time */}
                     <div>
-                      <FieldLabel htmlFor="meetupTime">Time</FieldLabel>
+                      <FieldLabel htmlFor="meetupTime">{featureText("time")}</FieldLabel>
 
                       <input
                         id="meetupTime"
@@ -281,9 +261,7 @@ export function CreateCountdownForm({
                 {/* Distance */}
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-description">
-                      Distance
-                    </span>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-description">{featureText("distance")}</span>
                     <div className="h-px flex-1 bg-white/10" />
                   </div>
 
@@ -322,9 +300,7 @@ export function CreateCountdownForm({
 
                     {/* Distance */}
                     <div className="sm:col-span-2">
-                      <FieldLabel htmlFor="distanceKm">
-                        Travel distance
-                      </FieldLabel>
+                      <FieldLabel htmlFor="distanceKm">{featureText("travelDistance")}</FieldLabel>
 
                       <div className="relative">
                         <input
@@ -343,9 +319,7 @@ export function CreateCountdownForm({
                         </span>
                       </div>
 
-                      <p className={hintClass}>
-                        Optional · Jarak perjalanan antara kalian.
-                      </p>
+                      <p className={hintClass}>{featureText("optionalTheTravelDistanceBetweenYou")}</p>
                     </div>
                   </div>
                 </div>
@@ -353,17 +327,13 @@ export function CreateCountdownForm({
                 {/* Error */}
                 {error && (
                   <div className="rounded-xl border border-rose-400/20 bg-rose-400/5 px-4 py-3">
-                    <p className="text-[11px] font-medium text-rose-400">
-                      Gagal menyimpan countdown. Coba lagi.
-                    </p>
+                    <p className="text-[11px] font-medium text-rose-400">{featureText("failedToSaveTheCountdownTryAgain")}</p>
                   </div>
                 )}
 
                 {/* Footer */}
                 <div className="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[10px] text-description">
-                    This moment will be shared between you two.
-                  </p>
+                  <p className="text-[10px] text-description">{featureText("thisMomentWillBeSharedBetweenYouTwo")}</p>
 
                   <div className="flex items-center gap-3">
                     <button
@@ -371,16 +341,14 @@ export function CreateCountdownForm({
                       onClick={handleClose}
                       disabled={isPending}
                       className="h-11 rounded-full bg-subprimary px-6 text-[12px] font-medium text-secondary transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      Cancel
-                    </button>
+                    >{featureText("cancel")}</button>
 
                     <button
                       type="submit"
                       disabled={isPending}
                       className="h-11 rounded-full bg-subprimary px-7 text-[12px] font-medium text-secondary transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      {isPending ? "Creating..." : "Create countdown"}
+                      {isPending ? featureText("creating") : featureText("createCountdown2")}
                     </button>
                   </div>
                 </div>

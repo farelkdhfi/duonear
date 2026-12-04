@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { forwardRef } from "react";
 
 import {
   getTotalDaysLdr,
   moodEmoji,
-  moodLabel,
   formatRupiah,
   goalCategoryEmoji,
 } from "../../utils";
@@ -56,6 +56,9 @@ export const WrappedCardBold = forwardRef<
     },
     ref
   ) => {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
     const totalDays = getTotalDaysLdr(startedAt);
 
     const topMood = moodSummary[0] ?? null;
@@ -265,9 +268,7 @@ export const WrappedCardBold = forwardRef<
 
               <div className="pointer-events-none absolute -bottom-8 -left-5 h-20 w-20 rounded-full bg-[#f9a8d4]/20" />
 
-              <p className="relative text-[10px] font-bold uppercase tracking-[0.25em] text-[#b4778b]">
-                sudah bersama selama
-              </p>
+              <p className="relative text-[10px] font-bold uppercase tracking-[0.25em] text-[#b4778b]">{featureText("haveBeenTogetherFor")}</p>
 
               <div className="relative mt-1 flex items-baseline justify-center gap-2">
                 <span
@@ -279,17 +280,13 @@ export const WrappedCardBold = forwardRef<
                   {totalDays}
                 </span>
 
-                <span className="text-sm font-semibold text-[#9d6077]">
-                  hari
-                </span>
+                <span className="text-sm font-semibold text-[#9d6077]">{featureText("days")}</span>
               </div>
 
               <div className="relative mx-auto mt-3 flex w-fit items-center gap-2 rounded-full bg-[#fff0f6] px-3 py-1.5">
                 <span className="text-xs">♡</span>
 
-                <span className="text-[10px] font-semibold tracking-wide text-[#a05a72]">
-                  dan masih terus berjalan
-                </span>
+                <span className="text-[10px] font-semibold tracking-wide text-[#a05a72]">{featureText("andStillCounting")}</span>
 
                 <span className="text-xs">♡</span>
               </div>
@@ -323,9 +320,7 @@ export const WrappedCardBold = forwardRef<
                     {meetupSummary.totalMeetups}
                   </p>
 
-                  <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#ae7287]">
-                    kali ketemu
-                  </p>
+                  <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#ae7287]">{featureText("timesMet")}</p>
                 </div>
 
                 <div className="rounded-[22px] border border-white/80 bg-white/70 px-4 py-4 text-center shadow-[0_10px_30px_rgba(190,80,120,0.07)] backdrop-blur-md">
@@ -358,12 +353,10 @@ export const WrappedCardBold = forwardRef<
                   <p className="text-[27px] font-black leading-none tracking-[-0.04em] text-[#4a2634]">
                     {Math.round(
                       meetupSummary.totalDistanceKm
-                    ).toLocaleString("id-ID")}
+                    ).toLocaleString(uiLocale)}
                   </p>
 
-                  <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#ae7287]">
-                    km dilewati
-                  </p>
+                  <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#ae7287]">{featureText("kmTraveled")}</p>
                 </div>
               </div>
             </div>
@@ -381,17 +374,14 @@ export const WrappedCardBold = forwardRef<
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#b4778b]">
-                    mood paling sering
-                  </p>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#b4778b]">{featureText("mostFrequentMood")}</p>
 
                   <p className="mt-0.5 truncate text-[17px] font-bold text-[#4a2634]">
-                    {moodLabel[topMood.mood]}
+                    {(({ happy: featureText("moodHappy"), neutral: featureText("moodNeutral"), sad: featureText("moodSad"), tired: featureText("moodTired"), stressed: featureText("moodStressed") } as Record<string, string>)[topMood.mood] ?? featureText("moodUnknown"))}
                   </p>
 
                   <p className="mt-0.5 text-[10px] text-[#ad7789]">
-                    {topMood.count}x dari {totalCheckins} check-in
-                  </p>
+                    {topMood.count}{" "}{featureText("of2")}{" "}{totalCheckins}{" "}{featureText("checkIns")}</p>
                 </div>
 
                 <svg
@@ -424,14 +414,10 @@ export const WrappedCardBold = forwardRef<
               <div className="rounded-[25px] border border-white/80 bg-white/70 p-4 shadow-[0_10px_30px_rgba(190,80,120,0.07)] backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#b4778b]">
-                      tabungan bersama
-                    </p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#b4778b]">{featureText("sharedSavings")}</p>
 
                     <p className="mt-1 text-[21px] font-black tracking-[-0.04em] text-[#4a2634]">
-                      {formatRupiah(
-                        goalsSummary.totalSavedAllGoals
-                      )}
+                      {formatRupiah(goalsSummary.totalSavedAllGoals, uiLocale)}
                     </p>
                   </div>
 
@@ -452,8 +438,7 @@ export const WrappedCardBold = forwardRef<
                 </div>
 
                 <p className="mt-0.5 text-[9px] text-[#ad7789]">
-                  {goalsSummary.totalGoalsCount} couple goals
-                </p>
+                  {goalsSummary.totalGoalsCount}{" "}{featureText("coupleGoals")}</p>
 
                 <div className="mt-3 space-y-2">
                   {topGoals.map((goal) => (
@@ -472,7 +457,7 @@ export const WrappedCardBold = forwardRef<
                       </div>
 
                       <span className="ml-3 shrink-0 text-[10px] font-bold text-[#a34d6e]">
-                        {formatRupiah(goal.totalSaved)}
+                        {formatRupiah(goal.totalSaved, uiLocale)}
                       </span>
                     </div>
                   ))}
@@ -503,9 +488,7 @@ export const WrappedCardBold = forwardRef<
                   />
                 </svg>
 
-                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#b4778b]">
-                  made with DUONEAR
-                </span>
+                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#b4778b]">{featureText("madeWithDuonear")}</span>
 
                 <svg
                   width="11"

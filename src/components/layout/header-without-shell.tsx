@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import Link from "next/link";
 
@@ -12,6 +13,8 @@ export default function HeaderWithoutShell({
     text,
     colorTitle = 'text-white'
 }: HeaderProps) {
+  const featureText = useTranslations("featureUi");
+
     return (
         <div className="flex items-start justify-between gap-4">
             <div>
@@ -22,7 +25,7 @@ export default function HeaderWithoutShell({
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
-                <Link href="/dashboard" aria-label="Back to dashboard" className="flex size-9 items-center justify-center rounded-full border border-black/[0.05] bg-neutral-800 text-white shadow-sm transition-all duration-200 hover:bg-white hover:text-neutral-900 active:scale-95">
+                <Link href="/dashboard" aria-label={featureText("backToDashboard")} className="flex size-9 items-center justify-center rounded-full border border-black/[0.05] bg-neutral-800 text-white shadow-sm transition-all duration-200 hover:bg-white hover:text-neutral-900 active:scale-95">
                     <X className="size-4" strokeWidth={1.8} />
                 </Link>
             </div>

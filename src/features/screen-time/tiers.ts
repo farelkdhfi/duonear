@@ -56,11 +56,13 @@ export function getProgressToNextTier(totalSeconds: number): {
   };
 }
 
-export function formatHours(totalSeconds: number): string {
+export function formatHours(totalSeconds: number, locale?: string): string {
   const hours = totalSeconds / 3600;
   if (hours < 1) {
     const minutes = Math.floor(totalSeconds / 60);
-    return `${minutes} menit`;
+    return locale === "en" ? `${minutes.toLocaleString(locale)} ${minutes === 1 ? "minute" : "minutes"}` : `${minutes} menit`;
   }
-  return `${hours.toFixed(1)} jam`;
+  const rounded = hours.toFixed(1);
+  const formatted = locale ? Number(rounded).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : rounded;
+  return `${formatted} ${locale === "en" ? (Number(rounded) === 1 ? "hour" : "hours") : "jam"}`;
 }

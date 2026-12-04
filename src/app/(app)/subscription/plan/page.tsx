@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -20,72 +21,76 @@ import type { PaidPlan } from "@/features/payments/types";
 import Image from "next/image";
 import logo from "@/assets/logo-white.png";
 
-const PLANS = [
-  {
-    id: "free",
-    name: "DUONEAR Free",
-    shortName: "Free",
-    price: "Rp 0",
-    oldPrice: null,
-    accent: "neutral",
-    icon: Sparkles,
-    eyebrow: "Start together",
-    title: "Everything starts here.",
-    description:
-      "A simple way to stay connected, share moments, and build your relationship together.",
-    features: [
-      ["AI Debates", "3 messages"],
-      ["Debate Rooms", "Limited"],
-      ["Daily Check-in Mood", "3 edits / day"],
-      ["Meeting Countdown", "1 active"],
-      ["LDR Wrapped", "Basic"],
-    ],
-  },
-  {
-    id: "plus",
-    name: "DUONEAR Plus",
-    shortName: "Plus",
-    price: "Rp 17.999",
-    oldPrice: "Rp 35.000",
-    accent: "pink",
-    icon: HeartPlus,
-    eyebrow: "For more moments",
-    title: "More space for the two of you.",
-    description:
-      "More room for shared plans, check-ins, countdowns, and memories.",
-    features: [
-      ["AI Debates", "10 messages / room"],
-      ["Debate Rooms", "10 rooms / month"],
-      ["Daily Check-in Mood", "10 edits / day"],
-      ["Meeting Countdown", "Up to 3 active"],
-      ["LDR Wrapped", "Premium templates"],
-      ["Share Cards", "All templates"],
-    ],
-  },
-  {
-    id: "pro",
-    name: "DUONEAR Pro",
-    shortName: "Pro",
-    price: "Rp 25.999",
-    oldPrice: "Rp 50.000",
-    accent: "blue",
-    icon: Crown,
-    eyebrow: "Everything, unlimited",
-    title: "More room for everything.",
-    description:
-      "Unlock the full DUONEAR experience with higher limits and unlimited access.",
-    features: [
-      ["AI Debates", "Unlimited messages"],
-      ["Debate Rooms", "Unlimited"],
-      ["Daily Check-in Mood", "Unlimited"],
-      ["Meeting Countdown", "Unlimited"],
-      ["LDR Wrapped", "Custom templates"],
-      ["Share Cards", "All templates"],
-    ],
-  },
-];
-
 export default function SubscriptionPlanPage() {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+  const priceLabel = (amount: number) => `Rp ${amount.toLocaleString(uiLocale)}`;
+
+  const PLANS = [
+    {
+      id: "free",
+      name: "DUONEAR Free",
+      shortName: "Free",
+      price: priceLabel(0),
+      oldPrice: null,
+      accent: "neutral",
+      icon: Sparkles,
+      eyebrow: featureText("startTogether"),
+      title: featureText("everythingStartsHere"),
+      description:
+        featureText("aSimpleWayToStayConnectedShareMomentsAndBuildYourRelationshipTogether"),
+      features: [
+        [featureText("aiDebates"), featureText("3Messages")],
+        [featureText("debateRooms"), featureText("limited")],
+        [featureText("dailyCheckInMood"), featureText("3EditsDay")],
+        [featureText("meetingCountdown"), featureText("1Active")],
+        ["LDR Wrapped", featureText("basic")],
+      ],
+    },
+    {
+      id: "plus",
+      name: "DUONEAR Plus",
+      shortName: "Plus",
+      price: priceLabel(17999),
+      oldPrice: priceLabel(35000),
+      accent: "pink",
+      icon: HeartPlus,
+      eyebrow: featureText("forMoreMoments"),
+      title: featureText("moreSpaceForTheTwoOfYou"),
+      description:
+        featureText("moreRoomForSharedPlansCheckInsCountdownsAndMemories"),
+      features: [
+        [featureText("aiDebates"), featureText("10MessagesRoom")],
+        [featureText("debateRooms"), featureText("10RoomsMonth")],
+        [featureText("dailyCheckInMood"), featureText("10EditsDay")],
+        [featureText("meetingCountdown"), featureText("upTo3Active")],
+        ["LDR Wrapped", featureText("premiumTemplates")],
+        [featureText("shareCards"), featureText("allTemplates")],
+      ],
+    },
+    {
+      id: "pro",
+      name: "DUONEAR Pro",
+      shortName: "Pro",
+      price: priceLabel(25999),
+      oldPrice: priceLabel(50000),
+      accent: "blue",
+      icon: Crown,
+      eyebrow: featureText("everythingUnlimited"),
+      title: featureText("moreRoomForEverything"),
+      description:
+        featureText("unlockTheFullDuonearExperienceWithHigherLimitsAndUnlimitedAccess"),
+      features: [
+        [featureText("aiDebates"), featureText("unlimitedMessages")],
+        [featureText("debateRooms"), featureText("unlimited")],
+        [featureText("dailyCheckInMood"), featureText("unlimited")],
+        [featureText("meetingCountdown"), featureText("unlimited")],
+        ["LDR Wrapped", featureText("customTemplates")],
+        [featureText("shareCards"), featureText("allTemplates")],
+      ],
+    },
+  ];
+
   const router = useRouter();
 
   const [activePlan, setActivePlan] = useState(0);
@@ -132,7 +137,7 @@ export default function SubscriptionPlanPage() {
               <ArrowLeft size={17} />
             </span>
 
-            <span className="sm:inline">Kembali</span>
+            <span className="sm:inline">{featureText("back")}</span>
           </button>
 
           <div className="flex items-center">
@@ -164,23 +169,15 @@ export default function SubscriptionPlanPage() {
                 <div className="mb-4 px-1 sm:mb-5">
                   <div className="hidden items-end justify-between gap-4 sm:flex">
                     <div>
-                      <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-description">
-                        Choose your plan
-                      </p>
+                      <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-description">{featureText("chooseYourPlan")}</p>
 
-                      <h1 className="text-2xl font-semibold tracking-[-0.055em] text-secondary sm:text-3xl">
-                        Pick what fits the two of you.
-                      </h1>
+                      <h1 className="text-2xl font-semibold tracking-[-0.055em] text-secondary sm:text-3xl">{featureText("pickWhatFitsTheTwoOfYou")}</h1>
                     </div>
 
                     <div className="hidden text-right sm:block">
-                      <p className="text-xs text-description">
-                        Change anytime.
-                      </p>
+                      <p className="text-xs text-description">{featureText("changeAnytime")}</p>
 
-                      <p className="mt-0.5 text-xs text-description">
-                        No long-term commitment.
-                      </p>
+                      <p className="mt-0.5 text-xs text-description">{featureText("noLongTermCommitment")}</p>
                     </div>
                   </div>
                 </div>
@@ -219,9 +216,7 @@ export default function SubscriptionPlanPage() {
                                     ? "bg-pink-500/20 text-pink-300"
                                     : "bg-pink-500/10 text-pink-400"
                                 }`}
-                              >
-                                Popular
-                              </span>
+                              >{featureText("popular")}</span>
                             )}
                           </button>
                         );
@@ -264,9 +259,7 @@ export default function SubscriptionPlanPage() {
                           </span>
 
                           {!isFree && (
-                            <span className="mb-1 text-xs text-description">
-                              / month
-                            </span>
+                            <span className="mb-1 text-xs text-description">{featureText("month")}</span>
                           )}
                         </div>
 
@@ -282,16 +275,12 @@ export default function SubscriptionPlanPage() {
                                   ? "bg-pink-500/10 text-pink-400"
                                   : "bg-blue-500/10 text-blue-400"
                               }`}
-                            >
-                              Intro price
-                            </span>
+                            >{featureText("introPrice")}</span>
                           </div>
                         )}
 
                         {isFree && (
-                          <p className="mt-2 text-xs text-description">
-                            No payment required
-                          </p>
+                          <p className="mt-2 text-xs text-description">{featureText("noPaymentRequired")}</p>
                         )}
                       </div>
                     </div>
@@ -340,9 +329,7 @@ export default function SubscriptionPlanPage() {
                               </p>
                             </div>
 
-                            <h3 className="mt-3 text-xl font-semibold tracking-[-0.045em] sm:text-2xl">
-                              What&apos;s included.
-                            </h3>
+                            <h3 className="mt-3 text-xl font-semibold tracking-[-0.045em] sm:text-2xl">{featureText("whatSIncluded")}</h3>
                           </div>
 
                           <div
@@ -410,7 +397,7 @@ export default function SubscriptionPlanPage() {
                         {/* ERROR */}
                         {error && (
                           <p className="mt-5 text-center text-[10px] text-rose-300">
-                            {error.message}
+                            {featureText(error.message.includes("Trial sudah pernah digunakan") ? "trialErrorUsed" : "trialErrorUnknown")}
                           </p>
                         )}
 
@@ -427,14 +414,10 @@ export default function SubscriptionPlanPage() {
                                   <Loader2
                                     size={14}
                                     className="animate-spin"
-                                  />
-                                  Mengaktifkan trial...
-                                </>
+                                  />{featureText("activatingTrial")}</>
                               ) : (
                                 <>
-                                  <Sparkles size={14} />
-                                  Coba Plus gratis 3 hari
-                                </>
+                                  <Sparkles size={14} />{featureText("tryPlusFreeFor3Days")}</>
                               )}
                             </button>
                           )}
@@ -443,17 +426,14 @@ export default function SubscriptionPlanPage() {
                             <button
                               onClick={() => router.push("/subscription")}
                               className="group flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3.5 text-sm font-medium text-secondary transition hover:-translate-y-0.5 hover:bg-white/[0.1]"
-                            >
-                              Paket Free
-                            </button>
+                            >{featureText("freePlan")}</button>
                           ) : (
                             <button
                               onClick={() =>
                                 setSelectedPlan(plan.id as PaidPlan)
                               }
                               className="group flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-primary px-5 py-3.5 text-sm font-medium text-secondary transition hover:-translate-y-0.5 hover:bg-primary"
-                            >
-                              Pilih {plan.name}
+                            >{featureText("choose")}{" "}{plan.name}
                             </button>
                           )}
                         </div>
@@ -463,9 +443,7 @@ export default function SubscriptionPlanPage() {
                 </div>
 
                 {/* MOBILE HELPER */}
-                <p className="mt-3 text-center text-[10px] text-description sm:hidden">
-                  Pilih paket untuk melihat detail dan harga.
-                </p>
+                <p className="mt-3 text-center text-[10px] text-description sm:hidden">{featureText("chooseAPlanToSeeItsDetailsAndPrice")}</p>
               </>
             )}
           </div>

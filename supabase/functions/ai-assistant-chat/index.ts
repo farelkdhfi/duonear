@@ -75,7 +75,7 @@ BATASAN PRIVASI:
 
 GAYA BICARA:
 - Hangat, empatik, seperti teman yang perhatian tapi tetap bijaksana — bukan kaku seperti customer service.
-- Gunakan Bahasa Indonesia yang natural, boleh sedikit santai, tapi tetap sopan dan matang.
+- Ikuti instruksi bahasa respons yang diberikan oleh aplikasi. Gunakan gaya natural, sopan, dan matang.
 - Jangan terlalu panjang kalau tidak perlu; to the point tapi tetap hangat.
 
 Kamu BUKAN pengganti terapis atau profesional kesehatan mental. Kalau ada indikasi masalah serius (kekerasan, kesehatan mental yang mengkhawatirkan), dorong user untuk mencari bantuan profesional.`
@@ -466,26 +466,20 @@ async function callAiProviderWithTools(
   console.log(`[${provider}] Response status: ${response.status}`)
 
   if (!response.ok) {
-    const errorText = await response.text()
-    console.error(`[${provider}] Response error body:`, errorText)
-    throw new Error(`${provider} error (${response.status}): ${errorText}`)
+    throw new Error(`${provider} error (${response.status})`)
   }
 
   let result: any
   try {
     result = await response.json()
   } catch (parseError) {
-    const rawText = await response.text().catch(() => '(tidak bisa dibaca)')
-    console.error(`[${provider}] Gagal parse JSON response. Raw text:`, rawText)
     throw new Error(`[${provider}] Response bukan JSON valid`)
   }
 
-  console.log(`[${provider}] Raw result:`, JSON.stringify(result).slice(0, 2000))
 
   const message = result.choices?.[0]?.message
 
   if (!message) {
-    console.error(`[${provider}] Tidak ada message di choices[0]. Full result:`, JSON.stringify(result))
     throw new Error(`${provider} tidak mengembalikan message yang valid`)
   }
 
@@ -542,13 +536,13 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json()
     const { conversationId, userMessage, provider } = body
+    const locale = body.locale === "en" ? "en" : "id"
 
     console.log('=== Request masuk ===')
     console.log('conversationId:', conversationId)
-    console.log('userMessage:', userMessage?.slice(0, 100))
     console.log('provider:', provider)
 
-    if (!conversationId || !userMessage) {
+    if (typeof conversationId !== 'string' || typeof userMessage !== 'string' || !userMessage.trim()) {
       console.error('Validasi gagal: conversationId atau userMessage kosong')
       return new Response(
         JSON.stringify({ error: 'conversationId and userMessage are required' }),
@@ -561,38 +555,71 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 
+    // A service-role client bypasses RLS. Authenticate the caller before
+    // reading or writing conversation data, regardless of gateway JWT settings.
+    const token = req.headers.get('Authorization')?.match(/^Bearer\s+(.+)$/i)?.[1]
+    if (!token) {
+      return new Response(JSON.stringify({ error: 'UNAUTHORIZED' }), {
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
+    }
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token)
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: 'UNAUTHORIZED' }), {
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
+    }
+
     console.log('Mengambil data conversation...')
     const { data: conversation, error: convError } = await supabase
       .from('ai_assistant_conversations')
       .select('relationship_id, user_id')
       .eq('id', conversationId)
-      .single()
+      .eq('user_id', user.id)
+      .maybeSingle()
 
     if (convError) {
       console.error('Error ambil conversation:', convError)
-      throw new Error(`Conversation not found: ${convError.message}`)
+      throw new Error('Failed to load conversation')
     }
-
     if (!conversation) {
-      console.error('Conversation null padahal tidak ada error')
-      throw new Error('Conversation not found')
+      return new Response(JSON.stringify({ error: 'CONVERSATION_NOT_FOUND' }), {
+        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
     }
 
     const relationshipId = conversation.relationship_id
+    const { data: member, error: membershipError } = await supabase
+      .from('relationship_members')
+      .select('user_id')
+      .eq('relationship_id', relationshipId)
+      .eq('user_id', user.id)
+      .maybeSingle()
+    if (membershipError) {
+      console.error('Membership verification failed:', membershipError)
+      throw new Error('Failed to verify relationship membership')
+    }
+    if (!member) {
+      return new Response(JSON.stringify({ error: 'FORBIDDEN' }), {
+        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
+    }
     console.log('relationshipId:', relationshipId)
 
-    console.log('Menyimpan pesan user...')
-    const { error: insertUserMsgError } = await supabase
-      .from('ai_assistant_messages')
-      .insert({
-        conversation_id: conversationId,
-        role: 'user',
-        content: userMessage,
+    // The database reserves quota and inserts the user message atomically.
+    const { data: reservation, error: reservationError } = await supabase.rpc(
+      'reserve_ai_assistant_message', {
+        p_user_id: user.id,
+        p_conversation_id: conversationId,
+        p_content: userMessage,
+      },
+    )
+    if (reservationError) throw new Error('Failed to reserve AI message')
+    if (reservation !== 'OK') {
+      const status = reservation === 'DAILY_LIMIT_REACHED' ? 429 : 403
+      return new Response(JSON.stringify({ error: reservation }), {
+        status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
-
-    if (insertUserMsgError) {
-      console.error('Gagal simpan pesan user:', insertUserMsgError)
-      throw new Error(`Gagal menyimpan pesan: ${insertUserMsgError.message}`)
     }
 
     console.log('Mengambil history percakapan...')
@@ -600,7 +627,7 @@ Deno.serve(async (req) => {
       .from('ai_assistant_messages')
       .select('role, content')
       .eq('conversation_id', conversationId)
-      .order('created_at', { ascending: true })
+      .order('created_at', { ascending: false })
       .limit(20)
 
     if (historyError) {
@@ -610,13 +637,15 @@ Deno.serve(async (req) => {
 
     console.log(`History ditemukan: ${historyRows?.length ?? 0} pesan`)
 
-    const conversationHistory: ChatMessage[] = (historyRows ?? []).map((m: any) => ({
+    const conversationHistory: ChatMessage[] = (historyRows ?? []).reverse().map((m: any) => ({
       role: m.role,
       content: m.content,
     }))
 
     const messages: ChatMessage[] = [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: SYSTEM_PROMPT + (locale === 'en'
+        ? '\nRespond in natural English, including headings and explanations, even if the conversation history or retrieved data is Indonesian. Preserve proper names and direct quotations.'
+        : '\nJawab dalam bahasa Indonesia yang natural, termasuk judul dan penjelasan, meskipun riwayat atau data berbahasa Inggris. Pertahankan nama dan kutipan langsung.') },
       ...conversationHistory,
     ]
 
@@ -660,20 +689,19 @@ Deno.serve(async (req) => {
         try {
           toolArgs = JSON.parse(toolCall.function.arguments || '{}')
         } catch (parseErr) {
-          console.error(`Gagal parse arguments untuk tool ${toolName}:`, toolCall.function.arguments, parseErr)
+          console.error(`Invalid tool arguments for ${toolName}`)
           toolArgs = {}
         }
 
-        console.log(`Menjalankan tool: ${toolName}`, toolArgs)
+        console.log(`Menjalankan tool: ${toolName}`)
         toolsUsedThisTurn.push(toolName)
 
         let toolResult
         try {
           toolResult = await executeTool(supabase, relationshipId, toolName, toolArgs)
-          console.log(`Hasil tool ${toolName}:`, JSON.stringify(toolResult).slice(0, 500))
         } catch (toolError) {
-          console.error(`Tool ${toolName} melempar exception:`, toolError)
-          toolResult = { error: `Tool gagal dieksekusi: ${toolError instanceof Error ? toolError.message : String(toolError)}` }
+          console.error(`Tool ${toolName} failed`)
+          toolResult = { error: 'Tool execution failed' }
         }
 
         messages.push({
@@ -690,7 +718,7 @@ Deno.serve(async (req) => {
       throw new Error('AI tidak memberikan jawaban final setelah beberapa percobaan tool call')
     }
 
-    const finalContent = finalAssistantMessage.content ?? 'Maaf, aku tidak bisa menjawab itu sekarang.'
+    const finalContent = finalAssistantMessage.content ?? (locale === 'en' ? 'Sorry, I cannot answer that right now.' : 'Maaf, aku tidak bisa menjawab itu sekarang.')
 
     console.log('Menyimpan pesan AI...')
     const { data: savedMessage, error: insertError } = await supabase
@@ -739,16 +767,11 @@ Deno.serve(async (req) => {
       },
     )
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-    const errorStack = error instanceof Error ? error.stack : undefined
-
-    console.error('=== ERROR FATAL ===')
-    console.error('Message:', errorMessage)
-    console.error('Stack:', errorStack)
+    console.error('AI assistant request failed')
 
     return new Response(
       JSON.stringify({
-        error: errorMessage,
+        error: 'AI_REQUEST_FAILED',
       }),
       { status: 500, headers: corsHeaders },
     )

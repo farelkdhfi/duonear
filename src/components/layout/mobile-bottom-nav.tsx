@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -33,6 +34,8 @@ const navigation = [
 ]
 
 export default function MobileBottomNav({ onMore }: MobileBottomNavProps) {
+  const featureText = useTranslations("featureUi");
+
   const pathname = usePathname()
 
   const { data, isLoading } = useMyRelationshipDetails()
@@ -126,7 +129,7 @@ export default function MobileBottomNav({ onMore }: MobileBottomNavProps) {
 
         {locked ? (
           <div
-            aria-label="DUONEAR AI Assistant (terkunci)"
+            aria-label={featureText("duonearAiAssistantLocked")}
             aria-disabled="true"
             className="absolute left-1/2 top-1/2 z-20 flex size-[3.15rem] -translate-x-1/2 -translate-y-[calc(50%+1.55rem)] cursor-not-allowed items-center justify-center rounded-full bg-neutral-900 opacity-50 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.8)] ring-[0.55rem] ring-black/80"
           >

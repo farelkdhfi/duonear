@@ -18,6 +18,7 @@ vi.mock('next/link', () => ({
 
 import { useMySubscription } from '../queries'
 import { PlanBadge } from './plan-badge'
+import { TestLocale } from '@/tests/helpers/locale'
 
 const NOW = new Date('2026-12-01T12:00:00.000Z')
 const DAY = 86_400_000
@@ -43,9 +44,9 @@ function sub(overrides: Partial<MySubscription> = {}): MySubscription {
   }
 }
 
-function renderWith(data: MySubscription | null | undefined, isLoading = false) {
+function renderWith(data: MySubscription | null | undefined, isLoading = false, locale: 'id' | 'en' = 'id') {
   vi.mocked(useMySubscription).mockReturnValue({ data, isLoading } as never)
-  return render(<PlanBadge />)
+  return render(<TestLocale locale={locale}><PlanBadge /></TestLocale>)
 }
 
 beforeEach(() => {
@@ -66,9 +67,17 @@ describe('PlanBadge', () => {
   it('Free: menampilkan Free dan ajakan Upgrade', () => {
     renderWith(sub())
     expect(screen.getByText('Free')).toBeInTheDocument()
-    expect(screen.getByText('Upgrade to unlock more')).toBeInTheDocument()
+    expect(screen.getByText('Upgrade untuk akses lebih banyak')).toBeInTheDocument()
   })
 
+  it('localizes the upgrade prompt in English', () => {
+    renderWith(sub(), false, 'en')
+    expect(screen.getByText('Upgrade to unlock more')).toBeInTheDocument()
+  })
+  it('localizes the expiry countdown in English', () => {
+    renderWith(sub({ plan_type: 'plus', current_period_end: new Date(NOW.getTime() + 20 * 3_600_000).toISOString() }), false, 'en')
+    expect(screen.getByText('1 day left')).toBeInTheDocument()
+  })
   it('tanpa subscription dianggap Free', () => {
     renderWith(null)
     expect(screen.getByText('Free')).toBeInTheDocument()
@@ -81,7 +90,7 @@ describe('PlanBadge', () => {
     }))
 
     expect(screen.getByText('DUONEAR+')).toBeInTheDocument()
-    expect(screen.getByText('Plus active')).toBeInTheDocument()
+    expect(screen.getByText('Plus aktif')).toBeInTheDocument()
     expect(screen.queryByText(/Upgrade/i)).not.toBeInTheDocument()
   })
 
@@ -95,7 +104,7 @@ describe('PlanBadge', () => {
     }))
 
     expect(screen.getByText('Trial')).toBeInTheDocument()
-    expect(screen.getByText('Trial active')).toBeInTheDocument()
+    expect(screen.getByText('Trial aktif')).toBeInTheDocument()
   })
 
   it('Pro aktif', () => {
@@ -107,7 +116,7 @@ describe('PlanBadge', () => {
     }))
 
     expect(screen.getByText('DUONEAR+')).toBeInTheDocument()
-    expect(screen.getByText('Pro active')).toBeInTheDocument()
+    expect(screen.getByText('Pro aktif')).toBeInTheDocument()
     expect(screen.queryByText(/Upgrade/i)).not.toBeInTheDocument()
   })
 
@@ -128,7 +137,7 @@ describe('PlanBadge', () => {
 
     expect(screen.getByText('Free')).toBeInTheDocument()
     expect(
-      screen.getByText('Upgrade to unlock more'),
+      screen.getByText('Upgrade untuk akses lebih banyak'),
     ).toBeInTheDocument()
 
     expect(screen.queryByText('Pro')).not.toBeInTheDocument()
@@ -138,9 +147,9 @@ describe('PlanBadge', () => {
     renderWith(sub({ plan_type: 'pro', status: 'expired' }))
 
     expect(screen.getByText('Free')).toBeInTheDocument()
-    expect(screen.getByText('Upgrade to unlock more')).toBeInTheDocument()
+    expect(screen.getByText('Upgrade untuk akses lebih banyak')).toBeInTheDocument()
     expect(screen.queryByText('DUONEAR+')).not.toBeInTheDocument()
-    expect(screen.queryByText('Pro active')).not.toBeInTheDocument()
+    expect(screen.queryByText('Pro aktif')).not.toBeInTheDocument()
   })
 
   it.each([

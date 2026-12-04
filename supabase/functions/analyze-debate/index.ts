@@ -236,10 +236,7 @@ async function callAiProvider({
   })
 
   if (!response.ok) {
-    const errorText = await response.text()
-    throw new Error(
-      `${provider} error (${response.status}): ${errorText}`,
-    )
+    throw new Error(`${provider} error (${response.status})`)
   }
 
   const result = await response.json()
@@ -321,6 +318,7 @@ Deno.serve(async (req) => {
       debateId,
       mode,
       provider,
+      locale,
     } = await req.json()
 
     if (!debateId) {
@@ -345,19 +343,39 @@ Deno.serve(async (req) => {
       SUPABASE_SERVICE_ROLE_KEY,
     )
 
+    const reply = (error: string, status: number) => new Response(
+      JSON.stringify({ error }),
+      { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    )
+    const token = req.headers.get('Authorization')?.match(/^Bearer\s+(.+)$/i)?.[1]
+    if (!token) return reply('UNAUTHORIZED', 401)
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token)
+    if (authError || !user) return reply('UNAUTHORIZED', 401)
+
+    // Resolve authorization before loading any private transcript.
     // Ambil persona dari room debate
     const {
       data: debateRow,
       error: debateError,
     } = await supabase
       .from('debates')
-      .select('ai_persona')
+      .select('ai_persona, relationship_id')
       .eq('id', debateId)
-      .single()
+      .maybeSingle()
 
     if (debateError) {
       throw new Error(debateError.message)
     }
+
+    if (!debateRow) return reply('DEBATE_NOT_FOUND', 404)
+    const { data: member, error: membershipError } = await supabase
+      .from('relationship_members')
+      .select('user_id')
+      .eq('relationship_id', debateRow.relationship_id)
+      .eq('user_id', user.id)
+      .maybeSingle()
+    if (membershipError) throw new Error('Failed to verify membership')
+    if (!member) return reply('DEBATE_NOT_FOUND', 404)
 
     const persona: AiPersona =
       debateRow?.ai_persona ?? 'formal'
@@ -425,7 +443,7 @@ Deno.serve(async (req) => {
       })
       .join('\n')
 
-    const systemPrompt = isFinalVerdict
+    const baseSystemPrompt = isFinalVerdict
       ? buildFinalVerdictPrompt(
         participantNames,
         persona,
@@ -434,6 +452,14 @@ Deno.serve(async (req) => {
         participantNames,
         persona,
       )
+
+    // Older clients without a locale continue to follow the transcript language.
+    const languageOverride = locale === 'en'
+      ? 'Write every user-facing JSON value in English, regardless of the transcript language. Keep JSON keys unchanged.'
+      : locale === 'id'
+        ? 'Tulis seluruh nilai JSON yang ditampilkan kepada pengguna dalam Bahasa Indonesia, terlepas dari bahasa transkrip. Jangan ubah key JSON.'
+        : ''
+    const systemPrompt = languageOverride ? `${baseSystemPrompt}\n\n${languageOverride}` : baseSystemPrompt
 
     const userPrompt = isFinalVerdict
       ? `Berikut seluruh transkrip diskusi:\n\n${transcript}\n\nBerikan kesimpulan akhir dan tentukan argumen mana yang lebih logis. Sapa ${participantNames.join(' dan ')} secara personal.`
@@ -528,10 +554,7 @@ Deno.serve(async (req) => {
   } catch (error) {
     return new Response(
       JSON.stringify({
-        error:
-          error instanceof Error
-            ? error.message
-            : 'Unknown error',
+        error: 'AI_REQUEST_FAILED',
       }),
       { status: 500, headers: corsHeaders },
     )

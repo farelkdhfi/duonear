@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from 'react'
 import { Loader2, MessageCircle, Send } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -15,6 +16,8 @@ interface Props {
 type Feedback = { type: 'wrong' | 'closed'; key: number } | null
 
 export default function GuessPanel({ roundId, canGuess, myId, nameOf }: Props) {
+  const featureText = useTranslations("featureUi");
+
   const [text, setText] = useState('')
   const [feedback, setFeedback] = useState<Feedback>(null)
   const qc = useQueryClient()
@@ -53,9 +56,7 @@ export default function GuessPanel({ roundId, canGuess, myId, nameOf }: Props) {
   return (
     <div className="space-y-3 rounded-3xl border border-white/[0.08] bg-primary/80 p-4 backdrop-blur">
       <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-description">
-        <MessageCircle size={12} />
-        Tebakan
-      </p>
+        <MessageCircle size={12} />{featureText("guesses")}</p>
 
       {canGuess ? (
         <form onSubmit={handleSubmit} className="space-y-2">
@@ -63,7 +64,7 @@ export default function GuessPanel({ roundId, canGuess, myId, nameOf }: Props) {
             <input
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="Tebak gambarnya..."
+              placeholder={featureText("guessTheDrawing")}
               maxLength={100}
               autoComplete="off"
               className={`h-12 min-w-0 flex-1 rounded-2xl border bg-subprimary px-4 text-sm text-secondary outline-none transition placeholder:text-description ${feedback?.type === 'wrong' ? 'border-rose-300' : 'border-white/[0.08] focus:border-white/30'}`}
@@ -78,27 +79,23 @@ export default function GuessPanel({ roundId, canGuess, myId, nameOf }: Props) {
           </div>
 
           {feedback?.type === 'wrong' && (
-            <p key={feedback.key} role="status" className="animate-pop rounded-xl bg-rose-500/10 px-3 py-2 text-center text-xs font-medium text-rose-400">
-              Tebakanmu belum tepat. Coba lagi ya! 💪
-            </p>
+            <p key={feedback.key} role="status" className="animate-pop rounded-xl bg-rose-500/10 px-3 py-2 text-center text-xs font-medium text-rose-400">{featureText("notQuiteRightTryAgain")}</p>
           )}
 
           {feedback?.type === 'closed' && (
-            <p key={feedback.key} role="status" className="animate-pop rounded-xl bg-subprimary px-3 py-2 text-center text-xs font-medium text-description">
-              Ronde ini sudah selesai.
-            </p>
+            <p key={feedback.key} role="status" className="animate-pop rounded-xl bg-subprimary px-3 py-2 text-center text-xs font-medium text-description">{featureText("thisRoundHasEnded")}</p>
           )}
 
-          {submit.isError && <p className="text-center text-xs text-rose-500">Gagal mengirim tebakan. Coba lagi.</p>}
+          {submit.isError && <p className="text-center text-xs text-rose-500">{featureText("failedToSubmitYourGuessTryAgain")}</p>}
         </form>
       ) : (
-        <p className="rounded-2xl bg-subprimary px-4 py-3 text-center text-xs text-description">Pasanganmu sedang menebak gambarmu...</p>
+        <p className="rounded-2xl bg-subprimary px-4 py-3 text-center text-xs text-description">{featureText("yourPartnerIsGuessingYourDrawing")}</p>
       )}
 
       {guesses && guesses.length > 0 ? (
         <ul className="max-h-48 space-y-1.5 overflow-y-auto">
           {guesses.map((g) => {
-            const who = g.user_id === myId ? 'Kamu' : nameOf(g.user_id)
+            const who = g.user_id === myId ? featureText("you") : nameOf(g.user_id)
             return (
               <li key={g.id} className={`flex items-center gap-3 rounded-2xl px-3 py-2 text-xs ${g.is_correct ? 'bg-emerald-500/10 text-emerald-400' : 'bg-subprimary text-description'}`}>
                 <span className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${g.is_correct ? 'bg-emerald-500/20' : 'bg-white/[0.06] text-secondary'}`}>
@@ -111,7 +108,7 @@ export default function GuessPanel({ roundId, canGuess, myId, nameOf }: Props) {
           })}
         </ul>
       ) : (
-        <p className="py-2 text-center text-[11px] text-description">Belum ada tebakan.</p>
+        <p className="py-2 text-center text-[11px] text-description">{featureText("noGuessesYet")}</p>
       )}
     </div>
   )

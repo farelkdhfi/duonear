@@ -2,8 +2,9 @@
 
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { forwardRef } from "react";
-import { getTotalDaysLdr, moodLabel, formatRupiah } from "../../utils";
+import { getTotalDaysLdr, formatRupiah } from "../../utils";
 import type {
   MoodSummaryItem,
   GoalsWrappedSummary,
@@ -24,43 +25,6 @@ interface WrappedCardMinimalProps {
 
 // Tentukan SATU highlight paling signifikan untuk ditampilkan
 // Prioritas: goals (paling emosional/konkret) > meetup > mood
-function getSingleHighlight(
-  showMood: boolean,
-  showMeetup: boolean,
-  showGoals: boolean,
-  moodSummary: MoodSummaryItem[],
-  meetupSummary: MeetupSummary,
-  goalsSummary: GoalsWrappedSummary
-): { label: string; value: string; caption: string } | null {
-  if (showGoals && goalsSummary.totalGoalsCount > 0) {
-    return {
-      label: "Ditabung Bersama",
-      value: formatRupiah(goalsSummary.totalSavedAllGoals),
-      caption: `${goalsSummary.totalGoalsCount} couple goals`,
-    };
-  }
-
-  if (showMeetup && meetupSummary.totalMeetups > 0) {
-    return {
-      label: "Sudah Bertemu",
-      value: `${meetupSummary.totalMeetups}x`,
-      caption: `${Math.round(meetupSummary.totalDistanceKm).toLocaleString("id-ID")} km dilewati`,
-    };
-  }
-
-  if (showMood && moodSummary.length > 0) {
-    const topMood = moodSummary[0];
-    const totalCheckins = moodSummary.reduce((sum, m) => sum + m.count, 0);
-    return {
-      label: "Perasaan Paling Sering",
-      value: moodLabel[topMood.mood],
-      caption: `${topMood.count} dari ${totalCheckins} check-in`,
-    };
-  }
-
-  return null;
-}
-
 export const WrappedCardMinimal = forwardRef<HTMLDivElement, WrappedCardMinimalProps>(
   (
     {
@@ -76,6 +40,46 @@ export const WrappedCardMinimal = forwardRef<HTMLDivElement, WrappedCardMinimalP
     },
     ref
   ) => {
+  const featureText = useTranslations("featureUi");
+    const uiLocale = useLocale();
+
+
+    function getSingleHighlight(
+      showMood: boolean,
+      showMeetup: boolean,
+      showGoals: boolean,
+      moodSummary: MoodSummaryItem[],
+      meetupSummary: MeetupSummary,
+      goalsSummary: GoalsWrappedSummary
+    ): { label: string; value: string; caption: string } | null {
+      if (showGoals && goalsSummary.totalGoalsCount > 0) {
+        return {
+          label: featureText("savedTogether"),
+          value: formatRupiah(goalsSummary.totalSavedAllGoals, uiLocale),
+          caption: featureText("coupleGoalsCount", { count: goalsSummary.totalGoalsCount }),
+        };
+      }
+
+      if (showMeetup && meetupSummary.totalMeetups > 0) {
+        return {
+          label: featureText("meetups"),
+          value: `${meetupSummary.totalMeetups}x`,
+          caption: featureText("distanceTraveled", { distance: Math.round(meetupSummary.totalDistanceKm) }),
+        };
+      }
+
+      if (showMood && moodSummary.length > 0) {
+        const topMood = moodSummary[0];
+        const totalCheckins = moodSummary.reduce((sum, m) => sum + m.count, 0);
+        return {
+          label: featureText("mostFrequentMood2"),
+          value: (({ happy: featureText("moodHappy"), neutral: featureText("moodNeutral"), sad: featureText("moodSad"), tired: featureText("moodTired"), stressed: featureText("moodStressed") } as Record<string, string>)[topMood.mood] ?? featureText("moodUnknown")),
+          caption: featureText("moodCount", { count: topMood.count, total: totalCheckins }),
+        };
+      }
+
+      return null;
+    }
     const totalDays = getTotalDaysLdr(startedAt);
 
     const highlight = getSingleHighlight(
@@ -112,9 +116,7 @@ export const WrappedCardMinimal = forwardRef<HTMLDivElement, WrappedCardMinimalP
             {totalDays}
           </p>
 
-          <p className="mt-4 text-sm font-light uppercase tracking-[0.35em] text-neutral-400">
-            hari terpisah jarak
-          </p>
+          <p className="mt-4 text-sm font-light uppercase tracking-[0.35em] text-neutral-400">{featureText("daysAcrossTheDistance")}</p>
         </div>
 
         {/* Bottom - satu highlight saja, sangat sederhana */}
@@ -134,9 +136,7 @@ export const WrappedCardMinimal = forwardRef<HTMLDivElement, WrappedCardMinimalP
 
         {/* Footer minimal */}
         <div className="mt-10 text-center">
-          <p className="text-[9px] font-light italic text-neutral-300">
-            still, together.
-          </p>
+          <p className="text-[9px] font-light italic text-neutral-300">{featureText("stillTogether")}</p>
         </div>
       </div>
     );

@@ -2,6 +2,8 @@
 
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
@@ -46,6 +48,8 @@ function ConversationView({
   conversationId: string;
 }) {
   const router = useRouter();
+  const t = useTranslations("aiAssistant");
+  const locale = useLocale();
 
   const {
     data: relationshipDetails,
@@ -130,6 +134,7 @@ function ConversationView({
         {
           conversationId,
           message: text,
+          locale: locale === "en" ? "en" : "id",
         },
         {
           onError: () => {
@@ -154,6 +159,7 @@ function ConversationView({
       conversationId,
       sendMessage,
       refetchMessages,
+      locale,
     ],
   );
 
@@ -240,7 +246,7 @@ function ConversationView({
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary">
         <div className="flex items-center gap-3 text-sm text-description">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/10 border-t-description" />
-          Memuat DUONEAR AI...
+          {t("loading")}
         </div>
       </div>
     );
@@ -258,14 +264,11 @@ function ConversationView({
           </div>
 
           <h1 className="mt-5 text-lg font-semibold tracking-tight text-secondary">
-            Hubungkan pasanganmu dulu
+            {t("connectTitle")}
           </h1>
 
           <p className="mt-2 text-sm leading-6 text-description">
-            DUONEAR AI membutuhkan hubungan
-            yang terhubung agar dapat
-            memahami konteks hubungan
-            kalian.
+            {t("connectDescription")}
           </p>
         </div>
       </div>
@@ -285,10 +288,7 @@ function ConversationView({
           </h1>
 
           <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-description">
-            Assistant pribadi untuk membantu
-            memahami hubungan, membaca pola,
-            dan menemukan perspektif baru
-            tentang kalian.
+            {t("premiumDescription")}
           </p>
 
           <div className="mt-7 rounded-2xl border border-white/10 bg-primary p-4 text-left shadow-sm">
@@ -302,14 +302,11 @@ function ConversationView({
 
               <div>
                 <p className="text-sm font-medium text-secondary">
-                  Tersedia di Plus & Pro
+                  {t("premiumTitle")}
                 </p>
 
                 <p className="mt-1 text-xs leading-5 text-description">
-                  Upgrade untuk mulai
-                  menggunakan DUONEAR AI dan
-                  mendapatkan insight yang lebih
-                  personal.
+                  {t("premiumUpgrade")}
                 </p>
               </div>
             </div>
@@ -394,12 +391,11 @@ function ConversationView({
                 </div>
 
                 <p className="mt-4 text-sm font-medium text-secondary">
-                  Belum ada pesan
+                  {t("emptyMessages")}
                 </p>
 
                 <p className="mt-1 text-xs text-description">
-                  Mulai percakapan lewat kolom
-                  di bawah.
+                  {t("emptyMessagesHint")}
                 </p>
               </div>
             )}
@@ -424,8 +420,7 @@ function ConversationView({
 
             {sendError && (
               <div className="rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-center text-xs text-red-400">
-                Pesan gagal dikirim. Silakan
-                coba lagi.
+                {t("sendError")}
               </div>
             )}
           </div>
@@ -440,20 +435,18 @@ function ConversationView({
               onSend={handleSend}
               isSending={isWaitingForAi}
               disabled={isLimitReached}
-              disabledMessage={`Kamu sudah mencapai batas ${dailyLimit} pesan hari ini. Coba lagi besok, atau upgrade untuk kuota lebih besar.`}
+              disabledMessage={t("limitUpgrade", { limit: dailyLimit })}
             />
 
             <div className="mt-2.5 flex items-center justify-center gap-2">
               <span className="text-[10px] text-description">
-                {messagesSentToday ?? 0}/
-                {dailyLimit} pesan hari ini
+                {t("dailyCount", { used: messagesSentToday ?? 0, limit: dailyLimit })}
               </span>
 
               <span className="h-0.5 w-0.5 rounded-full bg-description/50" />
 
               <span className="text-[10px] text-description">
-                DUONEAR AI dapat membuat
-                kesalahan
+                {t("disclaimer")}
               </span>
             </div>
           </div>

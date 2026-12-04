@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import {
   Check,
@@ -43,6 +44,8 @@ export function WrappedPreferencePicker({
   onTemplateSelect,
   screenTimeSummary,
 }: WrappedPreferencePickerProps) {
+  const featureText = useTranslations("featureUi");
+
   const { data: subscription } = useMySubscription();
 
   const { data: preference } =
@@ -269,29 +272,29 @@ export function WrappedPreferencePicker({
   const sections = [
     {
       key: "mood" as const,
-      label: "Mood check-in",
-      description: "Your emotional rhythm",
+      label: featureText("moodCheckIn"),
+      description: featureText("yourEmotionalRhythm"),
       value: showMood,
     },
     {
       key: "meetup" as const,
-      label: "Meetups & distance",
+      label: featureText("meetupsDistance"),
       description:
-        "Visits and distance traveled",
+        featureText("visitsAndDistanceTraveled"),
       value: showMeetup,
     },
     {
       key: "goals" as const,
-      label: "Goals & savings",
+      label: featureText("goalsSavings"),
       description:
-        "Things you're building together",
+        featureText("thingsYouReBuildingTogether"),
       value: showGoals,
     },
     {
       key: "screenTime" as const,
-      label: "Screen time & streak",
+      label: featureText("screenTimeStreak"),
       description:
-        "Your digital time together",
+        featureText("yourDigitalTimeTogether"),
       value: showScreenTime,
     },
   ];
@@ -305,19 +308,13 @@ export function WrappedPreferencePicker({
       <section className="min-w-0 lg:border-r lg:border-white/[0.05] lg:pr-7">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">
-              Appearance
-            </p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">{featureText("appearance")}</p>
 
-            <h3 className="mt-1 text-xs font-semibold tracking-[-0.025em] text-description">
-              Pilih template kamu
-            </h3>
+            <h3 className="mt-1 text-xs font-semibold tracking-[-0.025em] text-description">{featureText("chooseYourTemplate")}</h3>
           </div>
 
           {isPending && (
-            <span className="text-[10px] font-medium text-description">
-              Saving...
-            </span>
+            <span className="text-[10px] font-medium text-description">{featureText("saving")}</span>
           )}
         </div>
 
@@ -374,7 +371,7 @@ export function WrappedPreferencePicker({
                     </div>
 
                     <p className="mt-0.5 truncate text-[10px] leading-4 text-secondary/60">
-                      {template.description}
+                      {({ soft: featureText("templateSoft"), bold: featureText("templateBold"), minimal: featureText("templateMinimal"), noir: featureText("templateNoir"), bloom: featureText("templateBloom"), night: featureText("templateNight") })[template.id]}
                     </p>
                   </div>
 
@@ -411,7 +408,7 @@ export function WrappedPreferencePicker({
               }
               disabled={templatePage === 0}
               className="flex size-8 items-center justify-center rounded-full border border-secondary/20 bg-subprimary text-secondary transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-30"
-              aria-label="Previous templates"
+              aria-label={featureText("previousTemplates")}
             >
               <ChevronLeft size={14} />
             </button>
@@ -446,7 +443,7 @@ export function WrappedPreferencePicker({
                 totalTemplatePages - 1
               }
               className="flex size-8 items-center justify-center rounded-full border border-secondary/20 bg-subprimary text-secondary transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-30"
-              aria-label="Next templates"
+              aria-label={featureText("nextTemplates")}
             >
               <ChevronRight size={14} />
             </button>
@@ -468,13 +465,9 @@ export function WrappedPreferencePicker({
       <div className="min-w-0 lg:pl-7">
         <section>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">
-              Your story
-            </p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">{featureText("yourStory")}</p>
 
-            <h3 className="mt-1 text-xs font-semibold tracking-[-0.025em] text-description">
-              Pilih apa yang mau ditampilkan
-            </h3> 
+            <h3 className="mt-1 text-xs font-semibold tracking-[-0.025em] text-description">{featureText("chooseWhatToDisplay")}</h3>
           </div>
 
           <div className="mt-4 overflow-hidden rounded-2xl border border-secondary/[0.05]">
@@ -500,9 +493,7 @@ export function WrappedPreferencePicker({
             )}
           </div>
 
-          <p className="mt-2.5 text-[10px] leading-4 text-secondary/60">
-            Total hari hubungan kalian akan selalu terlihat di wrapped.
-          </p>
+          <p className="mt-2.5 text-[10px] leading-4 text-secondary/60">{featureText("theTotalDaysOfYourRelationshipWillAlwaysAppearInYourWrapped")}</p>
         </section>
 
         {/* ================================================= */}
@@ -512,13 +503,9 @@ export function WrappedPreferencePicker({
         {showScreenTime && screenTimeSummary && (
           <section className="mt-7 border-t border-black/[0.05] pt-6">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">
-                Screen time
-              </p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">{featureText("screenTime")}</p>
 
-              <h3 className="mt-1 text-xs font-semibold tracking-[-0.025em] text-description">
-                Customize your icon
-              </h3>
+              <h3 className="mt-1 text-xs font-semibold tracking-[-0.025em] text-description">{featureText("customizeYourIcon")}</h3>
             </div>
 
             <div className="mt-4">
@@ -542,13 +529,9 @@ export function WrappedPreferencePicker({
               </div>
 
               <div>
-                <p className="text-sm font-semibold tracking-[-0.025em] text-secondary">
-                  Custom colors
-                </p>
+                <p className="text-sm font-semibold tracking-[-0.025em] text-secondary">{featureText("customColors")}</p>
 
-                <p className="mt-0.5 text-xs leading-4 text-secondary/40">
-                  Personalisasi warna gradient didalam wrapped card
-                </p>
+                <p className="mt-0.5 text-xs leading-4 text-secondary/40">{featureText("personalizeTheGradientColorsOnYourWrappedCard")}</p>
               </div>
             </div>
 
@@ -556,7 +539,7 @@ export function WrappedPreferencePicker({
               <div className="mt-5">
                 <div className="grid grid-cols-2 gap-3">
                   <ColorInput
-                    label="Primary"
+                    label={featureText("primary")}
                     value={customPrimary}
                     onChange={
                       setCustomPrimary
@@ -564,7 +547,7 @@ export function WrappedPreferencePicker({
                   />
 
                   <ColorInput
-                    label="Secondary"
+                    label={featureText("secondary")}
                     value={customSecondary}
                     onChange={
                       setCustomSecondary
@@ -582,8 +565,8 @@ export function WrappedPreferencePicker({
                 >
                   <span>
                     {isPending
-                      ? "Saving..."
-                      : "Apply colors"}
+                      ? featureText("saving")
+                      : featureText("applyColors")}
                   </span>
 
                   {!isPending && (
@@ -599,14 +582,9 @@ export function WrappedPreferencePicker({
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-secondary">
-                      Plus customization
-                    </p>
+                    <p className="text-xs font-semibold text-secondary">{featureText("plusCustomization")}</p>
 
-                    <p className="mt-1 text-[10px] leading-4 text-secondary/40">
-                      Custom colors are available
-                      starting from the DUONEAR Plus plan.
-                    </p>
+                    <p className="mt-1 text-[10px] leading-4 text-secondary/40">{featureText("customColorsAreAvailableStartingFromTheDuonearPlusPlan")}</p>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { Download, Share2 } from "lucide-react";
@@ -35,6 +36,9 @@ export function WrappedGenerator({
   relationshipName,
   startedAt,
 }: WrappedGeneratorProps) {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [previewScale, setPreviewScale] = useState(1);
 
@@ -94,7 +98,7 @@ export function WrappedGenerator({
 
   const totalDays = getTotalDaysLdr(startedAt);
 
-  const milestoneLabel = getCurrentMilestoneLabel(totalDays);
+  const milestoneLabel = getCurrentMilestoneLabel(totalDays, uiLocale);
 
   const goalsSummary = summarizeGoalsForWrapped(
     goalsWithSavings ?? [],
@@ -239,9 +243,7 @@ export function WrappedGenerator({
                     }}
                   >
                     <div className="text-center">
-                      <p className="mt-4 text-xs text-description">
-                        Preparing your story...
-                      </p>
+                      <p className="mt-4 text-xs text-description">{featureText("preparingYourStory")}</p>
                     </div>
                   </div>
                 ) : (
@@ -288,13 +290,9 @@ export function WrappedGenerator({
 
         <div className="flex min-h-0 flex-col">
           <div className="border-b border-black/[0.05] pb-5 pt-6 sm:px-7 sm:pt-7">
-            <h2 className="mt-3 text-xl font-semibold tracking-[-0.045em] text-secondary">
-              Make it yours.
-            </h2>
+            <h2 className="mt-3 text-xl font-semibold tracking-[-0.045em] text-secondary">{featureText("makeItYours2")}</h2>
 
-            <p className="mt-1.5 max-w-sm text-xs leading-5 text-description">
-              pilih tampilan dan momen yang ingin ditampilkan didalam wrapped.
-            </p>
+            <p className="mt-1.5 max-w-sm text-xs leading-5 text-description">{featureText("chooseTheAppearanceAndMomentsToIncludeInYourWrapped")}</p>
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:rgba(163,163,163,0.25)_transparent]">
@@ -319,8 +317,8 @@ export function WrappedGenerator({
                 <Download size={14} />
 
                 {isGenerating
-                  ? "Preparing..."
-                  : "Download"}
+                  ? featureText("preparing")
+                  : featureText("download")}
               </button>
 
               <button
@@ -335,8 +333,8 @@ export function WrappedGenerator({
                 <Share2 size={14} />
 
                 {isGenerating
-                  ? "Preparing..."
-                  : "Share"}
+                  ? featureText("preparing")
+                  : featureText("share")}
               </button>
             </div>
           </div>

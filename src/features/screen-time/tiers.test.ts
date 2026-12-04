@@ -70,6 +70,11 @@ describe('getProgressToNextTier', () => {
 })
 
 describe('formatHours', () => {
+  it('formats English duration and localized decimals', () => {
+    expect(formatHours(90, 'en')).toBe('1 minute')
+    expect(formatHours(5400, 'en')).toBe('1.5 hours')
+    expect(formatHours(5400, 'id')).toBe('1,5 jam')
+  })
   it('di bawah 1 jam ditampilkan dalam menit', () => {
     expect(formatHours(0)).toBe('0 menit')
     expect(formatHours(90)).toBe('1 menit')

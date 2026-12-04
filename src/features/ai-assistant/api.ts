@@ -64,16 +64,19 @@ export async function sendMessage({
   conversationId,
   message,
   provider,
+  locale,
 }: {
   conversationId: string;
   message: string;
   provider?: "openrouter" | "groq";
+  locale?: "id" | "en";
 }): Promise<SendMessageResponse> {
   const { data, error } = await supabase.functions.invoke("ai-assistant-chat", {
     body: {
       conversationId,
       userMessage: message,
       provider,
+      ...(locale ? { locale } : {}),
     },
   });
 

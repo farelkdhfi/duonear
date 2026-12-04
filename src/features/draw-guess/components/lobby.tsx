@@ -1,16 +1,19 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { Lightbulb, Loader2, Pencil, Sparkles, Timer } from 'lucide-react'
 import { useStartDrawSession, useDrawChemistry } from '../queries'
 import { Sparkle, Squiggle } from './ornaments'
 
-const STEPS = [
-  { icon: Pencil, label: 'Pilih kata & gambar' },
-  { icon: Timer, label: 'Waktu 60 detik' },
-  { icon: Lightbulb, label: 'Pasangan menebak' },
-]
-
 export default function DrawLobby({ hasPartner }: { hasPartner: boolean }) {
+  const featureText = useTranslations("featureUi");
+
+  const STEPS = [
+    { icon: Pencil, label: featureText("chooseAWordDraw") },
+    { icon: Timer, label: featureText("60SecondTimer") },
+    { icon: Lightbulb, label: featureText("partnerGuesses") },
+  ]
+
   const { data: chem } = useDrawChemistry()
   const start = useStartDrawSession()
 
@@ -31,10 +34,8 @@ export default function DrawLobby({ hasPartner }: { hasPartner: boolean }) {
         <Sparkles size={26} className="animate-wiggle text-pink-400 motion-reduce:animate-none" />
       </div>
 
-      <h2 className="relative mt-6 text-2xl font-semibold tracking-[-0.04em] text-secondary">Gantian menggambar, saling menebak</h2>
-      <p className="relative mt-2 text-sm leading-6 text-description">
-        Setiap tebakan benar menambah <span className="font-semibold text-secondary">+20 Chemistry</span> untuk kalian berdua.
-      </p>
+      <h2 className="relative mt-6 text-2xl font-semibold tracking-[-0.04em] text-secondary">{featureText("takeTurnsDrawingAndGuessing")}</h2>
+      <p className="relative mt-2 text-sm leading-6 text-description">{featureText("eachCorrectGuessAdds")}{" "}<span className="font-semibold text-secondary">+20 Chemistry</span>{" "}{featureText("forBothOfYou")}</p>
 
       <div className="relative mt-6 grid grid-cols-3 gap-2">
         {STEPS.map(({ icon: Icon, label }) => (
@@ -51,15 +52,14 @@ export default function DrawLobby({ hasPartner }: { hasPartner: boolean }) {
             <div className="h-full rounded-full bg-gradient-to-r from-pink-400 to-blue-400 transition-[width] duration-500" style={{ width: `${solvedPercent}%` }} />
           </div>
           <p className="mt-2 text-xs text-description">
-            {chem.words_remaining} dari {chem.words_total} kata belum terselesaikan
-          </p>
+            {featureText("wordProgress", { remaining: chem.words_remaining, total: chem.words_total })}</p>
         </div>
       )}
 
       {allSolved ? (
-        <div className="relative mt-6 rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">🎉 Semua kata sudah kalian selesaikan! Tunggu kata baru ya.</div>
+        <div className="relative mt-6 rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">{featureText("youHaveSolvedAllTheWordsStayTunedForNewOnes")}</div>
       ) : !hasPartner ? (
-        <div className="relative mt-6 rounded-2xl bg-amber-500/10 p-4 text-xs text-amber-400">Game ini butuh pasanganmu sudah bergabung.</div>
+        <div className="relative mt-6 rounded-2xl bg-amber-500/10 p-4 text-xs text-amber-400">{featureText("yourPartnerMustJoinBeforeYouCanPlay")}</div>
       ) : (
         <>
           <button
@@ -68,10 +68,10 @@ export default function DrawLobby({ hasPartner }: { hasPartner: boolean }) {
             disabled={start.isPending}
             className="relative mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-subprimary text-sm font-semibold text-secondary transition hover:bg-subprimary/80 disabled:opacity-50"
           >
-            {start.isPending ? <Loader2 size={15} className="animate-spin" /> : 'Mulai Main'}
+            {start.isPending ? <Loader2 size={15} className="animate-spin" /> : featureText("startGame")}
           </button>
 
-          {start.isError && !allSolved && <p className="relative mt-3 text-xs text-rose-500">Gagal memulai game. Coba lagi.</p>}
+          {start.isError && !allSolved && <p className="relative mt-3 text-xs text-rose-500">{featureText("failedToStartTheGameTryAgain")}</p>}
         </>
       )}
     </div>

@@ -1,6 +1,13 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { NextIntlClientProvider } from "next-intl"
+import type { ReactNode } from "react"
+import idMessages from "../../../../messages/id.json"
+import enMessages from "../../../../messages/en.json"
+import { fireEvent, render as rtlRender, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ChatInput } from './chat-input'
+function render(ui: ReactNode, locale: "id" | "en" = "id") {
+  return rtlRender(<NextIntlClientProvider locale={locale} messages={locale === "en" ? enMessages : idMessages} timeZone="Asia/Jakarta">{ui}</NextIntlClientProvider>)
+}
 describe('ChatInput', () => {
   it('disables sending an empty message', () => {
     render(<ChatInput onSend={vi.fn()} isSending={false} />)
@@ -46,5 +53,14 @@ describe('ChatInput', () => {
     render(<ChatInput onSend={vi.fn()} isSending={false} disabled disabledMessage="Limit reached" />)
     expect(screen.getByText('Limit reached')).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+  it('renders the English input labels', () => {
+    render(<ChatInput onSend={vi.fn()} isSending={false} />, 'en')
+    expect(screen.getByPlaceholderText('Ask something...')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled()
+  })
+  it('renders the English daily limit', () => {
+    render(<ChatInput onSend={vi.fn()} isSending={false} disabled />, 'en')
+    expect(screen.getByText('Daily message limit reached')).toBeInTheDocument()
   })
 })
