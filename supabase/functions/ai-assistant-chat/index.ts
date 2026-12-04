@@ -466,26 +466,20 @@ async function callAiProviderWithTools(
   console.log(`[${provider}] Response status: ${response.status}`)
 
   if (!response.ok) {
-    const errorText = await response.text()
-    console.error(`[${provider}] Response error body:`, errorText)
-    throw new Error(`${provider} error (${response.status}): ${errorText}`)
+    throw new Error(`${provider} error (${response.status})`)
   }
 
   let result: any
   try {
     result = await response.json()
   } catch (parseError) {
-    const rawText = await response.text().catch(() => '(tidak bisa dibaca)')
-    console.error(`[${provider}] Gagal parse JSON response. Raw text:`, rawText)
     throw new Error(`[${provider}] Response bukan JSON valid`)
   }
 
-  console.log(`[${provider}] Raw result:`, JSON.stringify(result).slice(0, 2000))
 
   const message = result.choices?.[0]?.message
 
   if (!message) {
-    console.error(`[${provider}] Tidak ada message di choices[0]. Full result:`, JSON.stringify(result))
     throw new Error(`${provider} tidak mengembalikan message yang valid`)
   }
 
@@ -548,7 +542,7 @@ Deno.serve(async (req) => {
     console.log('conversationId:', conversationId)
     console.log('provider:', provider)
 
-    if (!conversationId || !userMessage) {
+    if (typeof conversationId !== 'string' || typeof userMessage !== 'string' || !userMessage.trim()) {
       console.error('Validasi gagal: conversationId atau userMessage kosong')
       return new Response(
         JSON.stringify({ error: 'conversationId and userMessage are required' }),
@@ -612,18 +606,20 @@ Deno.serve(async (req) => {
     }
     console.log('relationshipId:', relationshipId)
 
-    console.log('Menyimpan pesan user...')
-    const { error: insertUserMsgError } = await supabase
-      .from('ai_assistant_messages')
-      .insert({
-        conversation_id: conversationId,
-        role: 'user',
-        content: userMessage,
+    // The database reserves quota and inserts the user message atomically.
+    const { data: reservation, error: reservationError } = await supabase.rpc(
+      'reserve_ai_assistant_message', {
+        p_user_id: user.id,
+        p_conversation_id: conversationId,
+        p_content: userMessage,
+      },
+    )
+    if (reservationError) throw new Error('Failed to reserve AI message')
+    if (reservation !== 'OK') {
+      const status = reservation === 'DAILY_LIMIT_REACHED' ? 429 : 403
+      return new Response(JSON.stringify({ error: reservation }), {
+        status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
-
-    if (insertUserMsgError) {
-      console.error('Gagal simpan pesan user:', insertUserMsgError)
-      throw new Error(`Gagal menyimpan pesan: ${insertUserMsgError.message}`)
     }
 
     console.log('Mengambil history percakapan...')
@@ -631,7 +627,7 @@ Deno.serve(async (req) => {
       .from('ai_assistant_messages')
       .select('role, content')
       .eq('conversation_id', conversationId)
-      .order('created_at', { ascending: true })
+      .order('created_at', { ascending: false })
       .limit(20)
 
     if (historyError) {
@@ -641,7 +637,7 @@ Deno.serve(async (req) => {
 
     console.log(`History ditemukan: ${historyRows?.length ?? 0} pesan`)
 
-    const conversationHistory: ChatMessage[] = (historyRows ?? []).map((m: any) => ({
+    const conversationHistory: ChatMessage[] = (historyRows ?? []).reverse().map((m: any) => ({
       role: m.role,
       content: m.content,
     }))
@@ -693,20 +689,19 @@ Deno.serve(async (req) => {
         try {
           toolArgs = JSON.parse(toolCall.function.arguments || '{}')
         } catch (parseErr) {
-          console.error(`Gagal parse arguments untuk tool ${toolName}:`, toolCall.function.arguments, parseErr)
+          console.error(`Invalid tool arguments for ${toolName}`)
           toolArgs = {}
         }
 
-        console.log(`Menjalankan tool: ${toolName}`, toolArgs)
+        console.log(`Menjalankan tool: ${toolName}`)
         toolsUsedThisTurn.push(toolName)
 
         let toolResult
         try {
           toolResult = await executeTool(supabase, relationshipId, toolName, toolArgs)
-          console.log(`Hasil tool ${toolName}:`, JSON.stringify(toolResult).slice(0, 500))
         } catch (toolError) {
-          console.error(`Tool ${toolName} melempar exception:`, toolError)
-          toolResult = { error: `Tool gagal dieksekusi: ${toolError instanceof Error ? toolError.message : String(toolError)}` }
+          console.error(`Tool ${toolName} failed`)
+          toolResult = { error: 'Tool execution failed' }
         }
 
         messages.push({
@@ -772,16 +767,11 @@ Deno.serve(async (req) => {
       },
     )
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-    const errorStack = error instanceof Error ? error.stack : undefined
-
-    console.error('=== ERROR FATAL ===')
-    console.error('Message:', errorMessage)
-    console.error('Stack:', errorStack)
+    console.error('AI assistant request failed')
 
     return new Response(
       JSON.stringify({
-        error: errorMessage,
+        error: 'AI_REQUEST_FAILED',
       }),
       { status: 500, headers: corsHeaders },
     )
