@@ -30,7 +30,7 @@ export default function ChemistryPanel({ names }: { names: [string, string] }) {
             <ChemistryIcon size={56} />
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-description">Total Chemistry</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-description">{featureText("drawTotalChemistry")}</p>
             <p className="text-3xl font-semibold tracking-[-0.05em] text-secondary">{chem.total_points.toLocaleString(uiLocale)}</p>
           </div>
         </div>

@@ -15,22 +15,22 @@ import {
 
 export const drawKeys = {
   all: ['draw-guess'] as const,
-  round: () => [...drawKeys.all, 'round'] as const,
-  choices: (roundId: string) => [...drawKeys.all, 'choices', roundId] as const,
+  round: (locale?: string) => [...drawKeys.all, 'round', ...(locale ? [locale] : [])] as const,
+  choices: (roundId: string, locale?: string) => [...drawKeys.all, 'choices', roundId, ...(locale ? [locale] : [])] as const,
   guesses: (roundId: string) => [...drawKeys.all, 'guesses', roundId] as const,
   chemistry: () => [...drawKeys.all, 'chemistry'] as const,
-  clue: (roundId: string) => [...drawKeys.all, 'clue', roundId] as const,
+  clue: (roundId: string, locale?: string) => [...drawKeys.all, 'clue', roundId, ...(locale ? [locale] : [])] as const,
 
 }
 
-export function useCurrentRound() {
-  return useQuery({ queryKey: drawKeys.round(), queryFn: getCurrentRound })
+export function useCurrentRound(locale = 'id') {
+  return useQuery({ queryKey: drawKeys.round(locale), queryFn: () => getCurrentRound(locale) })
 }
 
-export function useDrawChoices(roundId: string | undefined, enabled: boolean) {
+export function useDrawChoices(roundId: string | undefined, enabled: boolean, locale = 'id') {
   return useQuery({
-    queryKey: drawKeys.choices(roundId ?? ''),
-    queryFn: () => getDrawChoices(roundId as string),
+    queryKey: drawKeys.choices(roundId ?? '', locale),
+    queryFn: () => getDrawChoices(roundId as string, locale),
     enabled: !!roundId && enabled,
     staleTime: Infinity, // pilihan tidak boleh berubah selama ronde
   })
@@ -94,10 +94,10 @@ export function useEndDrawSession() {
   return useMutation({ mutationFn: endDrawSession, onSuccess: invalidate })
 }
 
-export function useDrawClue(roundId: string | undefined, enabled: boolean) {
+export function useDrawClue(roundId: string | undefined, enabled: boolean, locale = 'id') {
   return useQuery({
-    queryKey: drawKeys.clue(roundId ?? ''),
-    queryFn: () => getDrawClue(roundId as string),
+    queryKey: drawKeys.clue(roundId ?? '', locale),
+    queryFn: () => getDrawClue(roundId as string, locale),
     enabled: !!roundId && enabled,
   })
 }

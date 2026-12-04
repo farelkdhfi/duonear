@@ -1,7 +1,7 @@
 // app/(app)/(shell)/draw-guess/page.tsx  (sesuaikan dengan struktur foldermu)
 'use client'
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Loader2, Sparkles, X } from 'lucide-react'
@@ -23,7 +23,7 @@ export default function DrawGuessPage() {
   const relationshipId = details?.relationship.id
   useDrawRealtime(relationshipId)
 
-  const { data: round, isLoading: loadingRound } = useCurrentRound()
+  const { data: round, isLoading: loadingRound } = useCurrentRound(useLocale())
   const { data: chem } = useDrawChemistry()
 
   // saat game berjalan layout rata atas, selain itu dipusatkan di tengah layar

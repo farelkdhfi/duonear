@@ -1,1623 +1,1627 @@
 {
-    "metadata": {
-        "title": "DUONEAR — Teman AI untuk Pasangan Long Distance",
-        "description": "DUONEAR adalah teman AI untuk pasangan LDR. AI Assistant-nya kenal tujuan, check-in, rencana, dan catatan kalian, jadi setiap jawabannya terasa personal.",
-        "ogTitle": "DUONEAR — Asisten AI Pribadi untuk Hubungan Long Distance Kamu",
-        "ogDescription": "Tanya apa aja soal hubungan kalian dan dapat jawaban berdasarkan tujuan, check-in harian, rencana, dan catatan kalian sendiri. Selesaikan perbedaan pendapat dengan AI Debate, dan makin dekat lewat tujuan bersama, Q&A, dan lainnya."
-    },
+  "metadata": {
+    "title": "DUONEAR — Teman AI untuk Pasangan Long Distance",
+    "description": "DUONEAR adalah teman AI untuk pasangan LDR. AI Assistant-nya kenal tujuan, check-in, rencana, dan catatan kalian, jadi setiap jawabannya terasa personal.",
+    "ogTitle": "DUONEAR — Asisten AI Pribadi untuk Hubungan Long Distance Kamu",
+    "ogDescription": "Tanya apa aja soal hubungan kalian dan dapat jawaban berdasarkan tujuan, check-in harian, rencana, dan catatan kalian sendiri. Selesaikan perbedaan pendapat dengan AI Debate, dan makin dekat lewat tujuan bersama, Q&A, dan lainnya."
+  },
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "edit": "Ubah",
+    "create": "Buat",
+    "loading": "Memuat...",
+    "back": "Kembali",
+    "confirm": "Konfirmasi",
+    "close": "Tutup",
+    "search": "Cari",
+    "error": "Terjadi kesalahan",
+    "tryAgain": "Coba lagi",
+    "language": "Bahasa",
+    "relative": {
+      "today": "Hari ini",
+      "tomorrow": "Besok",
+      "yesterday": "Kemarin",
+      "inDays": "{count} hari lagi",
+      "daysAgo": "{count} hari lalu"
+    }
+  },
+  "landing": {
+    "homeLabel": "Beranda DUONEAR",
+    "cta": "Mulai LDR kamu",
+    "slideOf": "{current} dari {total}",
+    "pageOf": "Halaman {current} dari {total}",
+    "goToPage": "Ke halaman {page}",
+    "slides": {
+      "loveLivesHere": {
+        "alt": "Dua karakter kucing berbulu yang tetap terhubung lewat DUONEAR",
+        "line1": "Love",
+        "line2": "lives <accent>here.</accent>",
+        "description": "Tempat nyaman untuk tetap dekat dan saling terhubung, meski terpisah jarak."
+      },
+      "assistant": {
+        "alt": "Asisten AI DUONEAR membantu pasangan dalam hubungan mereka",
+        "line1": "Assistant",
+        "line2": "your <accent>relationship</accent>",
+        "description": "Tanya apa pun tentang hubungan kalian, DUONEAR AI memahami konteksnya."
+      }
+    }
+  },
+  "auth": {
     "common": {
-        "save": "Simpan",
-        "cancel": "Batal",
-        "delete": "Hapus",
-        "edit": "Ubah",
-        "create": "Buat",
-        "loading": "Memuat...",
-        "back": "Kembali",
-        "confirm": "Konfirmasi",
-        "close": "Tutup",
-        "search": "Cari",
-        "error": "Terjadi kesalahan",
-        "tryAgain": "Coba lagi",
-        "language": "Bahasa",
-        "relative": {
-            "today": "Hari ini",
-            "tomorrow": "Besok",
-            "yesterday": "Kemarin",
-            "inDays": "{count} hari lagi",
-            "daysAgo": "{count} hari lalu"
-        }
+      "tagline": "satu untuk berdua",
+      "or": "atau",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Tampilkan password",
+      "hidePassword": "Sembunyikan password",
+      "continueWithGoogle": "Lanjutkan dengan Google",
+      "connecting": "Menghubungkan…"
     },
-    "landing": {
-        "homeLabel": "Beranda DUONEAR",
-        "cta": "Mulai LDR kamu",
-        "slideOf": "{current} dari {total}",
-        "pageOf": "Halaman {current} dari {total}",
-        "goToPage": "Ke halaman {page}",
-        "slides": {
-            "loveLivesHere": {
-                "alt": "Dua karakter kucing berbulu yang tetap terhubung lewat DUONEAR",
-                "line1": "Love",
-                "line2": "lives <accent>here.</accent>",
-                "description": "Tempat nyaman untuk tetap dekat dan saling terhubung, meski terpisah jarak."
-            },
-            "assistant": {
-                "alt": "Asisten AI DUONEAR membantu pasangan dalam hubungan mereka",
-                "line1": "Assistant",
-                "line2": "your <accent>relationship</accent>",
-                "description": "Tanya apa pun tentang hubungan kalian, DUONEAR AI memahami konteksnya."
-            }
-        }
+    "login": {
+      "title": "selamat datang kembali",
+      "headline": "<line>Biar jarak</line><line><accent>tetap dekat.</accent></line>",
+      "subtitle": "Ruang privat untuk dua orang agar tetap terhubung, berbagi momen kecil, dan membuat jarak terasa lebih dekat.",
+      "legal": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> DUONEAR. Belum punya akun? <signup>Daftar</signup>.",
+      "signIn": "Masuk",
+      "signingIn": "Sedang masuk"
     },
-    "auth": {
-        "common": {
-            "tagline": "satu untuk berdua",
-            "or": "atau",
-            "email": "Email",
-            "password": "Password",
-            "showPassword": "Tampilkan password",
-            "hidePassword": "Sembunyikan password",
-            "continueWithGoogle": "Lanjutkan dengan Google",
-            "connecting": "Menghubungkan…"
+    "register": {
+      "title": "buat ruangmu.",
+      "headline": "<line>Bikin</line><line><accent>jarak</accent></line><line><accent>terasa lebih dekat.</accent></line>",
+      "subtitle": "Buat ruang privat untuk kalian berdua agar tetap terhubung, berbagi momen kecil, dan membuat jarak terasa lebih dekat.",
+      "legal": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> DUONEAR. Sudah punya akun? <signin>Masuk</signin>.",
+      "signUpWithEmail": "Daftar dengan email",
+      "continue": "Lanjut",
+      "createAccount": "Buat akun",
+      "creatingAccount": "Membuat akun",
+      "goBack": "Kembali",
+      "showConfirmPassword": "Tampilkan konfirmasi password",
+      "hideConfirmPassword": "Sembunyikan konfirmasi password",
+      "emailConfirmation": "Akun berhasil dibuat. Cek email kamu untuk konfirmasi, lalu login.",
+      "steps": {
+        "method": {
+          "title": "Mau gabung lewat mana?",
+          "description": "Pilih cara termudah untuk membuat ruang DUONEAR kamu."
         },
-        "login": {
-            "title": "selamat datang kembali",
-            "headline": "<line>Biar jarak</line><line><accent>tetap dekat.</accent></line>",
-            "subtitle": "Ruang privat untuk dua orang agar tetap terhubung, berbagi momen kecil, dan membuat jarak terasa lebih dekat.",
-            "legal": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> DUONEAR. Belum punya akun? <signup>Daftar</signup>.",
-            "signIn": "Masuk",
-            "signingIn": "Sedang masuk"
+        "username": {
+          "title": "Pilih username kamu.",
+          "description": "Ini nama yang akan dikenali di dalam DUONEAR."
         },
-        "register": {
-            "title": "buat ruangmu.",
-            "headline": "<line>Bikin</line><line><accent>jarak</accent></line><line><accent>terasa lebih dekat.</accent></line>",
-            "subtitle": "Buat ruang privat untuk kalian berdua agar tetap terhubung, berbagi momen kecil, dan membuat jarak terasa lebih dekat.",
-            "legal": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> DUONEAR. Sudah punya akun? <signin>Masuk</signin>.",
-            "signUpWithEmail": "Daftar dengan email",
-            "continue": "Lanjut",
-            "createAccount": "Buat akun",
-            "creatingAccount": "Membuat akun",
-            "goBack": "Kembali",
-            "showConfirmPassword": "Tampilkan konfirmasi password",
-            "hideConfirmPassword": "Sembunyikan konfirmasi password",
-            "emailConfirmation": "Akun berhasil dibuat. Cek email kamu untuk konfirmasi, lalu login.",
-            "steps": {
-                "method": {
-                    "title": "Mau gabung lewat mana?",
-                    "description": "Pilih cara termudah untuk membuat ruang DUONEAR kamu."
-                },
-                "username": {
-                    "title": "Pilih username kamu.",
-                    "description": "Ini nama yang akan dikenali di dalam DUONEAR."
-                },
-                "displayName": {
-                    "title": "Mau dipanggil apa?",
-                    "description": "Pakai nama kamu atau apa pun yang ingin dilihat pasanganmu."
-                },
-                "email": {
-                    "title": "Apa email kamu?",
-                    "description": "Email ini dipakai untuk mengamankan akunmu."
-                },
-                "password": {
-                    "title": "Buat password kamu.",
-                    "description": "Pilih yang aman dan mudah kamu ingat."
-                },
-                "confirmPassword": {
-                    "title": "Satu langkah lagi.",
-                    "description": "Konfirmasi password kamu dan akun DUONEAR kamu siap."
-                }
-            }
+        "displayName": {
+          "title": "Mau dipanggil apa?",
+          "description": "Pakai nama kamu atau apa pun yang ingin dilihat pasanganmu."
         },
-        "validation": {
-            "invalidEmail": "Alamat email tidak valid",
-            "passwordMin": "Password minimal {min} karakter",
-            "usernameMin": "Username minimal {min} karakter",
-            "usernameMax": "Username maksimal {max} karakter",
-            "usernameFormat": "Username hanya boleh berisi huruf, angka, dan underscore",
-            "displayNameMin": "Nama tampilan minimal {min} karakter",
-            "displayNameMax": "Nama tampilan maksimal {max} karakter",
-            "passwordMismatch": "Password tidak sama"
+        "email": {
+          "title": "Apa email kamu?",
+          "description": "Email ini dipakai untuk mengamankan akunmu."
         },
-        "errors": {
-            "invalidCredentials": "Email atau password salah",
-            "emailNotConfirmed": "Email kamu belum dikonfirmasi. Cek inbox dulu ya.",
-            "emailTaken": "Email ini sudah terdaftar. Coba masuk aja.",
-            "weakPassword": "Password terlalu lemah. Coba yang lebih kuat.",
-            "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
-            "invalidEmail": "Alamat email tidak valid",
-            "signupDisabled": "Pendaftaran sedang dinonaktifkan",
-            "userBanned": "Akun ini sedang dinonaktifkan",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
+        "password": {
+          "title": "Buat password kamu.",
+          "description": "Pilih yang aman dan mudah kamu ingat."
+        },
+        "confirmPassword": {
+          "title": "Satu langkah lagi.",
+          "description": "Konfirmasi password kamu dan akun DUONEAR kamu siap."
         }
+      }
     },
-    "nav": {
-        "items": {
-            "overview": "Ringkasan",
-            "debates": "Debat",
-            "goals": "Tujuan",
-            "planner": "Planner",
-            "checkin": "Check-in Harian",
-            "notes": "Catatan",
-            "wrapped": "Wrapped",
-            "countdown": "Hitung Mundur",
-            "profile": "Profil",
-            "activities": "Aktivitas",
-            "qna": "Q&A",
-            "draw&guess": "Gambar dan Tebak"
-        },
-        "brandTagline": "Tumbuh bersama.",
-        "workspace": "Ruang Kerja",
-        "subscription": "Langganan",
-        "locked": "Terkunci",
-        "managePlan": "Kelola paket",
-        "waitingForPartner": "Menunggu pasangan",
-        "lockedHint": "Ruang kalian akan terbuka setelah pasangan bergabung menggunakan kode undangan.",
-        "yourRelationship": "Hubungan kalian",
-        "relationshipQuote": "Setiap momen kecil yang kalian bagi jadi bagian dari cerita kalian.",
-        "growingTogether": "Tumbuh bersama",
-        "youInitial": "K",
-        "partnerInitial": "P",
-        "closeMenu": "Tutup menu",
-        "logout": "Keluar",
-        "loggingOut": "Sedang keluar...",
-        "footer": "Tumbuh bersama DUONEAR"
+    "validation": {
+      "invalidEmail": "Alamat email tidak valid",
+      "passwordMin": "Password minimal {min} karakter",
+      "usernameMin": "Username minimal {min} karakter",
+      "usernameMax": "Username maksimal {max} karakter",
+      "usernameFormat": "Username hanya boleh berisi huruf, angka, dan underscore",
+      "displayNameMin": "Nama tampilan minimal {min} karakter",
+      "displayNameMax": "Nama tampilan maksimal {max} karakter",
+      "passwordMismatch": "Password tidak sama"
     },
-    "checkins": {
-        "moods": {
-            "happy": "Senang",
-            "neutral": "Biasa aja",
-            "sad": "Sedih",
-            "tired": "Capek",
-            "stressed": "Stres"
-        },
-        "details": {
-            "liked_today": "Yang disukai hari ini",
-            "disliked_today": "Yang tidak disukai hari ini",
-            "needs_from_partner": "Butuh dari pasangan",
-            "note": "Catatan"
-        },
-        "validation": {
-            "moodInvalid": "Pilih mood dulu ya",
-            "scoreRange": "Pilih nilai antara {min} dan {max}",
-            "textMax": "Maksimal {max} karakter"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        },
-        "page": {
-            "noRelationshipTitle": "Terhubung dengan pasanganmu",
-            "noRelationshipDescription": "Sambungkan relationship kamu dulu supaya bisa mulai check-in satu sama lain."
-        },
-        "form": {
-            "eyebrow": "Check-in harian",
-            "title": "Gimana perasaan kamu hari ini?",
-            "updated": "Diperbarui",
-            "backToDashboard": "Kembali ke dashboard",
-            "unlimited": "Perubahan mood tanpa batas hari ini",
-            "limitReached": "Batas perubahan mood harian tercapai",
-            "editCount": "{used}/{max} perubahan mood hari ini",
-            "saving": "Menyimpan...",
-            "submitLimit": "Batas harian tercapai",
-            "update": "Perbarui check-in",
-            "save": "Simpan check-in",
-            "actions": {
-                "history": "Lihat riwayat",
-                "wellbeing": "Gimana kondisimu?",
-                "reflection": "Refleksi"
-            },
-            "wellbeing": {
-                "title": "Gimana kondisimu?",
-                "description": "Luangkan sejenak untuk mengecek energi dan stresmu.",
-                "energy": "Energi",
-                "energyMin": "Lemas",
-                "energyMax": "Berenergi",
-                "stress": "Stres",
-                "stressMin": "Santai",
-                "stressMax": "Sangat stres"
-            },
-            "reflection": {
-                "title": "Sedikit refleksi",
-                "description": "Beberapa catatan kecil bisa bantu kamu dan pasanganmu saling memahami.",
-                "liked": "Apa yang kamu suka hari ini?",
-                "likedPlaceholder": "Sesuatu yang dilakukan pasanganmu, hal yang bikin kamu tersenyum...",
-                "disliked": "Apa yang kurang kamu suka hari ini?",
-                "dislikedPlaceholder": "Sesuatu yang mengganggu atau terasa sulit...",
-                "needs": "Apa yang kamu butuhkan dari pasanganmu?",
-                "needsPlaceholder": "Mungkin kamu butuh ruang, perhatian, semangat...",
-                "note": "Ada lagi?",
-                "notePlaceholder": "Tulis apa pun yang ada di pikiranmu..."
-            }
-        },
-        "selector": {
-            "groupLabel": "Pemilih mood",
-            "swipeHint": "Geser untuk mengganti",
-            "select": "Pilih {mood}"
-        },
-        "slider": {
-            "hint": "Beri nilai dari {min} sampai {max}"
-        },
-        "history": {
-            "backToCheckin": "Kembali ke check-in",
-            "title": "Riwayat check-in",
-            "description": "Sekilas tentang perasaan kamu dan pasanganmu belakangan ini.",
-            "noRelationship": "Hubungkan dulu dengan pasanganmu.",
-            "filters": {
-                "all": "Semua",
-                "you": "Kamu",
-                "partner": "Pasangan"
-            },
-            "fallbackYou": "Kamu",
-            "fallbackPartner": "Pasanganmu",
-            "loading": "Memuat riwayat...",
-            "emptyTitle": "Belum ada check-in.",
-            "emptyCta": "Buat check-in pertama kamu",
-            "emptyFilter": {
-                "you": "Kamu belum check-in.",
-                "partner": "Pasanganmu belum check-in."
-            }
-        },
-        "card": {
-            "expand": "Lihat selengkapnya",
-            "collapse": "Tutup",
-            "reflection": "Refleksi",
-            "entries": "{count} isian",
-            "energy": "Energi",
-            "stress": "Stres",
-            "viewHistory": "Lihat riwayat ({count}x)"
-        },
-        "historyModal": {
-            "eyebrow": "Riwayat check-in",
-            "title": "Perjalanan mood {name}",
-            "subtitle": "Lihat perubahan check-in yang tersimpan hari ini.",
-            "changes": "{count} perubahan",
-            "today": "Hari ini",
-            "loading": "Memuat riwayat...",
-            "emptyTitle": "Belum ada riwayat",
-            "emptyDescription": "Perubahan pada check-in ini akan muncul di sini.",
-            "latest": "Terbaru",
-            "energy": "Energi {value}/{max}",
-            "stress": "Stres {value}/{max}",
-            "noExtraNotes": "Tidak ada catatan tambahan",
-            "footer": "Riwayat perubahan check-in hari ini"
-        }
+    "errors": {
+      "invalidCredentials": "Email atau password salah",
+      "emailNotConfirmed": "Email kamu belum dikonfirmasi. Cek inbox dulu ya.",
+      "emailTaken": "Email ini sudah terdaftar. Coba masuk aja.",
+      "weakPassword": "Password terlalu lemah. Coba yang lebih kuat.",
+      "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "invalidEmail": "Alamat email tidak valid",
+      "signupDisabled": "Pendaftaran sedang dinonaktifkan",
+      "userBanned": "Akun ini sedang dinonaktifkan",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "nav": {
+    "items": {
+      "overview": "Ringkasan",
+      "debates": "Debat",
+      "goals": "Tujuan",
+      "planner": "Planner",
+      "checkin": "Check-in Harian",
+      "notes": "Catatan",
+      "wrapped": "Wrapped",
+      "countdown": "Hitung Mundur",
+      "profile": "Profil",
+      "activities": "Aktivitas",
+      "qna": "Q&A",
+      "draw&guess": "Gambar dan Tebak"
     },
-    "dashboard": {
-        "people": {
-            "you": "Kamu",
-            "partner": "Pasangan"
-        },
-        "page": {
-            "checkinTitle": "Gimana kabar kalian berdua?",
-            "openCheckin": "Buka check-in",
-            "planningTitle": "Rencana kalian",
-            "workspaceTitle": "Ruang kerja kalian"
-        },
-        "header": {
-            "notifications": "Notifikasi",
-            "notificationsUnread": "Notifikasi, {count} belum dibaca",
-            "daysTogether": "hari bersama",
-            "since": "Sejak {date}"
-        },
-        "waiting": {
-            "imageAlt": "Sepasang kekasih yang saling menunggu",
-            "instruction": "Bagikan kode undangan ini ke pasanganmu untuk mulai membangun ruang bersama di DUONEAR.",
-            "copy": "Salin kode undangan",
-            "copied": "Kode berhasil disalin",
-            "wrongPick": "Salah pilih? Hapus relationship ini untuk bergabung dengan kode pasanganmu.",
-            "deleteRelationship": "Hapus relationship ini",
-            "confirmDelete": "Hapus \"{name}\" beserta kode undangannya? Setelah ini kamu bisa membuat yang baru atau bergabung dengan kode pasanganmu.",
-            "partnerAlreadyJoined": "Pasanganmu sudah bergabung, relationship tidak bisa dibatalkan dari sini.",
-            "deleteFailed": "Gagal menghapus relationship. Coba lagi.",
-            "deleting": "Menghapus...",
-            "confirmYes": "Ya, hapus"
-        },
-        "checkin": {
-            "now": "Sekarang",
-            "stats": {
-                "energy": "energi",
-                "stress": "stres"
-            },
-            "moodAlt": "Mood {mood}",
-            "checkInCta": "Check-in",
-            "noCheckin": "Tidak ada",
-            "notYet": "Belum",
-            "sliderLabel": "Riwayat check-in, 7 hari terakhir"
-        },
-        "planner": {
-            "plansLabel": "Daftar plan",
-            "tabLabel": "Plan {number}: {title}",
-            "tabEmptyLabel": "Plan {number}: belum ada",
-            "noPlan": "Belum ada plan",
-            "past": "Riwayat",
-            "pastPlans": "Riwayat plan",
-            "noHistory": "Belum ada riwayat",
-            "allDay": "Seharian",
-            "open": "Buka planner",
-            "emptyUpcomingTitle": "Belum ada plan mendatang",
-            "emptyTitle": "Planner masih kosong",
-            "emptyUpcomingDescription": "Lihat riwayat atau buat plan baru.",
-            "emptyDescription": "Tambah date night atau trip dulu.",
-            "addPlan": "Plan"
-        },
-        "goals": {
-            "title": "Tujuan kalian",
-            "open": "Buka tujuan",
-            "loadError": "Gagal memuat tujuan",
-            "emptyTitle": "Belum ada apa-apa.",
-            "emptyDescription": "Buat tujuan bersama pertama kalian.",
-            "totalSavings": "Total tabungan",
-            "acrossGoals": "dari {count} tujuan"
-        },
-        "debates": {
-            "title": "Debat terbaru",
-            "open": "Buka debat",
-            "loadError": "Gagal memuat debat",
-            "emptyTitle": "Belum ada debat.",
-            "emptyDescription": "Mulai AI Debate pertama kalian.",
-            "status": {
-                "active": "Berlangsung",
-                "pending_verdict": "Menunggu putusan",
-                "resolved": "Selesai"
-            }
-        },
-        "qna": {
-            "title": "Pertanyaan terbaru",
-            "open": "Buka Q&A",
-            "loadError": "Gagal memuat Q&A",
-            "emptyTitle": "Belum ada pertanyaan.",
-            "emptyDescription": "Jawab pertanyaan pertama kalian bersama."
-        }
+    "brandTagline": "Tumbuh bersama.",
+    "workspace": "Ruang Kerja",
+    "subscription": "Langganan",
+    "locked": "Terkunci",
+    "managePlan": "Kelola paket",
+    "waitingForPartner": "Menunggu pasangan",
+    "lockedHint": "Ruang kalian akan terbuka setelah pasangan bergabung menggunakan kode undangan.",
+    "yourRelationship": "Hubungan kalian",
+    "relationshipQuote": "Setiap momen kecil yang kalian bagi jadi bagian dari cerita kalian.",
+    "growingTogether": "Tumbuh bersama",
+    "youInitial": "K",
+    "partnerInitial": "P",
+    "closeMenu": "Tutup menu",
+    "logout": "Keluar",
+    "loggingOut": "Sedang keluar...",
+    "footer": "Tumbuh bersama DUONEAR"
+  },
+  "checkins": {
+    "moods": {
+      "happy": "Senang",
+      "neutral": "Biasa aja",
+      "sad": "Sedih",
+      "tired": "Capek",
+      "stressed": "Stres"
+    },
+    "details": {
+      "liked_today": "Yang disukai hari ini",
+      "disliked_today": "Yang tidak disukai hari ini",
+      "needs_from_partner": "Butuh dari pasangan",
+      "note": "Catatan"
+    },
+    "validation": {
+      "moodInvalid": "Pilih mood dulu ya",
+      "scoreRange": "Pilih nilai antara {min} dan {max}",
+      "textMax": "Maksimal {max} karakter"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    },
+    "page": {
+      "noRelationshipTitle": "Terhubung dengan pasanganmu",
+      "noRelationshipDescription": "Sambungkan relationship kamu dulu supaya bisa mulai check-in satu sama lain."
+    },
+    "form": {
+      "eyebrow": "Check-in harian",
+      "title": "Gimana perasaan kamu hari ini?",
+      "updated": "Diperbarui",
+      "backToDashboard": "Kembali ke dashboard",
+      "unlimited": "Perubahan mood tanpa batas hari ini",
+      "limitReached": "Batas perubahan mood harian tercapai",
+      "editCount": "{used}/{max} perubahan mood hari ini",
+      "saving": "Menyimpan...",
+      "submitLimit": "Batas harian tercapai",
+      "update": "Perbarui check-in",
+      "save": "Simpan check-in",
+      "actions": {
+        "history": "Lihat riwayat",
+        "wellbeing": "Gimana kondisimu?",
+        "reflection": "Refleksi"
+      },
+      "wellbeing": {
+        "title": "Gimana kondisimu?",
+        "description": "Luangkan sejenak untuk mengecek energi dan stresmu.",
+        "energy": "Energi",
+        "energyMin": "Lemas",
+        "energyMax": "Berenergi",
+        "stress": "Stres",
+        "stressMin": "Santai",
+        "stressMax": "Sangat stres"
+      },
+      "reflection": {
+        "title": "Sedikit refleksi",
+        "description": "Beberapa catatan kecil bisa bantu kamu dan pasanganmu saling memahami.",
+        "liked": "Apa yang kamu suka hari ini?",
+        "likedPlaceholder": "Sesuatu yang dilakukan pasanganmu, hal yang bikin kamu tersenyum...",
+        "disliked": "Apa yang kurang kamu suka hari ini?",
+        "dislikedPlaceholder": "Sesuatu yang mengganggu atau terasa sulit...",
+        "needs": "Apa yang kamu butuhkan dari pasanganmu?",
+        "needsPlaceholder": "Mungkin kamu butuh ruang, perhatian, semangat...",
+        "note": "Ada lagi?",
+        "notePlaceholder": "Tulis apa pun yang ada di pikiranmu..."
+      }
+    },
+    "selector": {
+      "groupLabel": "Pemilih mood",
+      "swipeHint": "Geser untuk mengganti",
+      "select": "Pilih {mood}"
+    },
+    "slider": {
+      "hint": "Beri nilai dari {min} sampai {max}"
+    },
+    "history": {
+      "backToCheckin": "Kembali ke check-in",
+      "title": "Riwayat check-in",
+      "description": "Sekilas tentang perasaan kamu dan pasanganmu belakangan ini.",
+      "noRelationship": "Hubungkan dulu dengan pasanganmu.",
+      "filters": {
+        "all": "Semua",
+        "you": "Kamu",
+        "partner": "Pasangan"
+      },
+      "fallbackYou": "Kamu",
+      "fallbackPartner": "Pasanganmu",
+      "loading": "Memuat riwayat...",
+      "emptyTitle": "Belum ada check-in.",
+      "emptyCta": "Buat check-in pertama kamu",
+      "emptyFilter": {
+        "you": "Kamu belum check-in.",
+        "partner": "Pasanganmu belum check-in."
+      }
+    },
+    "card": {
+      "expand": "Lihat selengkapnya",
+      "collapse": "Tutup",
+      "reflection": "Refleksi",
+      "entries": "{count} isian",
+      "energy": "Energi",
+      "stress": "Stres",
+      "viewHistory": "Lihat riwayat ({count}x)"
+    },
+    "historyModal": {
+      "eyebrow": "Riwayat check-in",
+      "title": "Perjalanan mood {name}",
+      "subtitle": "Lihat perubahan check-in yang tersimpan hari ini.",
+      "changes": "{count} perubahan",
+      "today": "Hari ini",
+      "loading": "Memuat riwayat...",
+      "emptyTitle": "Belum ada riwayat",
+      "emptyDescription": "Perubahan pada check-in ini akan muncul di sini.",
+      "latest": "Terbaru",
+      "energy": "Energi {value}/{max}",
+      "stress": "Stres {value}/{max}",
+      "noExtraNotes": "Tidak ada catatan tambahan",
+      "footer": "Riwayat perubahan check-in hari ini"
+    }
+  },
+  "dashboard": {
+    "people": {
+      "you": "Kamu",
+      "partner": "Pasangan"
+    },
+    "page": {
+      "checkinTitle": "Gimana kabar kalian berdua?",
+      "openCheckin": "Buka check-in",
+      "planningTitle": "Rencana kalian",
+      "workspaceTitle": "Ruang kerja kalian"
+    },
+    "header": {
+      "notifications": "Notifikasi",
+      "notificationsUnread": "Notifikasi, {count} belum dibaca",
+      "daysTogether": "hari bersama",
+      "since": "Sejak {date}"
+    },
+    "waiting": {
+      "imageAlt": "Sepasang kekasih yang saling menunggu",
+      "instruction": "Bagikan kode undangan ini ke pasanganmu untuk mulai membangun ruang bersama di DUONEAR.",
+      "copy": "Salin kode undangan",
+      "copied": "Kode berhasil disalin",
+      "wrongPick": "Salah pilih? Hapus relationship ini untuk bergabung dengan kode pasanganmu.",
+      "deleteRelationship": "Hapus relationship ini",
+      "confirmDelete": "Hapus \"{name}\" beserta kode undangannya? Setelah ini kamu bisa membuat yang baru atau bergabung dengan kode pasanganmu.",
+      "partnerAlreadyJoined": "Pasanganmu sudah bergabung, relationship tidak bisa dibatalkan dari sini.",
+      "deleteFailed": "Gagal menghapus relationship. Coba lagi.",
+      "deleting": "Menghapus...",
+      "confirmYes": "Ya, hapus"
+    },
+    "checkin": {
+      "now": "Sekarang",
+      "stats": {
+        "energy": "energi",
+        "stress": "stres"
+      },
+      "moodAlt": "Mood {mood}",
+      "checkInCta": "Check-in",
+      "noCheckin": "Tidak ada",
+      "notYet": "Belum",
+      "sliderLabel": "Riwayat check-in, 7 hari terakhir"
     },
     "planner": {
-        "page": {
-            "title": "planner",
-            "description": "Rencanakan momen yang ingin kalian kenang.",
-            "createEvent": "Buat plan",
-            "noRelationshipTitle": "Terhubung dengan pasanganmu",
-            "noRelationshipDescription": "Sambungkan relationship kamu dulu supaya bisa mulai merencanakan momen berarti bersama."
-        },
-        "people": {
-            "you": "Kamu",
-            "partner": "Pasangan"
-        },
-        "calendar": {
-            "toggleMonthView": "Buka atau tutup tampilan bulan",
-            "today": "Hari ini",
-            "previousMonth": "Bulan sebelumnya",
-            "nextMonth": "Bulan berikutnya",
-            "previousWeek": "Minggu sebelumnya",
-            "nextWeek": "Minggu berikutnya",
-            "dayLabel": "{date}",
-            "dayLabelWithPlans": "{date}, ada plan"
-        },
-        "list": {
-            "errorLabel": "Kesalahan",
-            "errorTitle": "Gagal memuat plan kalian",
-            "emptyLabel": "Belum ada rencana",
-            "emptyTitle": "Beri diri kalian sesuatu untuk dinantikan.",
-            "nextPlan": "Ke plan berikutnya · {date}"
-        },
-        "timeline": {
-            "ariaLabel": "Plan untuk {date}",
-            "count": "{count} plan",
-            "allDay": "Seharian",
-            "emptyDayTitle": "Tidak ada plan di tanggal ini",
-            "emptyDayDescription": "Pilih tanggal lain atau tambah plan baru."
-        },
-        "card": {
-            "status": {
-                "inProgress": "Berlangsung",
-                "upcoming": "Akan datang",
-                "done": "Selesai"
-            },
-            "allDay": "Seharian",
-            "options": "Opsi plan",
-            "deleteTitle": "Hapus plan ini?",
-            "deleteWarning": "Tindakan ini tidak bisa dibatalkan.",
-            "deleting": "Menghapus...",
-            "confirmYes": "Ya, hapus",
-            "noDescription": "Belum ada deskripsi."
-        },
-        "categories": {
-            "relationship": "Hubungan",
-            "finance": "Keuangan",
-            "birthday": "Ulang tahun",
-            "anniversary": "Anniversary",
-            "travel": "Perjalanan",
-            "health": "Kesehatan",
-            "work": "Pekerjaan",
-            "other": "Lainnya"
-        },
-        "form": {
-            "eyebrow": "Planner pasangan",
-            "title": "Buat momen.",
-            "description": "Tambahkan sesuatu yang layak dikenang ke kalender bersama kalian.",
-            "sections": {
-                "details": "Detail",
-                "when": "Kapan"
-            },
-            "fields": {
-                "title": "Nama plan",
-                "category": "Kategori",
-                "description": "Deskripsi",
-                "date": "Tanggal",
-                "schedule": "Jadwal",
-                "allDay": "Seharian",
-                "allDayHint": "Tanpa jam tertentu",
-                "startTime": "Jam mulai",
-                "endTime": "Jam selesai"
-            },
-            "placeholders": {
-                "title": "Makan malam anniversary",
-                "description": "Makan malam di restoran favorit kita..."
-            },
-            "footerNote": "Ciptakan kenangan bersama.",
-            "submit": "Buat momen",
-            "submitting": "Membuat..."
-        },
-        "validation": {
-            "titleMin": "Nama plan minimal {min} karakter",
-            "titleMax": "Nama plan maksimal {max} karakter",
-            "descriptionMax": "Deskripsi maksimal {max} karakter",
-            "dateRequired": "Pilih tanggalnya dulu ya",
-            "endBeforeStart": "Jam selesai tidak boleh lebih awal dari jam mulai"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Plan ini tidak ditemukan. Mungkin sudah dihapus.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
+      "plansLabel": "Daftar plan",
+      "tabLabel": "Plan {number}: {title}",
+      "tabEmptyLabel": "Plan {number}: belum ada",
+      "noPlan": "Belum ada plan",
+      "past": "Riwayat",
+      "pastPlans": "Riwayat plan",
+      "noHistory": "Belum ada riwayat",
+      "allDay": "Seharian",
+      "open": "Buka planner",
+      "emptyUpcomingTitle": "Belum ada plan mendatang",
+      "emptyTitle": "Planner masih kosong",
+      "emptyUpcomingDescription": "Lihat riwayat atau buat plan baru.",
+      "emptyDescription": "Tambah date night atau trip dulu.",
+      "addPlan": "Plan"
     },
     "goals": {
-        "page": {
-            "title": "Tujuan Bersama",
-            "description": "Bangun sesuatu bersama.",
-            "noRelationshipTitle": "Terhubung dengan pasanganmu",
-            "noRelationshipDescription": "Sambungkan relationship kamu dulu sebelum membuat tujuan bersama."
-        },
-        "list": {
-            "filters": {
-                "all": "Semua",
-                "newest": "Terbaru",
-                "under": "< {amount}",
-                "over": "> {amount}"
-            },
-            "createGoal": "Buat tujuan baru",
-            "emptyUnder": "Tidak ada tujuan di bawah {amount}.",
-            "emptyOver": "Tidak ada tujuan di atas {amount}.",
-            "emptyDefault": "Tidak ada tujuan yang cocok.",
-            "emptyHint": "Coba filter lain atau buat tujuan baru ya!",
-            "count": "{count} tujuan"
-        },
-        "card": {
-            "deleteTitle": "Hapus “{title}”?",
-            "deleteWarning": "Tindakan ini tidak bisa dibatalkan.",
-            "deleting": "Menghapus...",
-            "deleteAria": "Hapus tujuan",
-            "noTarget": "Belum ada target",
-            "noTargetHint": "Tambahkan target untuk mulai melacak"
-        },
-        "empty": {
-            "title": "Bangun sesuatu bersama.",
-            "description": "Buat tujuan pertama kalian dan capai semuanya bersama!"
-        },
-        "detail": {
-            "notFoundTitle": "Tujuan tidak ditemukan",
-            "notFoundDescription": "Tujuan ini mungkin sudah dihapus atau tidak tersedia lagi.",
-            "backToGoals": "Kembali ke tujuan",
-            "deleteGoal": "Hapus tujuan",
-            "deleteConfirm": "Hapus permanen?",
-            "deleting": "Menghapus...",
-            "targetPill": "Target {amount}",
-            "categoryLabels": {
-                "wedding": "Pernikahan",
-                "house": "Rumah",
-                "vacation": "Liburan",
-                "education": "Pendidikan",
-                "business": "Bisnis",
-                "savings": "Tujuan Bersama",
-                "personal": "Pribadi",
-                "other": "Tujuan"
-            },
-            "savingsEyebrow": "Tabungan bersama",
-            "savingsTitle": "Tumbuh bersama",
-            "contributeEyebrow": "Kontribusi",
-            "contributeTitle": "Tambah ke tabungan bersama",
-            "contributeDescription": "Setiap kontribusi membawa kalian berdua selangkah lebih dekat ke tujuan ini.",
-            "checklistEyebrow": "Progres",
-            "checklistTitle": "Hal yang ingin dicapai",
-            "activityEyebrow": "Aktivitas",
-            "historyTitle": "Riwayat tabungan"
-        },
-        "checklist": {
-            "eyebrow": "Bersama",
-            "title": "Checklist",
-            "markIncomplete": "Tandai belum selesai",
-            "markComplete": "Tandai selesai",
-            "percentCompleted": "{progress}% selesai",
-            "allComplete": "Semuanya selesai",
-            "allDone": "Selesai semua",
-            "deleting": "Menghapus...",
-            "deleteAria": "Hapus item checklist: {title}",
-            "emptyTitle": "Belum ada yang dicentang",
-            "emptyDescription": "Tambahkan langkah kecil dan capai tujuan ini bersama.",
-            "placeholder": "Tambah langkah kecil...",
-            "addAria": "Tambah item checklist",
-            "hint": "Tekan Enter untuk menambah"
-        },
-        "editForm": {
-            "eyebrow": "Mengubah tujuan",
-            "title": "Perbarui detailnya",
-            "save": "Simpan perubahan",
-            "saving": "Menyimpan..."
-        },
-        "summary": {
-            "label": "Total tabungan",
-            "description": "Ditabung bersama untuk semua tujuan"
-        },
-        "form": {
-            "eyebrow": "Tujuan bersama",
-            "title": "Bangun sesuatu bersama.",
-            "description": "Ubah sesuatu yang kalian berdua inginkan jadi tujuan yang layak diperjuangkan.",
-            "sections": {
-                "details": "Detail",
-                "target": "Target"
-            },
-            "fields": {
-                "title": "Nama tujuan",
-                "category": "Kategori",
-                "description": "Deskripsi",
-                "targetAmount": "Jumlah target",
-                "deadline": "Tenggat"
-            },
-            "placeholders": {
-                "title": "Liburan impian kita",
-                "description": "Menabung bersama untuk perjalanan kita...",
-                "targetAmount": "10.000.000"
-            },
-            "footerNote": "Langkah kecil. Mimpi bersama.",
-            "submit": "Buat tujuan",
-            "submitting": "Membuat..."
-        },
-        "categories": {
-            "personal": "Pribadi",
-            "vacation": "Liburan",
-            "wedding": "Pernikahan",
-            "house": "Rumah",
-            "education": "Pendidikan",
-            "business": "Bisnis",
-            "savings": "Tabungan",
-            "other": "Lainnya"
-        },
-        "validation": {
-            "titleMin": "Nama tujuan minimal {min} karakter",
-            "titleMax": "Nama tujuan maksimal {max} karakter",
-            "descriptionMax": "Deskripsi maksimal {max} karakter",
-            "targetAmountPositive": "Jumlah target harus lebih dari 0"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Tujuan ini tidak ditemukan. Mungkin sudah dihapus.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
-    },
-    "savings": {
-        "form": {
-            "amount": "Jumlah",
-            "required": "Wajib",
-            "note": "Catatan",
-            "optional": "Opsional",
-            "placeholders": {
-                "amount": "500.000",
-                "note": "Tabungan minggu ini..."
-            },
-            "successTitle": "Tabungan ditambahkan",
-            "successHint": "Satu langkah kecil lagi menuju tujuan kalian.",
-            "submit": "Tambah tabungan",
-            "submitting": "Menambahkan tabungan...",
-            "footerNote": "Setiap kontribusi membuat kalian berdua selangkah lebih dekat."
-        },
-        "history": {
-            "emptyTitle": "Belum ada apa-apa",
-            "emptyDescription": "Kontribusi akan muncul di sini saat kalian mulai menabung bersama.",
-            "unknown": "Tanpa nama",
-            "deleteTitle": "Hapus kontribusi ini?",
-            "deleteDetail": "+ {amount} dari {name}",
-            "deleting": "Menghapus...",
-            "deleteAria": "Hapus kontribusi dari {name}",
-            "together": "Bersama"
-        },
-        "progress": {
-            "eyebrow": "Tabungan bersama",
-            "title": "Progres kalian bersama",
-            "savedTogether": "Ditabung bersama",
-            "target": "Target",
-            "completedTitle": "Tujuan tercapai",
-            "completedHint": "Kalian berhasil bersama. ❤️",
-            "remaining": "{amount} lagi",
-            "keepGrowing": "Terus tumbuh bersama.",
-            "noTarget": "Terus menabung bersama. Tentukan target untuk melihat progres kalian."
-        },
-        "validation": {
-            "amountRequired": "Isi jumlahnya dulu ya",
-            "amountPositive": "Jumlah harus lebih dari 0",
-            "noteMax": "Catatan maksimal {max} karakter"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Kontribusi ini tidak ditemukan. Mungkin sudah dihapus.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
-    },
-    "notes": {
-        "page": {
-            "title": "catatan",
-            "description": "Simpan hal-hal kecil dan momen yang ingin kalian kenang bersama.",
-            "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
-        },
-        "board": {
-            "emptyTitle": "Belum ada catatan",
-            "emptyDescription": "Simpan ide, rencana, pengingat, atau pesan kecil untuk pasanganmu.",
-            "newEyebrow": "Catatan baru",
-            "newTitle": "Tulis sesuatu",
-            "titlePlaceholder": "Judul catatan",
-            "contentPlaceholder": "Tulis catatan, ide, atau pesan untuk pasanganmu...",
-            "categoryPlaceholder": "kategori",
-            "footerNote": "Catatan ini akan tersimpan untuk kalian berdua.",
-            "saving": "Menyimpan...",
-            "save": "Simpan catatan",
-            "writeNew": "Tulis catatan baru"
-        },
-        "card": {
-            "noteLabel": "Catatan",
-            "someone": "Seseorang",
-            "favoriteAdd": "Tambah ke favorit",
-            "favoriteRemove": "Hapus dari favorit",
-            "pinAdd": "Sematkan catatan",
-            "pinRemove": "Lepas sematan",
-            "titlePlaceholder": "Judul catatan",
-            "contentPlaceholder": "Tulis catatan...",
-            "categoryPlaceholder": "Kategori (opsional)",
-            "addChecklistPlaceholder": "Tambah checklist...",
-            "addItemAria": "Tambah item checklist",
-            "markComplete": "Tandai selesai",
-            "markIncomplete": "Tandai belum selesai",
-            "deleteItemAria": "Hapus item checklist: {content}",
-            "deleting": "Menghapus...",
-            "deleteConfirm": "Yakin?",
-            "moreItems": "+{count} lainnya"
-        },
-        "time": {
-            "justNow": "Baru saja",
-            "minutesAgo": "{count} mnt lalu",
-            "hoursAgo": "{count} jam lalu",
-            "daysAgo": "{count} hari lalu"
-        },
-        "validation": {
-            "titleRequired": "Judul catatan wajib diisi",
-            "titleMax": "Judul catatan maksimal {max} karakter",
-            "contentMax": "Isi catatan maksimal {max} karakter",
-            "categoryMax": "Kategori maksimal {max} karakter",
-            "checklistItemRequired": "Item checklist tidak boleh kosong"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Catatan ini tidak ditemukan. Mungkin sudah dihapus.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
-    },
-    "profile": {
-        "page": {
-            "title": "Profil",
-            "description": "Atur profil dan relationship kamu"
-        },
-        "form": {
-            "avatarAlt": "Avatar",
-            "yourName": "Nama kamu",
-            "changePhoto": "Ganti foto",
-            "uploading": "Mengunggah",
-            "photoHint": "PNG, JPG, atau WEBP · Maks. {max}MB",
-            "displayName": "Nama tampilan",
-            "saving": "Menyimpan",
-            "nameSaved": "Nama berhasil diperbarui.",
-            "avatarErrors": {
-                "invalidType": "Gunakan PNG, JPG, atau WEBP.",
-                "tooLarge": "Ukuran file maksimal {max}MB."
-            }
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
-    },
-    "relationship": {
-        "form": {
-            "title": "Relationship",
-            "description": "Detail ruang bersama kalian.",
-            "nameLabel": "Nama relationship",
-            "namePlaceholder": "mis. Tika & Farel",
-            "startedAtLabel": "Bersama sejak",
-            "saving": "Menyimpan",
-            "save": "Simpan perubahan",
-            "saved": "Relationship berhasil diperbarui."
-        },
-        "onboarding": {
-            "choose": {
-                "title": "Mau mulai dari mana?",
-                "description": "DUONEAR hanya bisa digunakan jika kamu dan pasanganmu sudah terhubung.",
-                "groupLabel": "Pengaturan hubungan"
-            },
-            "choices": {
-                "create": {
-                    "title": "Buat hubungan baru",
-                    "description": "Mulai ruang baru dan undang pasanganmu."
-                },
-                "join": {
-                    "title": "Gabung dengan kode",
-                    "description": "Masukkan kode dari pasanganmu."
-                }
-            },
-            "name": {
-                "title": "Apa nama hubungan kalian?",
-                "description": "Pilih nama yang kalian berdua suka. Bisa diubah nanti.",
-                "label": "Nama hubungan",
-                "hint": "Minimal {min} karakter, maksimal {max} karakter."
-            },
-            "date": {
-                "title": "Kapan kalian mulai hubungan?",
-                "description": "Tanggal ini dipakai untuk menghitung hari kalian bersama.",
-                "label": "Tanggal jadian"
-            },
-            "join": {
-                "title": "Masukkan kode undangan",
-                "description": "Minta pasanganmu kode 8 karakter dari akun DUONEAR miliknya.",
-                "label": "Kode undangan"
-            },
-            "next": "Lanjut",
-            "submit": "Selesai"
-        },
-        "delete": {
-            "title": "Hapus relationship",
-            "warning": "Menghapus relationship akan menghapus permanen semua data kalian berdua (goals, check-in, Q&A, planner, countdown, debat, dan langganan). Pasanganmu tidak perlu menyetujui dan tindakan ini tidak bisa dibatalkan.",
-            "open": "Hapus relationship",
-            "confirmPrompt": "Ketik <name>{relationshipName}</name> untuk mengonfirmasi",
-            "deleting": "Menghapus...",
-            "confirm": "Hapus permanen"
-        },
-        "validation": {
-            "nameRequired": "Nama hubungan wajib diisi",
-            "nameMin": "Nama hubungan minimal {min} karakter",
-            "nameMax": "Nama hubungan maksimal {max} karakter",
-            "startedAtRequired": "Tanggal jadian wajib diisi",
-            "startedAtInvalid": "Tanggal tidak valid",
-            "startedAtTooOld": "Tanggal tidak boleh lebih dari {years} tahun lalu",
-            "startedAtFuture": "Tanggal tidak boleh di masa depan",
-            "inviteCodeRequired": "Kode undangan wajib diisi",
-            "inviteCodeInvalid": "Kode undangan tidak valid"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Relationship ini tidak ditemukan. Mungkin sudah dihapus.",
-            "confirmationMismatch": "Nama tidak cocok.",
-            "partnerAlreadyJoined": "Pasanganmu sudah bergabung, relationship tidak bisa dibatalkan dari sini.",
-            "noRelationship": "Kamu belum tergabung di relationship mana pun.",
-            "alreadyInRelationship": "Kamu sudah punya relationship. Muat ulang halaman untuk lanjut.",
-            "invalidInviteCode": "Kode undangan tidak valid. Cek lagi ke pasanganmu ya.",
-            "relationshipFull": "Relationship ini sudah punya dua anggota.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
-    },
-    "activities": {
-        "page": {
-            "title": "Aktivitas",
-            "description": "Lihat momen-momen kecil dan aktivitas yang kalian bagi bersama.",
-            "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
-        },
-        "feed": {
-            "someone": "Seseorang",
-            "emptyTitle": "Belum ada aktivitas",
-            "emptyDescription": "Semua aktivitas kamu dan pasanganmu akan muncul di sini.",
-            "loadMore": "Muat lebih banyak",
-            "loadingMore": "Memuat aktivitas..."
-        },
-        "time": {
-            "justNow": "Baru saja",
-            "minutesAgo": "{count} mnt lalu",
-            "hoursAgo": "{count} jam lalu",
-            "daysAgo": "{count} hari lalu"
-        },
-        "types": {
-            "goal_created": "membuat tujuan baru “{goal}”",
-            "goal_updated": "memperbarui tujuan “{goal}”",
-            "goal_deleted": "menghapus tujuan “{goal}”",
-            "saving_added": "menabung {amount} untuk “{goal}”",
-            "saving_deleted": "menghapus tabungan {amount} dari “{goal}”",
-            "checkin_added": "menyelesaikan check-in mood hari ini",
-            "checkin_updated": "memperbarui check-in mood-nya",
-            "plan_created": "membuat plan “{plan}”",
-            "plan_updated": "memperbarui plan “{plan}”",
-            "plan_deleted": "menghapus plan “{plan}”",
-            "checklist_completed": "menyelesaikan “{item}” di tujuan “{goal}”",
-            "checklist_uncompleted": "membatalkan centang “{item}” di tujuan “{goal}”",
-            "note_created": "membuat catatan “{note}”",
-            "note_updated": "memperbarui catatan “{note}”",
-            "note_deleted": "menghapus catatan “{note}”"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Gagal memuat aktivitas. Coba lagi."
-        }
+      "title": "Tujuan kalian",
+      "open": "Buka tujuan",
+      "loadError": "Gagal memuat tujuan",
+      "emptyTitle": "Belum ada apa-apa.",
+      "emptyDescription": "Buat tujuan bersama pertama kalian.",
+      "totalSavings": "Total tabungan",
+      "acrossGoals": "dari {count} tujuan"
     },
     "debates": {
-        "page": {
-            "title": "AI Debate",
-            "subtitle": "Selesaikan beda pendapat",
-            "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
-        },
-        "status": {
-            "active": "Berlangsung",
-            "pending_verdict": "Menimbang",
-            "resolved": "Selesai",
-            "archived": "Diarsipkan"
-        },
-        "personas": {
-            "formal": {
-                "label": "Formal",
-                "description": "Netral & terstruktur"
-            },
-            "lembut": {
-                "label": "Lembut",
-                "description": "Tenang & empatik"
-            },
-            "kasar": {
-                "label": "Nyeletuk",
-                "description": "Santai & nyeletuk"
-            },
-            "lebay": {
-                "label": "Lebay",
-                "description": "Ekspresif & dramatis"
-            }
-        },
-        "list": {
-            "filters": {
-                "all": "Semua",
-                "today": "Hari ini",
-                "in_progress": "Berlangsung",
-                "resolved": "Selesai"
-            },
-            "count": "{count} debat",
-            "aiMediated": "Dimediasi AI",
-            "mediatorAlt": "Mediator DUONEAR",
-            "deleteAria": "Hapus {title}",
-            "cancelDeleteAria": "Batal hapus",
-            "viewMode": {
-                "groupLabel": "Mode tampilan debat",
-                "cards": "Tampilan kartu",
-                "list": "Tampilan daftar"
-            },
-            "carousel": {
-                "goTo": "Ke debat {number}",
-                "previous": "Debat sebelumnya",
-                "next": "Debat berikutnya"
-            },
-            "pagination": {
-                "previous": "Halaman sebelumnya",
-                "next": "Halaman berikutnya"
-            },
-            "create": {
-                "button": "Buat debat",
-                "limitReached": "Batas tercapai",
-                "tooltip": "Mulai debat baru",
-                "limitTitle": "Batas bulanan tercapai ({used}/{max})"
-            },
-            "empty": {
-                "all": {
-                    "title": "Belum ada debat.",
-                    "description": "Mulai debat pertama kalian kapan pun butuh bantuan menemukan titik temu."
-                },
-                "today": {
-                    "title": "Tidak ada debat hari ini.",
-                    "description": "Mulai percakapan kapan pun kalian butuh bantuan menemukan titik temu."
-                },
-                "in_progress": {
-                    "title": "Tidak ada yang berlangsung.",
-                    "description": "Debat yang sedang berlangsung akan muncul di sini."
-                },
-                "resolved": {
-                    "title": "Belum ada debat yang selesai.",
-                    "description": "Percakapan yang sudah selesai akan muncul di sini."
-                }
-            }
-        },
-        "room": {
-            "you": "Kamu",
-            "partnerFallback": "Pasangan",
-            "backToList": "Kembali ke daftar diskusi",
-            "mediator": {
-                "menuLabel": "Menu mediator",
-                "open": "Buka menu mediator",
-                "close": "Tutup menu mediator",
-                "ask": "Tanya AI",
-                "asking": "AI menjawab",
-                "history": "Lihat jawaban",
-                "end": "Akhiri diskusi",
-                "providerLabel": "Penyedia AI",
-                "providerAuto": "Otomatis",
-                "label": "Mediator {persona}",
-                "tapHint": "Ketuk avatar AI untuk membuka menu",
-                "hintWaitAi": "Tunggu AI selesai menjawab dulu",
-                "hintNoAi": "Belum ada jawaban dari AI",
-                "confirmTitle": "Akhiri diskusi ini?",
-                "confirmBody": "Diskusi akan ditutup dan DUONEAR AI akan menyiapkan putusan akhir untuk kalian berdua.",
-                "confirmYes": "Ya, akhiri"
-            },
-            "partners": {
-                "groupLabel": "Pindah antar pasangan",
-                "showLatest": "Lihat pesan terakhir {name}"
-            },
-            "bubble": {
-                "emptyYou": "Kamu belum mengirim pesan.",
-                "emptyPartner": "{name} belum mengirim pesan.",
-                "previous": "{count} pesan sebelumnya",
-                "tapHint": "Ketuk avatar untuk melihat obrolan"
-            },
-            "pocket": {
-                "eyebrow": "Memory pocket",
-                "title": "Pikiran {name}",
-                "close": "Tutup memory pocket"
-            },
-            "empty": {
-                "title": "Mulai dari apa yang kamu rasakan.",
-                "description": "Tidak perlu merasa paling benar di sini. Ceritakan saja apa yang ada di pikiranmu."
-            },
-            "ai": {
-                "waiting": "Menunggu jawaban AI...",
-                "requesting": "{name} sedang meminta bantuan AI",
-                "sendFirst": "Kirim pesan dulu sebelum tanya AI",
-                "sendAgain": "Kirim pesan baru sebelum tanya AI lagi",
-                "failed": "AI gagal merespons.",
-                "retryShort": "Ulangi"
-            }
-        },
-        "aiMemory": {
-            "eyebrow": "Memory pocket",
-            "title": "DUONEAR AI",
-            "count": "{count} jawaban tersimpan",
-            "close": "Tutup AI memory pocket"
-        },
-        "composer": {
-            "placeholderBusy": "Menunggu mediator...",
-            "placeholder": "Ceritakan apa yang ada di pikiranmu...",
-            "send": "Bagikan pikiranmu",
-            "hintDesktop": "Enter untuk kirim · Shift + Enter untuk baris baru",
-            "hintMobile": "Enter untuk kirim",
-            "mediatorListening": "Mediator sedang mendengarkan...",
-            "partnerInvited": "{name} mengundang mediator",
-            "partnerFallback": "Pasanganmu",
-            "shareAnother": "Kirim pikiran lain untuk mengundang mediator lagi.",
-            "preparing": "Mediator sedang menyiapkan putusan untuk kalian.",
-            "ended": "Diskusi ini sudah berakhir."
-        },
-        "create": {
-            "dialogLabel": "Buat debat",
-            "eyebrow": "Debat baru",
-            "titleStep1": "Apa topik yang ingin dibahas?",
-            "titleStep2": "Pilih mediator kamu",
-            "closeAria": "Tutup jendela buat debat",
-            "swipeHint": "Geser untuk mengubah persona",
-            "placeholder": "Contoh: Tahun baruan enaknya ke mana?",
-            "continue": "Lanjut",
-            "creating": "Membuat...",
-            "start": "Mulai debat",
-            "selectPersona": "Pilih {name}"
-        },
-        "intro": {
-            "perspectives": "Dua sudut pandang",
-            "topic": "Topik",
-            "yourMediator": "Mediator kamu",
-            "middle": "Cari titik temu"
-        },
-        "overlay": {
-            "resolutionTag": "Putusan",
-            "closeAria": "Tutup respons AI",
-            "eyebrow": "Mediator {persona}",
-            "processingResolution": "Mencari titik temu kalian",
-            "processingComment": "Mendengarkan kedua sisi",
-            "subtitleVerdict": "DUONEAR AI sedang menyusun putusan akhir.",
-            "subtitleRequester": "{name} mengundang DUONEAR AI ke dalam diskusi.",
-            "subtitleDefault": "DUONEAR sedang membaca kedua sudut pandang.",
-            "doneResolution": "Tempat yang lebih tenang untuk bertemu di tengah.",
-            "doneComment": "Ini yang didengar DUONEAR.",
-            "disclaimer": "● Respons AI bisa membuat kesalahan"
-        },
-        "message": {
-            "someone": "Seseorang",
-            "strongerArgument": "Argumen yang lebih kuat",
-            "facts": "Fakta",
-            "perspectives": "Sudut pandang",
-            "commonGround": "Titik temu"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Debat ini tidak ditemukan. Mungkin sudah dihapus.",
-            "roomLimitReached": "Kamu sudah mencapai batas {max} room debat bulan ini. Upgrade untuk membuat lebih banyak.",
-            "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
-            "aiFailed": "AI gagal merespons. Coba lagi.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
+      "title": "Debat terbaru",
+      "open": "Buka debat",
+      "loadError": "Gagal memuat debat",
+      "emptyTitle": "Belum ada debat.",
+      "emptyDescription": "Mulai AI Debate pertama kalian.",
+      "status": {
+        "active": "Berlangsung",
+        "pending_verdict": "Menunggu putusan",
+        "resolved": "Selesai"
+      }
     },
     "qna": {
-        "notConnected": {
-            "title": "Belum terhubung",
-            "description": "Hubungkan pasanganmu terlebih dahulu untuk mulai menggunakan Q&A bersama."
-        },
-        "menu": {
-            "title": "Q&A",
-            "subtitle": "Makin dekat",
-            "activeEyebrow": "Sesi berlanjut",
-            "waitingTitle": "Pasanganmu menunggu :)",
-            "continueTitle": "Mari lanjutkan percakapan ini.",
-            "waitingBody": "Sekarang giliranmu untuk menjawab.",
-            "continueBody": "Salah satu dari kalian sudah membuat sesi Q&A, ayo lanjutkan.",
-            "continueCta": "Lanjutkan sesi",
-            "historyHint": "Percakapan yang pernah kalian mulai",
-            "categoryHint": "Pilih sesuatu untuk dibicarakan bersama",
-            "tabCategories": "Kategori",
-            "tabHistory": "Riwayat"
-        },
-        "session": {
-            "eyebrow": "Q&A",
-            "title": "Jawab apa saja.",
-            "backAria": "Kembali ke Q&A",
-            "endedEyebrow": "Sesi selesai",
-            "endedTitle": "Sesi ini sudah berakhir.",
-            "endedBody": "Tidak ada percakapan yang sedang berlangsung. Kalian bisa kembali ke Q&A dan memilih sesuatu yang ingin dibicarakan.",
-            "backCta": "Kembali ke Q&A",
-            "preparing": "Menyiapkan sesi"
-        },
-        "categories": {
-            "love_and_us": {
-                "name": "Love & Us",
-                "description": "Tentang hubungan kalian berdua"
-            },
-            "deep_talk": {
-                "name": "Deep Talk",
-                "description": "Obrolan yang lebih dalam & reflektif"
-            },
-            "future": {
-                "name": "Future",
-                "description": "Rencana & harapan ke depan"
-            },
-            "memories": {
-                "name": "Memories",
-                "description": "Kenangan & momen berharga"
-            },
-            "fun_and_random": {
-                "name": "Fun & Random",
-                "description": "Ringan, random, dan seru"
-            }
-        },
-        "picker": {
-            "groupLabel": "Pilih kategori",
-            "previous": "Kategori sebelumnya",
-            "next": "Kategori berikutnya",
-            "select": "Pilih {name}",
-            "swipeHint": "Geser untuk mengganti",
-            "tapToStart": "Ketuk untuk mulai"
-        },
-        "card": {
-            "shuffling": "Mengacak pertanyaan",
-            "change": "Ganti",
-            "rerollExhausted": "Pertanyaan di kategori ini sudah habis. Tidak bisa reroll lagi."
-        },
-        "answer": {
-            "mine": "Jawaban kamu",
-            "syncing": "Jawaban kalian sedang disinkronkan...",
-            "waitingPartner": "Menunggu pasanganmu memberikan jawabannya...",
-            "privacy": "Privat sampai kalian berdua menjawab",
-            "placeholder": "Tulis apa yang kamu pikirkan...",
-            "partnerAnswered": "Pasanganmu sudah menjawab. Jawab sekarang untuk melihat jawabannya.",
-            "submit": "Kirim jawaban"
-        },
-        "reveal": {
-            "loading": "Memuat jawaban",
-            "myAnswer": "Jawaban kamu",
-            "meBadge": "Kamu",
-            "partnerAnswer": "Jawaban pasangan",
-            "partnerBadge": "Pasangan",
-            "newQuestion": "Pertanyaan baru",
-            "close": "Tutup"
-        },
-        "history": {
-            "emptyTitle": "Belum ada cerita",
-            "emptyDescription": "Jawaban dari percakapan kalian akan tersimpan di sini.",
-            "me": "Kamu",
-            "partner": "Pasangan",
-            "deleteAria": "Hapus sesi",
-            "delete": "Hapus",
-            "previousPage": "Halaman sebelumnya",
-            "nextPage": "Halaman berikutnya"
-        },
-        "errors": {
-            "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
-            "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
-            "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
-            "notFound": "Sesi ini tidak ditemukan. Mungkin sudah dihapus.",
-            "exhausted": "Pertanyaan di kategori ini sudah habis. Coba kategori lain.",
-            "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
-            "unknown": "Terjadi kesalahan. Coba lagi."
-        }
-    },
-    "aiAssistant": {
-        "loading": "Memuat DUONEAR AI...",
-        "connectTitle": "Hubungkan pasanganmu dulu",
-        "connectDescription": "DUONEAR AI membutuhkan hubungan yang terhubung agar dapat memahami konteks hubungan kalian.",
-        "premiumDescription": "Assistant pribadi untuk membantu memahami hubungan, membaca pola, dan menemukan perspektif baru tentang kalian.",
-        "premiumTitle": "Tersedia di Plus & Pro",
-        "premiumUpgrade": "Upgrade untuk mulai menggunakan DUONEAR AI dan mendapatkan insight yang lebih personal.",
-        "disclaimer": "DUONEAR AI dapat membuat kesalahan",
-        "dailyCount": "{used}/{limit} pesan hari ini",
-        "welcome": "Ceritakan tentang kalian.",
-        "welcomeDescription": "Tanyakan apa pun tentang hubungan kalian. DUONEAR AI dapat memahami konteks dari mood, goals, planner, Q&A, dan percakapan sebelumnya.",
-        "limitTomorrow": "Batas {limit} pesan hari ini sudah tercapai. Coba lagi besok.",
-        "emptyMessages": "Belum ada pesan",
-        "emptyMessagesHint": "Mulai percakapan lewat kolom di bawah.",
-        "sendError": "Pesan gagal dikirim. Silakan coba lagi.",
-        "limitUpgrade": "Kamu sudah mencapai batas {limit} pesan hari ini. Coba lagi besok, atau upgrade untuk kuota lebih besar.",
-        "limitReached": "Batas pesan hari ini sudah tercapai",
-        "tryTomorrow": "Coba lagi besok untuk melanjutkan percakapan.",
-        "placeholder": "Tanya sesuatu...",
-        "send": "Kirim pesan",
-        "assistantLabel": "Asisten hubungan",
-        "recentChat": "Percakapan terbaru",
-        "newChat": "Percakapan baru",
-        "backDashboard": "Kembali ke dashboard",
-        "dailyUsage": "Penggunaan harian",
-        "openSidebar": "Buka sidebar",
-        "closeSidebar": "Tutup sidebar",
-        "noConversations": "Belum ada percakapan",
-        "startConversation": "Mulai percakapan baru dengan DUONEAR AI.",
-        "untitled": "Percakapan baru",
-        "confirmDelete": "Konfirmasi hapus",
-        "delete": "Hapus percakapan",
-        "typing": "DUONEAR AI sedang mengetik",
-        "get_mood_summary": "Mood Check-in",
-        "get_goals_summary": "Tujuan bersama",
-        "get_qna_history": "Riwayat Q&A",
-        "get_debate_history": "Riwayat AI Debate",
-        "get_planner_events": "Planner",
-        "copyReply": "Salin balasan",
-        "copied": "Tersalin",
-        "copy": "Salin"
-    },
-    "featureUi": {
-        "loadingSubscription": "Memuat langganan...",
-        "notConnectedYet": "Belum terhubung",
-        "connectWithYourPartnerBeforeManagingYourDuonearSubscription": "Hubungkan relationship kamu terlebih dahulu untuk mengelola langganan DUONEAR.",
-        "unlimited": "Tanpa batas",
-        "10MessagesRoom": "10 pesan / room",
-        "3MessagesRoom": "3 pesan / room",
-        "unlimitedMonth": "Tanpa batas / bulan",
-        "10RoomsMonth": "10 room / bulan",
-        "3RoomsMonth": "3 room / bulan",
-        "3Countdowns": "3 countdown",
-        "10EditsDay": "10x / hari",
-        "3EditsDay": "3x / hari",
-        "allCustom": "Semua + custom",
-        "5TemplatesCustom": "5 template + custom",
-        "2FreeTemplates": "2 template gratis",
-        "subscription": "Langganan",
-        "premiumTrial": "Trial Premium",
-        "yourPremiumAccessIsActive": "Akses premium kamu sedang aktif.",
-        "fullAccessToEverythingInDuonear": "Akses penuh untuk semua ruang DUONEAR.",
-        "moreRoomForYourRelationship": "Lebih banyak ruang untuk relationship kalian.",
-        "theEssentialsForStayingConnected": "Ruang dasar untuk tetap connected.",
-        "endsToday": "Berakhir hari ini",
-        "endsOn": "Berakhir pada",
-        "currentAccess": "Akses saat ini",
-        "yourAvailableFeatures": "Fitur yang kamu punya",
-        "freeExperience": "Akses gratis",
-        "trialAlreadyUsed": "Trial sudah digunakan",
-        "tryDuonearForFree": "Coba DUONEAR+ gratis",
-        "youHaveAlreadyUsedYour3DayPremiumTrial": "Kamu sudah pernah menggunakan trial premium selama 3 hari.",
-        "enjoyPlusAccessFor3DaysAtNoCost": "Nikmati akses Plus selama 3 hari tanpa biaya.",
-        "activating": "Mengaktifkan...",
-        "startTrial": "Mulai trial",
-        "trialActive": "Trial aktif",
-        "duonearPlan": "Paket DUONEAR",
-        "keepYourPremiumMomentsGoing": "Pertahankan momen premium kalian.",
-        "makeMoreSpaceForYourRelationship": "Beri lebih banyak ruang untuk hubungan kalian.",
-        "moreRoomForDebatesCountdownsCheckInsAndMemoriesYouWantToKeepTogether": "Lebih banyak ruang untuk debate, countdown, check-in, dan momen yang ingin kalian simpan bersama.",
-        "explorePremium": "Lihat Premium",
-        "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR memberi lebih banyak ruang untuk momen yang berarti.",
-        "privateForTwo": "Privat untuk berdua",
-        "connectWithYourPartnerBeforeCreatingASharedCountdown": "Hubungkan akunmu dengan pasangan terlebih dahulu untuk membuat countdown bersama.",
-        "newMoment": "Momen baru",
-        "createANewCountdown": "Buat countdown baru",
-        "close": "Tutup",
-        "countdownLimitReached": "Batas countdown tercapai",
-        "maximum": "Maksimal",
-        "activeCountdowns": "countdown aktif.",
-        "youAreNotConnectedWithAPartnerYet": "Kamu belum terhubung dengan pasangan.",
-        "drawGuessAndGrowYourChemistry": "Gambar, tebak, tambah chemistry",
-        "backToDashboard": "Kembali ke dashboard",
-        "back": "Kembali",
-        "chooseYourPlan": "Pilih paketmu",
-        "pickWhatFitsTheTwoOfYou": "Pilih yang cocok untuk kalian berdua.",
-        "changeAnytime": "Ubah kapan saja.",
-        "noLongTermCommitment": "Tanpa komitmen jangka panjang.",
-        "popular": "Populer",
-        "month": "/ bulan",
-        "introPrice": "Harga perkenalan",
-        "noPaymentRequired": "Tidak perlu pembayaran",
-        "whatSIncluded": "Fitur yang tersedia.",
-        "activatingTrial": "Mengaktifkan trial...",
-        "tryPlusFreeFor3Days": "Coba Plus gratis 3 hari",
-        "freePlan": "Paket Free",
-        "choose": "Pilih",
-        "chooseAPlanToSeeItsDetailsAndPrice": "Pilih paket untuk melihat detail dan harga.",
-        "preparingYourWrapped": "Menyiapkan wrapped kalian...",
-        "connectWithYourPartner": "Hubungkan dengan pasangan",
-        "connectYourRelationshipFirstToCreateYourSharedWrapped": "Hubungkan akun dengan pasangan terlebih dahulu untuk membuat wrapped bersama.",
-        "startYourStory": "Mulai cerita kalian",
-        "setYourRelationshipStartDateFirstToCreateYourWrapped": "Atur tanggal mulai hubungan untuk membuat wrapped kalian.",
-        "yourNextMoment": "Momen berikutnya",
-        "countdownMenu": "Menu countdown",
-        "delete": "Hapus",
-        "momentCompleted": "Momen selesai",
-        "metUp": "Sudah ketemu",
-        "anotherMomentToRemember": "Satu lagi momen untuk dikenang.",
-        "theMomentIsHere": "Momennya tiba",
-        "theDayYouHaveBeenWaitingForIsHere": "Hari yang ditunggu tiba",
-        "timeToMarkThisMoment": "Saatnya menandai momen ini.",
-        "markAsMetUp": "Tandai Sudah Ketemu",
-        "countingDownTo": "Menghitung mundur menuju",
-        "together": "Bersama",
-        "failedToLoadCountdown": "Gagal memuat countdown",
-        "refreshThePageAndTryAgain": "Coba refresh halaman dan ulangi lagi.",
-        "noCountdownsYet": "Belum ada countdown",
-        "createACountdownForAMomentYouAreLookingForwardToTogether": "Buat countdown untuk momen yang sedang kalian tunggu bersama.",
-        "createCountdown": "Buat Countdown",
-        "previousCountdown": "Countdown sebelumnya",
-        "nextCountdown": "Countdown berikutnya",
-        "createCountdown2": "Buat countdown",
-        "distance": "Jarak",
-        "madeWithDuonear": "dibuat dengan DUONEAR",
-        "coupleCountdown": "Countdown pasangan",
-        "countTheDays": "Hitung hari yang tersisa.",
-        "createSomethingWorthWaitingForAndMakeTheDistanceFeelALittleCloser": "Buat momen yang layak ditunggu dan buat jarak terasa lebih dekat.",
-        "moment": "Momen",
-        "title": "Judul",
-        "meetUpInJakarta": "Ketemu di Jakarta",
-        "meetingLocation": "Lokasi pertemuan",
-        "optionalWhereYouWillMeet2": "Opsional · Tempat kalian akan bertemu.",
-        "description": "Deskripsi",
-        "canTWaitToSeeYou": "Ga sabar ketemu kamu...",
-        "optionalAddALittleNoteForThisMoment": "Optional · Tambahkan catatan kecil untuk momen ini.",
-        "when": "Kapan",
-        "meetupDate": "Tanggal pertemuan",
-        "chooseTheDateYouAreLookingForwardTo": "Pilih tanggal yang ingin kalian tunggu.",
-        "time": "Waktu",
-        "travelDistance": "Jarak perjalanan",
-        "optionalTheTravelDistanceBetweenYou": "Optional · Jarak perjalanan antara kalian.",
-        "failedToSaveTheCountdownTryAgain": "Gagal menyimpan countdown. Coba lagi.",
-        "thisMomentWillBeSharedBetweenYouTwo": "Momen ini akan dibagikan untuk kalian berdua.",
-        "cancel": "Batal",
-        "creating": "Membuat...",
-        "shareCountdown": "Bagikan countdown",
-        "fixed91610801920": "Tetap 9:16 · 1080 × 1920",
-        "fixed91610801920Px": "Tetap 9:16 · 1080 × 1920 px",
-        "processing": "Memproses...",
-        "download": "Unduh",
-        "share": "Bagikan",
-        "preparingFinalVerdict": "Menyiapkan kesimpulan akhir",
-        "aiIsAnalyzing": "AI sedang menganalisis",
-        "correctGuesses": "Tebakan benar",
-        "viewAchievementCard": "Lihat kartu pencapaian",
-        "achievementCard": "Kartu pencapaian",
-        "correctGuesses2": "tebakan benar",
-        "madeWithDuonear2": "dibuat dengan duonear",
-        "shareYourChemistry": "Bagikan chemistry kalian",
-        "clue": "Petunjuk",
-        "oneMoreLetterWillBeRevealedAfter30Seconds": "Satu huruf lagi akan terbuka setelah 30 detik.",
-        "allCluesAreRevealed": "Semua clue sudah terbuka.",
-        "you": "Kamu",
-        "isChoosingAWord": "sedang memilih kata...",
-        "round": "Ronde",
-        "draw": "Gambar:",
-        "youAreDrawing": "Kamu menggambar",
-        "finished": "Selesai",
-        "timeIsUp": "Waktu habis",
-        "theAnswer": "Jawabannya:",
-        "youHaveSolvedAllTheWordsStayTunedForNewOnes": "🎉 Semua kata sudah kalian selesaikan! Tunggu kata baru ya.",
-        "endGame": "Selesai bermain",
-        "guesses": "Tebakan",
-        "guessTheDrawing": "Tebak gambarnya...",
-        "notQuiteRightTryAgain": "Tebakanmu belum tepat. Coba lagi ya! 💪",
-        "thisRoundHasEnded": "Ronde ini sudah selesai.",
-        "failedToSubmitYourGuessTryAgain": "Gagal mengirim tebakan. Coba lagi.",
-        "yourPartnerIsGuessingYourDrawing": "Pasanganmu sedang menebak gambarmu...",
-        "noGuessesYet": "Belum ada tebakan.",
-        "takeTurnsDrawingAndGuessing": "Gantian menggambar, saling menebak",
-        "eachCorrectGuessAdds": "Setiap tebakan benar menambah",
-        "forBothOfYou": "untuk kalian berdua.",
-        "of": "dari",
-        "yourPartnerMustJoinBeforeYouCanPlay": "Game ini butuh pasanganmu sudah bergabung.",
-        "startGame": "Mulai Main",
-        "failedToStartTheGameTryAgain": "Gagal memulai game. Coba lagi.",
-        "correctGuess": "Tebakan berhasil",
-        "correctGuess2": "Berhasil menebak",
-        "gotItRight": "benar!",
-        "theAnswerIs": "Jawabannya",
-        "points": "Poin",
-        "viewDrawing": "Lihat gambar",
-        "yourTurnToDraw": "Giliranmu menggambar",
-        "chooseAWord": "Pilih satu kata",
-        "yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose": "Pasanganmu tidak bisa melihat pilihan ini. Waktu 60 detik mulai setelah kamu memilih.",
-        "failedToChooseAWordTryAgain": "Gagal memilih kata. Coba lagi.",
-        "paymentSuccessful": "Pembayaran berhasil 🎉",
-        "isNowActiveForBothOfYou": "sudah aktif untuk kalian berdua.",
-        "paymentExpired": "Pembayaran kedaluwarsa.",
-        "paymentFailed": "Pembayaran gagal.",
-        "tryAgain": "Coba lagi",
-        "waitingForPayment": "Menunggu pembayaran...",
-        "completeYourPaymentInTheOpenedTabThisPageWillUpdateAutomaticallyOncePaymentIsDetected": "Selesaikan pembayaran di tab yang terbuka. Halaman ini akan otomatis berubah begitu pembayaran terdeteksi.",
-        "openPaymentPage": "Buka halaman pembayaran",
-        "changePlan": "Ganti paket",
-        "youSelected": "Kamu memilih",
-        "30Days": "/ 30 hari",
-        "phoneNumber": "Nomor HP",
-        "requiredByThePaymentProviderForYourReceiptNotStoredInDuonear": "Diperlukan oleh penyedia pembayaran untuk bukti transaksi. Tidak disimpan di DUONEAR.",
-        "qrisVirtualAccountsAndEWalletsProcessedByMayar": "QRIS, virtual account, dan e-wallet · diproses oleh Mayar",
-        "screenTimeIcon": "Ikon screen time",
-        "youHaveReachedTheHighestTier": "Tier tertinggi sudah tercapai.",
-        "shape": "Bentuk",
-        "theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice": "Bentuk belum tersimpan di akun. Tampilan di perangkat ini tetap berubah.",
-        "color": "Warna",
-        "default": "Bawaan",
-        "customColor": "Warna custom",
-        "chooseACustomColor": "Pilih warna custom",
-        "animation": "Animasi",
-        "pulsingGlowAndTwinklingSparkles": "Cahaya berdenyut dan kilauan berkelip",
-        "iconAnimation": "Animasi ikon",
-        "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Tier naik otomatis sesuai waktu bersama. Bentuk, warna, dan animasi tersimpan di perangkat ini.",
-        "cardAppearance": "Tampilan kartu",
-        "chooseTheLookForYourCountdown": "Pilih tampilan countdown kalian",
-        "custom": "Kustom",
-        "presets": "Preset",
-        "styles": "gaya",
-        "yourOwnPalette": "Palet warna kalian",
-        "createAGradientThatFeelsLikeYours": "Buat gradien yang terasa seperti milik kalian.",
-        "active": "Aktif",
-        "preview": "Pratinjau",
-        "nextMeetup": "Pertemuan berikutnya",
-        "aLittleCloser": "Selangkah lebih dekat",
-        "saving": "Menyimpan...",
-        "applyCustomPalette": "Terapkan palet kustom",
-        "makeItYours": "Buat sesuai gaya kalian",
-        "unlockCustomColorsAndPremiumTemplatesWithDuonearPremium": "Buka warna kustom dan template premium dengan DUONEAR Premium.",
-        "yourTrialIsEndingSoon": "Trial Kamu Segera Berakhir",
-        "yourPremiumAccessIsEndingSoon": "Premium Kamu Segera Berakhir",
-        "today": "hari ini",
-        "days": "hari",
-        "afterThatPremiumFeaturesWillBeLockedAgain": "Setelah itu, fitur premium akan terkunci kembali.",
-        "upgradeToPremium": "Upgrade ke Premium",
-        "maybeLater": "Nanti saja",
-        "proActive": "Pro aktif",
-        "plusActive": "Plus aktif",
-        "upgradeToUnlockMore": "Upgrade untuk akses lebih banyak",
-        "premiumTrialIsActive": "Trial Premium Aktif! 🎉",
-        "unlimitedAiDebate": "✨ AI Debate tanpa batas",
-        "unlimitedCountdown": "✨ Countdown tanpa batas",
-        "customTemplateShareCard": "✨ Template share card kustom",
-        "unlimitedMoodCheckIn": "✨ Mood check-in tanpa batas",
-        "startExploring": "Mulai Eksplor",
-        "aChapterAbout": "Sebuah bab tentang",
-        "stillBecomingAStory": "masih menjadi sebuah cerita",
-        "sharedTime": "Waktu bersama",
-        "theFeelingYouShared": "Perasaan yang kalian bagi",
-        "checkIns": "check-in",
-        "theMilesYouCrossed": "Jarak yang kalian tempuh",
-        "visits": "pertemuan",
-        "kilometers": "kilometer",
-        "somethingYouAreBuilding": "Sesuatu yang sedang kalian bangun",
-        "goals": "tujuan",
-        "distanceBecameSmaller": "Jarak terasa lebih kecil",
-        "everyTimeYouShowedUp": "setiap kali kalian hadir.",
-        "haveBeenTogetherFor": "sudah bersama selama",
-        "andStillCounting": "dan masih terus berjalan",
-        "timesMet": "kali ketemu",
-        "kmTraveled": "km dilewati",
-        "mostFrequentMood": "mood paling sering",
-        "of2": "x dari",
-        "sharedSavings": "tabungan bersama",
-        "coupleGoals": "tujuan bersama",
-        "daysAcrossTheDistance": "hari terpisah jarak",
-        "stillTogether": "tetap bersama.",
-        "somewhereBetweenHereAndThere": "Di suatu tempat antara sini dan sana",
-        "twoPlacesOneStory": "dua tempat · satu cerita",
-        "daysYouStayedClose": "Hari-hari kalian tetap dekat",
-        "mostFelt": "Paling sering dirasakan",
-        "placesBetweenYou": "Tempat di antara kalian",
-        "visits2": "Pertemuan",
-        "timesTogether": "kali bersama",
-        "kilometersCrossed": "kilometer ditempuh",
-        "thingsYouReBuilding": "Hal-hal yang kalian bangun",
-        "theNightMadeTheDistanceVisible": "Malam membuat jarak terlihat.",
-        "loveMadeItFeelSmaller": "Cinta membuatnya terasa lebih dekat.",
-        "aRecordOfTwo": "Catatan tentang dua hati",
-        "aStoryWorthKeeping": "cerita yang layak disimpan",
-        "daysTogether": "Hari bersama",
-        "timeShared": "Waktu yang dibagi",
-        "mostSharedFeeling": "Perasaan yang paling sering dibagi",
-        "acrossTheDistance": "Melintasi jarak",
-        "memories": "kenangan",
-        "madeForTwo": "untuk berdua",
-        "someDistancesAreMeasuredInMiles": "Sebagian jarak diukur dengan kilometer.",
-        "yoursWasMeasuredInMemories": "Jarak kalian diukur dengan kenangan.",
-        "aLittleStoryAbout": "Cerita kecil tentang",
-        "stillChoosingEachOther": "masih saling memilih",
-        "togetherAcrossTheDistance": "Bersama melintasi jarak",
-        "everyDayApartBecameAnother": "Setiap hari terpisah menjadi satu",
-        "dayYouChoseToStayTogether": "hari kalian memilih tetap bersama.",
-        "theFeelingYouSharedMost": "Perasaan yang paling sering kalian bagi",
-        "memoriesBetweenTheMiles": "Kenangan di antara jarak",
-        "timesTogether2": "Waktu bertemu",
-        "distanceCrossed": "Jarak yang ditempuh",
-        "somethingYouBuiltTogether": "Sesuatu yang kalian bangun bersama",
-        "goal": "tujuan",
-        "theDistanceWasNever": "Jarak bukanlah",
-        "theWholeStory": "seluruh cerita kalian.",
-        "preparingYourStory": "Menyiapkan cerita kalian...",
-        "makeItYours2": "Buat sesuai gaya kalian.",
-        "chooseTheAppearanceAndMomentsToIncludeInYourWrapped": "pilih tampilan dan momen yang ingin ditampilkan didalam wrapped.",
-        "preparing": "Menyiapkan...",
-        "appearance": "Tampilan",
-        "chooseYourTemplate": "Pilih template kamu",
-        "previousTemplates": "Template sebelumnya",
-        "nextTemplates": "Template berikutnya",
-        "yourStory": "Cerita kalian",
-        "chooseWhatToDisplay": "Pilih apa yang mau ditampilkan",
-        "theTotalDaysOfYourRelationshipWillAlwaysAppearInYourWrapped": "Total hari hubungan kalian akan selalu terlihat di wrapped.",
-        "screenTime": "Waktu bersama",
-        "customizeYourIcon": "Sesuaikan ikonmu",
-        "customColors": "Warna kustom",
-        "personalizeTheGradientColorsOnYourWrappedCard": "Personalisasi warna gradient didalam wrapped card",
-        "primary": "Utama",
-        "secondary": "Sekunder",
-        "applyColors": "Terapkan warna",
-        "plusCustomization": "Personalisasi Plus",
-        "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Warna kustom tersedia mulai dari paket DUONEAR Plus.",
-        "duonearAiAssistantLocked": "DUONEAR AI Assistant (terkunci)",
-        "togetherFor": "Bersama selama",
-        "days2": "Hari",
-        "hours": "Jam",
-        "minutes": "Menit",
-        "seconds": "Detik",
-        "startTogether": "Mulai bersama",
-        "everythingStartsHere": "Semuanya berawal di sini.",
-        "aSimpleWayToStayConnectedShareMomentsAndBuildYourRelationshipTogether": "Cara sederhana untuk tetap terhubung, berbagi momen, dan membangun hubungan bersama.",
-        "3Messages": "3 pesan",
-        "limited": "Terbatas",
-        "1Active": "1 aktif",
-        "basic": "Dasar",
-        "forMoreMoments": "Untuk lebih banyak momen",
-        "moreSpaceForTheTwoOfYou": "Lebih banyak ruang untuk kalian berdua.",
-        "moreRoomForSharedPlansCheckInsCountdownsAndMemories": "Lebih banyak ruang untuk rencana bersama, check-in, countdown, dan kenangan.",
-        "upTo3Active": "Hingga 3 aktif",
-        "premiumTemplates": "Template premium",
-        "allTemplates": "Semua template",
-        "everythingUnlimited": "Semuanya, tanpa batas",
-        "moreRoomForEverything": "Lebih banyak ruang untuk semuanya.",
-        "unlockTheFullDuonearExperienceWithHigherLimitsAndUnlimitedAccess": "Buka pengalaman DUONEAR sepenuhnya dengan batas lebih tinggi dan akses tak terbatas.",
-        "unlimitedMessages": "Pesan tanpa batas",
-        "customTemplates": "Template kustom",
-        "debateRooms": "Ruang debat",
-        "dailyCheckInMood": "Check-in mood harian",
-        "meetingCountdown": "Countdown pertemuan",
-        "shareCards": "Kartu berbagi",
-        "aiDebates": "Debat AI",
-        "debateRoom": "Ruang debat",
-        "activeCountdowns2": "Countdown aktif",
-        "moodCheckIn": "Check-in mood",
-        "shareCard": "Kartu berbagi",
-        "manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship": "Kelola akses DUONEAR dan lihat ruang yang tersedia untuk relationship kalian.",
-        "chooseAWordDraw": "Pilih kata & gambar",
-        "60SecondTimer": "Waktu 60 detik",
-        "partnerGuesses": "Pasangan menebak",
-        "ourChemistryOnDuonear": "Chemistry kami di DUONEAR",
-        "enterAValidPhoneNumberEG081234567890": "Masukkan nomor HP yang valid, contoh 081234567890",
-        "savedTogether": "Ditabung Bersama",
-        "meetups": "Sudah Bertemu",
-        "mostFrequentMood2": "Perasaan Paling Sering",
-        "start": "Awal",
-        "middle": "Tengah",
-        "end": "Akhir",
-        "yourEmotionalRhythm": "Ritme emosi kalian",
-        "meetupsDistance": "Pertemuan & jarak",
-        "goalsSavings": "Tujuan & tabungan",
-        "yourPartner": "pasanganmu",
-        "visitsAndDistanceTraveled": "Kunjungan dan jarak yang ditempuh",
-        "thingsYouReBuildingTogether": "Hal yang kalian bangun bersama",
-        "yourDigitalTimeTogether": "Waktu digital kalian bersama",
-        "rememberYourMeet": "Ingat momen pertemuan kalian!",
-        "shareTheMoment": "Bagikan momen kalian!",
-        "flame": "Api",
-        "heart": "Hati",
-        "star": "Bintang",
-        "moon": "Bulan",
-        "youLower": "kamu",
-        "endsInDays": "Berakhir dalam {days, number} hari",
-        "daysLeft": "{days, number} hari lagi",
-        "payAmount": "Bayar {price}",
-        "nextRound": "Ronde berikutnya ({name} menggambar)",
-        "isDrawing": "{name} sedang menggambar",
-        "winnerGuess": "{name} berhasil menebak! +20 Chemistry",
-        "meetInDays": "{days, number} hari lagi ketemu! 💕",
-        "coupleGoalsCount": "{count, number} tujuan bersama",
-        "distanceTraveled": "{distance, number} km dilewati",
-        "moodCount": "{count, number} dari {total, number} check-in",
-        "hoursUntilTier": "{hours} jam lagi menuju {tier}. Ikon makin besar seiring tier naik.",
-        "trialActiveDescription": "Kalian dapat akses penuh ke semua fitur premium DUONEAR selama <strong>{days, number} hari</strong> ke depan.",
-        "expiryToday": "{plan} kamu berakhir <strong>hari ini</strong>.",
-        "expiryIn": "{plan} kamu berakhir dalam <strong>{days, number} hari</strong>.",
-        "trialLabel": "trial",
-        "premiumLabel": "Premium",
-        "paymentError0": "Paket tidak valid",
-        "paymentError1": "Nomor HP tidak valid",
-        "paymentError2": "Kamu belum punya relationship",
-        "paymentError3": "Paket tidak ditemukan",
-        "paymentError4": "Paket Pro kamu masih aktif.",
-        "paymentError5": "Gagal membuat pesanan",
-        "paymentError6": "Gagal membuat pembayaran. Coba lagi sebentar lagi.",
-        "paymentError7": "Silakan login kembali.",
-        "paymentError8": "Terjadi kesalahan",
-        "paymentErrorUnknown": "Pembayaran belum dapat diproses. Coba lagi.",
-        "trialErrorUsed": "Trial sudah pernah digunakan sebelumnya",
-        "trialErrorUnknown": "Gagal mengaktifkan trial. Coba lagi.",
-        "yourPartnerCapital": "Pasanganmu",
-        "partner": "Pasangan",
-        "wordProgress": "{remaining, number} dari {total, number} kata belum terselesaikan",
-        "moodHappy": "Bahagia",
-        "moodNeutral": "Biasa aja",
-        "moodSad": "Sedih",
-        "moodTired": "Capek",
-        "moodStressed": "Stres",
-        "moodUnknown": "Tidak diketahui",
-        "templateSoft": "Minimalis, hangat, seperti halaman jurnal",
-        "templateBold": "Gradien penuh warna, gaya Spotify Wrapped",
-        "templateMinimal": "Sangat minimalis, fokus ke satu momen utama",
-        "templateNoir": "Editorial gelap dengan nuansa elegan",
-        "templateBloom": "Romantis, ringan, dan berlapis lembut",
-        "templateNight": "Gelap sinematik dengan cahaya biru lembut",
-        "builtTogether": "Dibangun bersama",
-        "screenTimeStreak": "Waktu bersama & streak"
+      "title": "Pertanyaan terbaru",
+      "open": "Buka Q&A",
+      "loadError": "Gagal memuat Q&A",
+      "emptyTitle": "Belum ada pertanyaan.",
+      "emptyDescription": "Jawab pertanyaan pertama kalian bersama."
     }
+  },
+  "planner": {
+    "page": {
+      "title": "planner",
+      "description": "Rencanakan momen yang ingin kalian kenang.",
+      "createEvent": "Buat plan",
+      "noRelationshipTitle": "Terhubung dengan pasanganmu",
+      "noRelationshipDescription": "Sambungkan relationship kamu dulu supaya bisa mulai merencanakan momen berarti bersama."
+    },
+    "people": {
+      "you": "Kamu",
+      "partner": "Pasangan"
+    },
+    "calendar": {
+      "toggleMonthView": "Buka atau tutup tampilan bulan",
+      "today": "Hari ini",
+      "previousMonth": "Bulan sebelumnya",
+      "nextMonth": "Bulan berikutnya",
+      "previousWeek": "Minggu sebelumnya",
+      "nextWeek": "Minggu berikutnya",
+      "dayLabel": "{date}",
+      "dayLabelWithPlans": "{date}, ada plan"
+    },
+    "list": {
+      "errorLabel": "Kesalahan",
+      "errorTitle": "Gagal memuat plan kalian",
+      "emptyLabel": "Belum ada rencana",
+      "emptyTitle": "Beri diri kalian sesuatu untuk dinantikan.",
+      "nextPlan": "Ke plan berikutnya · {date}"
+    },
+    "timeline": {
+      "ariaLabel": "Plan untuk {date}",
+      "count": "{count} plan",
+      "allDay": "Seharian",
+      "emptyDayTitle": "Tidak ada plan di tanggal ini",
+      "emptyDayDescription": "Pilih tanggal lain atau tambah plan baru."
+    },
+    "card": {
+      "status": {
+        "inProgress": "Berlangsung",
+        "upcoming": "Akan datang",
+        "done": "Selesai"
+      },
+      "allDay": "Seharian",
+      "options": "Opsi plan",
+      "deleteTitle": "Hapus plan ini?",
+      "deleteWarning": "Tindakan ini tidak bisa dibatalkan.",
+      "deleting": "Menghapus...",
+      "confirmYes": "Ya, hapus",
+      "noDescription": "Belum ada deskripsi."
+    },
+    "categories": {
+      "relationship": "Hubungan",
+      "finance": "Keuangan",
+      "birthday": "Ulang tahun",
+      "anniversary": "Anniversary",
+      "travel": "Perjalanan",
+      "health": "Kesehatan",
+      "work": "Pekerjaan",
+      "other": "Lainnya"
+    },
+    "form": {
+      "eyebrow": "Planner pasangan",
+      "title": "Buat momen.",
+      "description": "Tambahkan sesuatu yang layak dikenang ke kalender bersama kalian.",
+      "sections": {
+        "details": "Detail",
+        "when": "Kapan"
+      },
+      "fields": {
+        "title": "Nama plan",
+        "category": "Kategori",
+        "description": "Deskripsi",
+        "date": "Tanggal",
+        "schedule": "Jadwal",
+        "allDay": "Seharian",
+        "allDayHint": "Tanpa jam tertentu",
+        "startTime": "Jam mulai",
+        "endTime": "Jam selesai"
+      },
+      "placeholders": {
+        "title": "Makan malam anniversary",
+        "description": "Makan malam di restoran favorit kita..."
+      },
+      "footerNote": "Ciptakan kenangan bersama.",
+      "submit": "Buat momen",
+      "submitting": "Membuat..."
+    },
+    "validation": {
+      "titleMin": "Nama plan minimal {min} karakter",
+      "titleMax": "Nama plan maksimal {max} karakter",
+      "descriptionMax": "Deskripsi maksimal {max} karakter",
+      "dateRequired": "Pilih tanggalnya dulu ya",
+      "endBeforeStart": "Jam selesai tidak boleh lebih awal dari jam mulai"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Plan ini tidak ditemukan. Mungkin sudah dihapus.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "goals": {
+    "page": {
+      "title": "Tujuan Bersama",
+      "description": "Bangun sesuatu bersama.",
+      "noRelationshipTitle": "Terhubung dengan pasanganmu",
+      "noRelationshipDescription": "Sambungkan relationship kamu dulu sebelum membuat tujuan bersama."
+    },
+    "list": {
+      "filters": {
+        "all": "Semua",
+        "newest": "Terbaru",
+        "under": "< {amount}",
+        "over": "> {amount}"
+      },
+      "createGoal": "Buat tujuan baru",
+      "emptyUnder": "Tidak ada tujuan di bawah {amount}.",
+      "emptyOver": "Tidak ada tujuan di atas {amount}.",
+      "emptyDefault": "Tidak ada tujuan yang cocok.",
+      "emptyHint": "Coba filter lain atau buat tujuan baru ya!",
+      "count": "{count} tujuan"
+    },
+    "card": {
+      "deleteTitle": "Hapus “{title}”?",
+      "deleteWarning": "Tindakan ini tidak bisa dibatalkan.",
+      "deleting": "Menghapus...",
+      "deleteAria": "Hapus tujuan",
+      "noTarget": "Belum ada target",
+      "noTargetHint": "Tambahkan target untuk mulai melacak"
+    },
+    "empty": {
+      "title": "Bangun sesuatu bersama.",
+      "description": "Buat tujuan pertama kalian dan capai semuanya bersama!"
+    },
+    "detail": {
+      "notFoundTitle": "Tujuan tidak ditemukan",
+      "notFoundDescription": "Tujuan ini mungkin sudah dihapus atau tidak tersedia lagi.",
+      "backToGoals": "Kembali ke tujuan",
+      "deleteGoal": "Hapus tujuan",
+      "deleteConfirm": "Hapus permanen?",
+      "deleting": "Menghapus...",
+      "targetPill": "Target {amount}",
+      "categoryLabels": {
+        "wedding": "Pernikahan",
+        "house": "Rumah",
+        "vacation": "Liburan",
+        "education": "Pendidikan",
+        "business": "Bisnis",
+        "savings": "Tujuan Bersama",
+        "personal": "Pribadi",
+        "other": "Tujuan"
+      },
+      "savingsEyebrow": "Tabungan bersama",
+      "savingsTitle": "Tumbuh bersama",
+      "contributeEyebrow": "Kontribusi",
+      "contributeTitle": "Tambah ke tabungan bersama",
+      "contributeDescription": "Setiap kontribusi membawa kalian berdua selangkah lebih dekat ke tujuan ini.",
+      "checklistEyebrow": "Progres",
+      "checklistTitle": "Hal yang ingin dicapai",
+      "activityEyebrow": "Aktivitas",
+      "historyTitle": "Riwayat tabungan"
+    },
+    "checklist": {
+      "eyebrow": "Bersama",
+      "title": "Checklist",
+      "markIncomplete": "Tandai belum selesai",
+      "markComplete": "Tandai selesai",
+      "percentCompleted": "{progress}% selesai",
+      "allComplete": "Semuanya selesai",
+      "allDone": "Selesai semua",
+      "deleting": "Menghapus...",
+      "deleteAria": "Hapus item checklist: {title}",
+      "emptyTitle": "Belum ada yang dicentang",
+      "emptyDescription": "Tambahkan langkah kecil dan capai tujuan ini bersama.",
+      "placeholder": "Tambah langkah kecil...",
+      "addAria": "Tambah item checklist",
+      "hint": "Tekan Enter untuk menambah"
+    },
+    "editForm": {
+      "eyebrow": "Mengubah tujuan",
+      "title": "Perbarui detailnya",
+      "save": "Simpan perubahan",
+      "saving": "Menyimpan..."
+    },
+    "summary": {
+      "label": "Total tabungan",
+      "description": "Ditabung bersama untuk semua tujuan"
+    },
+    "form": {
+      "eyebrow": "Tujuan bersama",
+      "title": "Bangun sesuatu bersama.",
+      "description": "Ubah sesuatu yang kalian berdua inginkan jadi tujuan yang layak diperjuangkan.",
+      "sections": {
+        "details": "Detail",
+        "target": "Target"
+      },
+      "fields": {
+        "title": "Nama tujuan",
+        "category": "Kategori",
+        "description": "Deskripsi",
+        "targetAmount": "Jumlah target",
+        "deadline": "Tenggat"
+      },
+      "placeholders": {
+        "title": "Liburan impian kita",
+        "description": "Menabung bersama untuk perjalanan kita...",
+        "targetAmount": "10.000.000"
+      },
+      "footerNote": "Langkah kecil. Mimpi bersama.",
+      "submit": "Buat tujuan",
+      "submitting": "Membuat..."
+    },
+    "categories": {
+      "personal": "Pribadi",
+      "vacation": "Liburan",
+      "wedding": "Pernikahan",
+      "house": "Rumah",
+      "education": "Pendidikan",
+      "business": "Bisnis",
+      "savings": "Tabungan",
+      "other": "Lainnya"
+    },
+    "validation": {
+      "titleMin": "Nama tujuan minimal {min} karakter",
+      "titleMax": "Nama tujuan maksimal {max} karakter",
+      "descriptionMax": "Deskripsi maksimal {max} karakter",
+      "targetAmountPositive": "Jumlah target harus lebih dari 0"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Tujuan ini tidak ditemukan. Mungkin sudah dihapus.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "savings": {
+    "form": {
+      "amount": "Jumlah",
+      "required": "Wajib",
+      "note": "Catatan",
+      "optional": "Opsional",
+      "placeholders": {
+        "amount": "500.000",
+        "note": "Tabungan minggu ini..."
+      },
+      "successTitle": "Tabungan ditambahkan",
+      "successHint": "Satu langkah kecil lagi menuju tujuan kalian.",
+      "submit": "Tambah tabungan",
+      "submitting": "Menambahkan tabungan...",
+      "footerNote": "Setiap kontribusi membuat kalian berdua selangkah lebih dekat."
+    },
+    "history": {
+      "emptyTitle": "Belum ada apa-apa",
+      "emptyDescription": "Kontribusi akan muncul di sini saat kalian mulai menabung bersama.",
+      "unknown": "Tanpa nama",
+      "deleteTitle": "Hapus kontribusi ini?",
+      "deleteDetail": "+ {amount} dari {name}",
+      "deleting": "Menghapus...",
+      "deleteAria": "Hapus kontribusi dari {name}",
+      "together": "Bersama"
+    },
+    "progress": {
+      "eyebrow": "Tabungan bersama",
+      "title": "Progres kalian bersama",
+      "savedTogether": "Ditabung bersama",
+      "target": "Target",
+      "completedTitle": "Tujuan tercapai",
+      "completedHint": "Kalian berhasil bersama. ❤️",
+      "remaining": "{amount} lagi",
+      "keepGrowing": "Terus tumbuh bersama.",
+      "noTarget": "Terus menabung bersama. Tentukan target untuk melihat progres kalian."
+    },
+    "validation": {
+      "amountRequired": "Isi jumlahnya dulu ya",
+      "amountPositive": "Jumlah harus lebih dari 0",
+      "noteMax": "Catatan maksimal {max} karakter"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Kontribusi ini tidak ditemukan. Mungkin sudah dihapus.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "notes": {
+    "page": {
+      "title": "catatan",
+      "description": "Simpan hal-hal kecil dan momen yang ingin kalian kenang bersama.",
+      "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
+    },
+    "board": {
+      "emptyTitle": "Belum ada catatan",
+      "emptyDescription": "Simpan ide, rencana, pengingat, atau pesan kecil untuk pasanganmu.",
+      "newEyebrow": "Catatan baru",
+      "newTitle": "Tulis sesuatu",
+      "titlePlaceholder": "Judul catatan",
+      "contentPlaceholder": "Tulis catatan, ide, atau pesan untuk pasanganmu...",
+      "categoryPlaceholder": "kategori",
+      "footerNote": "Catatan ini akan tersimpan untuk kalian berdua.",
+      "saving": "Menyimpan...",
+      "save": "Simpan catatan",
+      "writeNew": "Tulis catatan baru"
+    },
+    "card": {
+      "noteLabel": "Catatan",
+      "someone": "Seseorang",
+      "favoriteAdd": "Tambah ke favorit",
+      "favoriteRemove": "Hapus dari favorit",
+      "pinAdd": "Sematkan catatan",
+      "pinRemove": "Lepas sematan",
+      "titlePlaceholder": "Judul catatan",
+      "contentPlaceholder": "Tulis catatan...",
+      "categoryPlaceholder": "Kategori (opsional)",
+      "addChecklistPlaceholder": "Tambah checklist...",
+      "addItemAria": "Tambah item checklist",
+      "markComplete": "Tandai selesai",
+      "markIncomplete": "Tandai belum selesai",
+      "deleteItemAria": "Hapus item checklist: {content}",
+      "deleting": "Menghapus...",
+      "deleteConfirm": "Yakin?",
+      "moreItems": "+{count} lainnya"
+    },
+    "time": {
+      "justNow": "Baru saja",
+      "minutesAgo": "{count} mnt lalu",
+      "hoursAgo": "{count} jam lalu",
+      "daysAgo": "{count} hari lalu"
+    },
+    "validation": {
+      "titleRequired": "Judul catatan wajib diisi",
+      "titleMax": "Judul catatan maksimal {max} karakter",
+      "contentMax": "Isi catatan maksimal {max} karakter",
+      "categoryMax": "Kategori maksimal {max} karakter",
+      "checklistItemRequired": "Item checklist tidak boleh kosong"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Catatan ini tidak ditemukan. Mungkin sudah dihapus.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "profile": {
+    "page": {
+      "title": "Profil",
+      "description": "Atur profil dan relationship kamu"
+    },
+    "form": {
+      "avatarAlt": "Avatar",
+      "yourName": "Nama kamu",
+      "changePhoto": "Ganti foto",
+      "uploading": "Mengunggah",
+      "photoHint": "PNG, JPG, atau WEBP · Maks. {max}MB",
+      "displayName": "Nama tampilan",
+      "saving": "Menyimpan",
+      "nameSaved": "Nama berhasil diperbarui.",
+      "avatarErrors": {
+        "invalidType": "Gunakan PNG, JPG, atau WEBP.",
+        "tooLarge": "Ukuran file maksimal {max}MB."
+      }
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "relationship": {
+    "form": {
+      "title": "Relationship",
+      "description": "Detail ruang bersama kalian.",
+      "nameLabel": "Nama relationship",
+      "namePlaceholder": "mis. Tika & Farel",
+      "startedAtLabel": "Bersama sejak",
+      "saving": "Menyimpan",
+      "save": "Simpan perubahan",
+      "saved": "Relationship berhasil diperbarui."
+    },
+    "onboarding": {
+      "choose": {
+        "title": "Mau mulai dari mana?",
+        "description": "DUONEAR hanya bisa digunakan jika kamu dan pasanganmu sudah terhubung.",
+        "groupLabel": "Pengaturan hubungan"
+      },
+      "choices": {
+        "create": {
+          "title": "Buat hubungan baru",
+          "description": "Mulai ruang baru dan undang pasanganmu."
+        },
+        "join": {
+          "title": "Gabung dengan kode",
+          "description": "Masukkan kode dari pasanganmu."
+        }
+      },
+      "name": {
+        "title": "Apa nama hubungan kalian?",
+        "description": "Pilih nama yang kalian berdua suka. Bisa diubah nanti.",
+        "label": "Nama hubungan",
+        "hint": "Minimal {min} karakter, maksimal {max} karakter."
+      },
+      "date": {
+        "title": "Kapan kalian mulai hubungan?",
+        "description": "Tanggal ini dipakai untuk menghitung hari kalian bersama.",
+        "label": "Tanggal jadian"
+      },
+      "join": {
+        "title": "Masukkan kode undangan",
+        "description": "Minta pasanganmu kode 8 karakter dari akun DUONEAR miliknya.",
+        "label": "Kode undangan"
+      },
+      "next": "Lanjut",
+      "submit": "Selesai"
+    },
+    "delete": {
+      "title": "Hapus relationship",
+      "warning": "Menghapus relationship akan menghapus permanen semua data kalian berdua (goals, check-in, Q&A, planner, countdown, debat, dan langganan). Pasanganmu tidak perlu menyetujui dan tindakan ini tidak bisa dibatalkan.",
+      "open": "Hapus relationship",
+      "confirmPrompt": "Ketik <name>{relationshipName}</name> untuk mengonfirmasi",
+      "deleting": "Menghapus...",
+      "confirm": "Hapus permanen"
+    },
+    "validation": {
+      "nameRequired": "Nama hubungan wajib diisi",
+      "nameMin": "Nama hubungan minimal {min} karakter",
+      "nameMax": "Nama hubungan maksimal {max} karakter",
+      "startedAtRequired": "Tanggal jadian wajib diisi",
+      "startedAtInvalid": "Tanggal tidak valid",
+      "startedAtTooOld": "Tanggal tidak boleh lebih dari {years} tahun lalu",
+      "startedAtFuture": "Tanggal tidak boleh di masa depan",
+      "inviteCodeRequired": "Kode undangan wajib diisi",
+      "inviteCodeInvalid": "Kode undangan tidak valid"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Relationship ini tidak ditemukan. Mungkin sudah dihapus.",
+      "confirmationMismatch": "Nama tidak cocok.",
+      "partnerAlreadyJoined": "Pasanganmu sudah bergabung, relationship tidak bisa dibatalkan dari sini.",
+      "noRelationship": "Kamu belum tergabung di relationship mana pun.",
+      "alreadyInRelationship": "Kamu sudah punya relationship. Muat ulang halaman untuk lanjut.",
+      "invalidInviteCode": "Kode undangan tidak valid. Cek lagi ke pasanganmu ya.",
+      "relationshipFull": "Relationship ini sudah punya dua anggota.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "activities": {
+    "page": {
+      "title": "Aktivitas",
+      "description": "Lihat momen-momen kecil dan aktivitas yang kalian bagi bersama.",
+      "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
+    },
+    "feed": {
+      "someone": "Seseorang",
+      "emptyTitle": "Belum ada aktivitas",
+      "emptyDescription": "Semua aktivitas kamu dan pasanganmu akan muncul di sini.",
+      "loadMore": "Muat lebih banyak",
+      "loadingMore": "Memuat aktivitas..."
+    },
+    "time": {
+      "justNow": "Baru saja",
+      "minutesAgo": "{count} mnt lalu",
+      "hoursAgo": "{count} jam lalu",
+      "daysAgo": "{count} hari lalu"
+    },
+    "types": {
+      "goal_created": "membuat tujuan baru “{goal}”",
+      "goal_updated": "memperbarui tujuan “{goal}”",
+      "goal_deleted": "menghapus tujuan “{goal}”",
+      "saving_added": "menabung {amount} untuk “{goal}”",
+      "saving_deleted": "menghapus tabungan {amount} dari “{goal}”",
+      "checkin_added": "menyelesaikan check-in mood hari ini",
+      "checkin_updated": "memperbarui check-in mood-nya",
+      "plan_created": "membuat plan “{plan}”",
+      "plan_updated": "memperbarui plan “{plan}”",
+      "plan_deleted": "menghapus plan “{plan}”",
+      "checklist_completed": "menyelesaikan “{item}” di tujuan “{goal}”",
+      "checklist_uncompleted": "membatalkan centang “{item}” di tujuan “{goal}”",
+      "note_created": "membuat catatan “{note}”",
+      "note_updated": "memperbarui catatan “{note}”",
+      "note_deleted": "menghapus catatan “{note}”"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Gagal memuat aktivitas. Coba lagi."
+    }
+  },
+  "debates": {
+    "page": {
+      "title": "AI Debate",
+      "subtitle": "Selesaikan beda pendapat",
+      "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
+    },
+    "status": {
+      "active": "Berlangsung",
+      "pending_verdict": "Menimbang",
+      "resolved": "Selesai",
+      "archived": "Diarsipkan"
+    },
+    "personas": {
+      "formal": {
+        "label": "Formal",
+        "description": "Netral & terstruktur"
+      },
+      "lembut": {
+        "label": "Lembut",
+        "description": "Tenang & empatik"
+      },
+      "kasar": {
+        "label": "Nyeletuk",
+        "description": "Santai & nyeletuk"
+      },
+      "lebay": {
+        "label": "Lebay",
+        "description": "Ekspresif & dramatis"
+      }
+    },
+    "list": {
+      "filters": {
+        "all": "Semua",
+        "today": "Hari ini",
+        "in_progress": "Berlangsung",
+        "resolved": "Selesai"
+      },
+      "count": "{count} debat",
+      "aiMediated": "Dimediasi AI",
+      "mediatorAlt": "Mediator DUONEAR",
+      "deleteAria": "Hapus {title}",
+      "cancelDeleteAria": "Batal hapus",
+      "viewMode": {
+        "groupLabel": "Mode tampilan debat",
+        "cards": "Tampilan kartu",
+        "list": "Tampilan daftar"
+      },
+      "carousel": {
+        "goTo": "Ke debat {number}",
+        "previous": "Debat sebelumnya",
+        "next": "Debat berikutnya"
+      },
+      "pagination": {
+        "previous": "Halaman sebelumnya",
+        "next": "Halaman berikutnya"
+      },
+      "create": {
+        "button": "Buat debat",
+        "limitReached": "Batas tercapai",
+        "tooltip": "Mulai debat baru",
+        "limitTitle": "Batas bulanan tercapai ({used}/{max})"
+      },
+      "empty": {
+        "all": {
+          "title": "Belum ada debat.",
+          "description": "Mulai debat pertama kalian kapan pun butuh bantuan menemukan titik temu."
+        },
+        "today": {
+          "title": "Tidak ada debat hari ini.",
+          "description": "Mulai percakapan kapan pun kalian butuh bantuan menemukan titik temu."
+        },
+        "in_progress": {
+          "title": "Tidak ada yang berlangsung.",
+          "description": "Debat yang sedang berlangsung akan muncul di sini."
+        },
+        "resolved": {
+          "title": "Belum ada debat yang selesai.",
+          "description": "Percakapan yang sudah selesai akan muncul di sini."
+        }
+      }
+    },
+    "room": {
+      "you": "Kamu",
+      "partnerFallback": "Pasangan",
+      "backToList": "Kembali ke daftar diskusi",
+      "mediator": {
+        "menuLabel": "Menu mediator",
+        "open": "Buka menu mediator",
+        "close": "Tutup menu mediator",
+        "ask": "Tanya AI",
+        "asking": "AI menjawab",
+        "history": "Lihat jawaban",
+        "end": "Akhiri diskusi",
+        "providerLabel": "Penyedia AI",
+        "providerAuto": "Otomatis",
+        "label": "Mediator {persona}",
+        "tapHint": "Ketuk avatar AI untuk membuka menu",
+        "hintWaitAi": "Tunggu AI selesai menjawab dulu",
+        "hintNoAi": "Belum ada jawaban dari AI",
+        "confirmTitle": "Akhiri diskusi ini?",
+        "confirmBody": "Diskusi akan ditutup dan DUONEAR AI akan menyiapkan putusan akhir untuk kalian berdua.",
+        "confirmYes": "Ya, akhiri"
+      },
+      "partners": {
+        "groupLabel": "Pindah antar pasangan",
+        "showLatest": "Lihat pesan terakhir {name}"
+      },
+      "bubble": {
+        "emptyYou": "Kamu belum mengirim pesan.",
+        "emptyPartner": "{name} belum mengirim pesan.",
+        "previous": "{count} pesan sebelumnya",
+        "tapHint": "Ketuk avatar untuk melihat obrolan"
+      },
+      "pocket": {
+        "eyebrow": "Memory pocket",
+        "title": "Pikiran {name}",
+        "close": "Tutup memory pocket"
+      },
+      "empty": {
+        "title": "Mulai dari apa yang kamu rasakan.",
+        "description": "Tidak perlu merasa paling benar di sini. Ceritakan saja apa yang ada di pikiranmu."
+      },
+      "ai": {
+        "waiting": "Menunggu jawaban AI...",
+        "requesting": "{name} sedang meminta bantuan AI",
+        "sendFirst": "Kirim pesan dulu sebelum tanya AI",
+        "sendAgain": "Kirim pesan baru sebelum tanya AI lagi",
+        "failed": "AI gagal merespons.",
+        "retryShort": "Ulangi"
+      }
+    },
+    "aiMemory": {
+      "eyebrow": "Memory pocket",
+      "title": "DUONEAR AI",
+      "count": "{count} jawaban tersimpan",
+      "close": "Tutup AI memory pocket"
+    },
+    "composer": {
+      "placeholderBusy": "Menunggu mediator...",
+      "placeholder": "Ceritakan apa yang ada di pikiranmu...",
+      "send": "Bagikan pikiranmu",
+      "hintDesktop": "Enter untuk kirim · Shift + Enter untuk baris baru",
+      "hintMobile": "Enter untuk kirim",
+      "mediatorListening": "Mediator sedang mendengarkan...",
+      "partnerInvited": "{name} mengundang mediator",
+      "partnerFallback": "Pasanganmu",
+      "shareAnother": "Kirim pikiran lain untuk mengundang mediator lagi.",
+      "preparing": "Mediator sedang menyiapkan putusan untuk kalian.",
+      "ended": "Diskusi ini sudah berakhir."
+    },
+    "create": {
+      "dialogLabel": "Buat debat",
+      "eyebrow": "Debat baru",
+      "titleStep1": "Apa topik yang ingin dibahas?",
+      "titleStep2": "Pilih mediator kamu",
+      "closeAria": "Tutup jendela buat debat",
+      "swipeHint": "Geser untuk mengubah persona",
+      "placeholder": "Contoh: Tahun baruan enaknya ke mana?",
+      "continue": "Lanjut",
+      "creating": "Membuat...",
+      "start": "Mulai debat",
+      "selectPersona": "Pilih {name}"
+    },
+    "intro": {
+      "perspectives": "Dua sudut pandang",
+      "topic": "Topik",
+      "yourMediator": "Mediator kamu",
+      "middle": "Cari titik temu"
+    },
+    "overlay": {
+      "resolutionTag": "Putusan",
+      "closeAria": "Tutup respons AI",
+      "eyebrow": "Mediator {persona}",
+      "processingResolution": "Mencari titik temu kalian",
+      "processingComment": "Mendengarkan kedua sisi",
+      "subtitleVerdict": "DUONEAR AI sedang menyusun putusan akhir.",
+      "subtitleRequester": "{name} mengundang DUONEAR AI ke dalam diskusi.",
+      "subtitleDefault": "DUONEAR sedang membaca kedua sudut pandang.",
+      "doneResolution": "Tempat yang lebih tenang untuk bertemu di tengah.",
+      "doneComment": "Ini yang didengar DUONEAR.",
+      "disclaimer": "● Respons AI bisa membuat kesalahan"
+    },
+    "message": {
+      "someone": "Seseorang",
+      "strongerArgument": "Argumen yang lebih kuat",
+      "facts": "Fakta",
+      "perspectives": "Sudut pandang",
+      "commonGround": "Titik temu"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Debat ini tidak ditemukan. Mungkin sudah dihapus.",
+      "roomLimitReached": "Kamu sudah mencapai batas {max} room debat bulan ini. Upgrade untuk membuat lebih banyak.",
+      "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+      "aiFailed": "AI gagal merespons. Coba lagi.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "qna": {
+    "notConnected": {
+      "title": "Belum terhubung",
+      "description": "Hubungkan pasanganmu terlebih dahulu untuk mulai menggunakan Q&A bersama."
+    },
+    "menu": {
+      "title": "Q&A",
+      "subtitle": "Makin dekat",
+      "activeEyebrow": "Sesi berlanjut",
+      "waitingTitle": "Pasanganmu menunggu :)",
+      "continueTitle": "Mari lanjutkan percakapan ini.",
+      "waitingBody": "Sekarang giliranmu untuk menjawab.",
+      "continueBody": "Salah satu dari kalian sudah membuat sesi Q&A, ayo lanjutkan.",
+      "continueCta": "Lanjutkan sesi",
+      "historyHint": "Percakapan yang pernah kalian mulai",
+      "categoryHint": "Pilih sesuatu untuk dibicarakan bersama",
+      "tabCategories": "Kategori",
+      "tabHistory": "Riwayat"
+    },
+    "session": {
+      "eyebrow": "Q&A",
+      "title": "Jawab apa saja.",
+      "backAria": "Kembali ke Q&A",
+      "endedEyebrow": "Sesi selesai",
+      "endedTitle": "Sesi ini sudah berakhir.",
+      "endedBody": "Tidak ada percakapan yang sedang berlangsung. Kalian bisa kembali ke Q&A dan memilih sesuatu yang ingin dibicarakan.",
+      "backCta": "Kembali ke Q&A",
+      "preparing": "Menyiapkan sesi"
+    },
+    "categories": {
+      "love_and_us": {
+        "name": "Love & Us",
+        "description": "Tentang hubungan kalian berdua"
+      },
+      "deep_talk": {
+        "name": "Deep Talk",
+        "description": "Obrolan yang lebih dalam & reflektif"
+      },
+      "future": {
+        "name": "Future",
+        "description": "Rencana & harapan ke depan"
+      },
+      "memories": {
+        "name": "Memories",
+        "description": "Kenangan & momen berharga"
+      },
+      "fun_and_random": {
+        "name": "Fun & Random",
+        "description": "Ringan, random, dan seru"
+      }
+    },
+    "picker": {
+      "groupLabel": "Pilih kategori",
+      "previous": "Kategori sebelumnya",
+      "next": "Kategori berikutnya",
+      "select": "Pilih {name}",
+      "swipeHint": "Geser untuk mengganti",
+      "tapToStart": "Ketuk untuk mulai"
+    },
+    "card": {
+      "shuffling": "Mengacak pertanyaan",
+      "change": "Ganti",
+      "rerollExhausted": "Pertanyaan di kategori ini sudah habis. Tidak bisa reroll lagi."
+    },
+    "answer": {
+      "mine": "Jawaban kamu",
+      "syncing": "Jawaban kalian sedang disinkronkan...",
+      "waitingPartner": "Menunggu pasanganmu memberikan jawabannya...",
+      "privacy": "Privat sampai kalian berdua menjawab",
+      "placeholder": "Tulis apa yang kamu pikirkan...",
+      "partnerAnswered": "Pasanganmu sudah menjawab. Jawab sekarang untuk melihat jawabannya.",
+      "submit": "Kirim jawaban"
+    },
+    "reveal": {
+      "loading": "Memuat jawaban",
+      "myAnswer": "Jawaban kamu",
+      "meBadge": "Kamu",
+      "partnerAnswer": "Jawaban pasangan",
+      "partnerBadge": "Pasangan",
+      "newQuestion": "Pertanyaan baru",
+      "close": "Tutup"
+    },
+    "history": {
+      "emptyTitle": "Belum ada cerita",
+      "emptyDescription": "Jawaban dari percakapan kalian akan tersimpan di sini.",
+      "me": "Kamu",
+      "partner": "Pasangan",
+      "deleteAria": "Hapus sesi",
+      "delete": "Hapus",
+      "previousPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya"
+    },
+    "errors": {
+      "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak punya izin untuk melakukan ini.",
+      "invalidInput": "Ada data yang tidak valid. Cek lagi lalu coba lagi.",
+      "notFound": "Sesi ini tidak ditemukan. Mungkin sudah dihapus.",
+      "exhausted": "Pertanyaan di kategori ini sudah habis. Coba kategori lain.",
+      "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
+      "unknown": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "aiAssistant": {
+    "loading": "Memuat DUONEAR AI...",
+    "connectTitle": "Hubungkan pasanganmu dulu",
+    "connectDescription": "DUONEAR AI membutuhkan hubungan yang terhubung agar dapat memahami konteks hubungan kalian.",
+    "premiumDescription": "Assistant pribadi untuk membantu memahami hubungan, membaca pola, dan menemukan perspektif baru tentang kalian.",
+    "premiumTitle": "Tersedia di Plus & Pro",
+    "premiumUpgrade": "Upgrade untuk mulai menggunakan DUONEAR AI dan mendapatkan insight yang lebih personal.",
+    "disclaimer": "DUONEAR AI dapat membuat kesalahan",
+    "dailyCount": "{used}/{limit} pesan hari ini",
+    "welcome": "Ceritakan tentang kalian.",
+    "welcomeDescription": "Tanyakan apa pun tentang hubungan kalian. DUONEAR AI dapat memahami konteks dari mood, goals, planner, Q&A, dan percakapan sebelumnya.",
+    "limitTomorrow": "Batas {limit} pesan hari ini sudah tercapai. Coba lagi besok.",
+    "emptyMessages": "Belum ada pesan",
+    "emptyMessagesHint": "Mulai percakapan lewat kolom di bawah.",
+    "sendError": "Pesan gagal dikirim. Silakan coba lagi.",
+    "limitUpgrade": "Kamu sudah mencapai batas {limit} pesan hari ini. Coba lagi besok, atau upgrade untuk kuota lebih besar.",
+    "limitReached": "Batas pesan hari ini sudah tercapai",
+    "tryTomorrow": "Coba lagi besok untuk melanjutkan percakapan.",
+    "placeholder": "Tanya sesuatu...",
+    "send": "Kirim pesan",
+    "assistantLabel": "Asisten hubungan",
+    "recentChat": "Percakapan terbaru",
+    "newChat": "Percakapan baru",
+    "backDashboard": "Kembali ke dashboard",
+    "dailyUsage": "Penggunaan harian",
+    "openSidebar": "Buka sidebar",
+    "closeSidebar": "Tutup sidebar",
+    "noConversations": "Belum ada percakapan",
+    "startConversation": "Mulai percakapan baru dengan DUONEAR AI.",
+    "untitled": "Percakapan baru",
+    "confirmDelete": "Konfirmasi hapus",
+    "delete": "Hapus percakapan",
+    "typing": "DUONEAR AI sedang mengetik",
+    "get_mood_summary": "Mood Check-in",
+    "get_goals_summary": "Tujuan bersama",
+    "get_qna_history": "Riwayat Q&A",
+    "get_debate_history": "Riwayat AI Debate",
+    "get_planner_events": "Planner",
+    "copyReply": "Salin balasan",
+    "copied": "Tersalin",
+    "copy": "Salin"
+  },
+  "featureUi": {
+    "loadingSubscription": "Memuat langganan...",
+    "notConnectedYet": "Belum terhubung",
+    "connectWithYourPartnerBeforeManagingYourDuonearSubscription": "Hubungkan relationship kamu terlebih dahulu untuk mengelola langganan DUONEAR.",
+    "unlimited": "Tanpa batas",
+    "10MessagesRoom": "10 pesan / room",
+    "3MessagesRoom": "3 pesan / room",
+    "unlimitedMonth": "Tanpa batas / bulan",
+    "10RoomsMonth": "10 room / bulan",
+    "3RoomsMonth": "3 room / bulan",
+    "3Countdowns": "3 countdown",
+    "10EditsDay": "10x / hari",
+    "3EditsDay": "3x / hari",
+    "allCustom": "Semua + custom",
+    "5TemplatesCustom": "5 template + custom",
+    "2FreeTemplates": "2 template gratis",
+    "subscription": "Langganan",
+    "premiumTrial": "Trial Premium",
+    "yourPremiumAccessIsActive": "Akses premium kamu sedang aktif.",
+    "fullAccessToEverythingInDuonear": "Akses penuh untuk semua ruang DUONEAR.",
+    "moreRoomForYourRelationship": "Lebih banyak ruang untuk relationship kalian.",
+    "theEssentialsForStayingConnected": "Ruang dasar untuk tetap connected.",
+    "endsToday": "Berakhir hari ini",
+    "endsOn": "Berakhir pada",
+    "currentAccess": "Akses saat ini",
+    "yourAvailableFeatures": "Fitur yang kamu punya",
+    "freeExperience": "Akses gratis",
+    "trialAlreadyUsed": "Trial sudah digunakan",
+    "tryDuonearForFree": "Coba DUONEAR+ gratis",
+    "youHaveAlreadyUsedYour3DayPremiumTrial": "Kamu sudah pernah menggunakan trial premium selama 3 hari.",
+    "enjoyPlusAccessFor3DaysAtNoCost": "Nikmati akses Plus selama 3 hari tanpa biaya.",
+    "activating": "Mengaktifkan...",
+    "startTrial": "Mulai trial",
+    "trialActive": "Trial aktif",
+    "duonearPlan": "Paket DUONEAR",
+    "keepYourPremiumMomentsGoing": "Pertahankan momen premium kalian.",
+    "makeMoreSpaceForYourRelationship": "Beri lebih banyak ruang untuk hubungan kalian.",
+    "moreRoomForDebatesCountdownsCheckInsAndMemoriesYouWantToKeepTogether": "Lebih banyak ruang untuk debate, countdown, check-in, dan momen yang ingin kalian simpan bersama.",
+    "explorePremium": "Lihat Premium",
+    "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR memberi lebih banyak ruang untuk momen yang berarti.",
+    "privateForTwo": "Privat untuk berdua",
+    "connectWithYourPartnerBeforeCreatingASharedCountdown": "Hubungkan akunmu dengan pasangan terlebih dahulu untuk membuat countdown bersama.",
+    "newMoment": "Momen baru",
+    "createANewCountdown": "Buat countdown baru",
+    "close": "Tutup",
+    "countdownLimitReached": "Batas countdown tercapai",
+    "maximum": "Maksimal",
+    "activeCountdowns": "countdown aktif.",
+    "youAreNotConnectedWithAPartnerYet": "Kamu belum terhubung dengan pasangan.",
+    "drawGuessAndGrowYourChemistry": "Gambar, tebak, tambah chemistry",
+    "backToDashboard": "Kembali ke dashboard",
+    "back": "Kembali",
+    "chooseYourPlan": "Pilih paketmu",
+    "pickWhatFitsTheTwoOfYou": "Pilih yang cocok untuk kalian berdua.",
+    "changeAnytime": "Ubah kapan saja.",
+    "noLongTermCommitment": "Tanpa komitmen jangka panjang.",
+    "popular": "Populer",
+    "month": "/ bulan",
+    "introPrice": "Harga perkenalan",
+    "noPaymentRequired": "Tidak perlu pembayaran",
+    "whatSIncluded": "Fitur yang tersedia.",
+    "activatingTrial": "Mengaktifkan trial...",
+    "tryPlusFreeFor3Days": "Coba Plus gratis 3 hari",
+    "freePlan": "Paket Free",
+    "choose": "Pilih",
+    "chooseAPlanToSeeItsDetailsAndPrice": "Pilih paket untuk melihat detail dan harga.",
+    "preparingYourWrapped": "Menyiapkan wrapped kalian...",
+    "connectWithYourPartner": "Hubungkan dengan pasangan",
+    "connectYourRelationshipFirstToCreateYourSharedWrapped": "Hubungkan akun dengan pasangan terlebih dahulu untuk membuat wrapped bersama.",
+    "startYourStory": "Mulai cerita kalian",
+    "setYourRelationshipStartDateFirstToCreateYourWrapped": "Atur tanggal mulai hubungan untuk membuat wrapped kalian.",
+    "yourNextMoment": "Momen berikutnya",
+    "countdownMenu": "Menu countdown",
+    "delete": "Hapus",
+    "momentCompleted": "Momen selesai",
+    "metUp": "Sudah ketemu",
+    "anotherMomentToRemember": "Satu lagi momen untuk dikenang.",
+    "theMomentIsHere": "Momennya tiba",
+    "theDayYouHaveBeenWaitingForIsHere": "Hari yang ditunggu tiba",
+    "timeToMarkThisMoment": "Saatnya menandai momen ini.",
+    "markAsMetUp": "Tandai Sudah Ketemu",
+    "countingDownTo": "Menghitung mundur menuju",
+    "together": "Bersama",
+    "failedToLoadCountdown": "Gagal memuat countdown",
+    "refreshThePageAndTryAgain": "Coba refresh halaman dan ulangi lagi.",
+    "noCountdownsYet": "Belum ada countdown",
+    "createACountdownForAMomentYouAreLookingForwardToTogether": "Buat countdown untuk momen yang sedang kalian tunggu bersama.",
+    "createCountdown": "Buat Countdown",
+    "previousCountdown": "Countdown sebelumnya",
+    "nextCountdown": "Countdown berikutnya",
+    "createCountdown2": "Buat countdown",
+    "distance": "Jarak",
+    "madeWithDuonear": "dibuat dengan DUONEAR",
+    "coupleCountdown": "Countdown pasangan",
+    "countTheDays": "Hitung hari yang tersisa.",
+    "createSomethingWorthWaitingForAndMakeTheDistanceFeelALittleCloser": "Buat momen yang layak ditunggu dan buat jarak terasa lebih dekat.",
+    "moment": "Momen",
+    "title": "Judul",
+    "meetUpInJakarta": "Ketemu di Jakarta",
+    "meetingLocation": "Lokasi pertemuan",
+    "optionalWhereYouWillMeet2": "Opsional · Tempat kalian akan bertemu.",
+    "description": "Deskripsi",
+    "canTWaitToSeeYou": "Ga sabar ketemu kamu...",
+    "optionalAddALittleNoteForThisMoment": "Optional · Tambahkan catatan kecil untuk momen ini.",
+    "when": "Kapan",
+    "meetupDate": "Tanggal pertemuan",
+    "chooseTheDateYouAreLookingForwardTo": "Pilih tanggal yang ingin kalian tunggu.",
+    "time": "Waktu",
+    "travelDistance": "Jarak perjalanan",
+    "optionalTheTravelDistanceBetweenYou": "Optional · Jarak perjalanan antara kalian.",
+    "failedToSaveTheCountdownTryAgain": "Gagal menyimpan countdown. Coba lagi.",
+    "thisMomentWillBeSharedBetweenYouTwo": "Momen ini akan dibagikan untuk kalian berdua.",
+    "cancel": "Batal",
+    "creating": "Membuat...",
+    "shareCountdown": "Bagikan countdown",
+    "fixed91610801920": "Tetap 9:16 · 1080 × 1920",
+    "fixed91610801920Px": "Tetap 9:16 · 1080 × 1920 px",
+    "processing": "Memproses...",
+    "download": "Unduh",
+    "share": "Bagikan",
+    "preparingFinalVerdict": "Menyiapkan kesimpulan akhir",
+    "aiIsAnalyzing": "AI sedang menganalisis",
+    "correctGuesses": "Tebakan benar",
+    "viewAchievementCard": "Lihat kartu pencapaian",
+    "achievementCard": "Kartu pencapaian",
+    "correctGuesses2": "tebakan benar",
+    "madeWithDuonear2": "dibuat dengan duonear",
+    "shareYourChemistry": "Bagikan chemistry kalian",
+    "clue": "Petunjuk",
+    "oneMoreLetterWillBeRevealedAfter30Seconds": "Satu huruf lagi akan terbuka setelah 30 detik.",
+    "allCluesAreRevealed": "Semua clue sudah terbuka.",
+    "you": "Kamu",
+    "isChoosingAWord": "sedang memilih kata...",
+    "round": "Ronde",
+    "draw": "Gambar:",
+    "youAreDrawing": "Kamu menggambar",
+    "finished": "Selesai",
+    "timeIsUp": "Waktu habis",
+    "theAnswer": "Jawabannya:",
+    "youHaveSolvedAllTheWordsStayTunedForNewOnes": "🎉 Semua kata sudah kalian selesaikan! Tunggu kata baru ya.",
+    "endGame": "Selesai bermain",
+    "guesses": "Tebakan",
+    "guessTheDrawing": "Tebak gambarnya...",
+    "notQuiteRightTryAgain": "Tebakanmu belum tepat. Coba lagi ya! 💪",
+    "thisRoundHasEnded": "Ronde ini sudah selesai.",
+    "failedToSubmitYourGuessTryAgain": "Gagal mengirim tebakan. Coba lagi.",
+    "yourPartnerIsGuessingYourDrawing": "Pasanganmu sedang menebak gambarmu...",
+    "noGuessesYet": "Belum ada tebakan.",
+    "takeTurnsDrawingAndGuessing": "Gantian menggambar, saling menebak",
+    "eachCorrectGuessAdds": "Setiap tebakan benar menambah",
+    "forBothOfYou": "untuk kalian berdua.",
+    "of": "dari",
+    "yourPartnerMustJoinBeforeYouCanPlay": "Game ini butuh pasanganmu sudah bergabung.",
+    "startGame": "Mulai Main",
+    "failedToStartTheGameTryAgain": "Gagal memulai game. Coba lagi.",
+    "correctGuess": "Tebakan berhasil",
+    "correctGuess2": "Berhasil menebak",
+    "gotItRight": "benar!",
+    "theAnswerIs": "Jawabannya",
+    "points": "Poin",
+    "viewDrawing": "Lihat gambar",
+    "yourTurnToDraw": "Giliranmu menggambar",
+    "chooseAWord": "Pilih satu kata",
+    "yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose": "Pasanganmu tidak bisa melihat pilihan ini. Waktu 60 detik mulai setelah kamu memilih.",
+    "failedToChooseAWordTryAgain": "Gagal memilih kata. Coba lagi.",
+    "paymentSuccessful": "Pembayaran berhasil 🎉",
+    "isNowActiveForBothOfYou": "sudah aktif untuk kalian berdua.",
+    "paymentExpired": "Pembayaran kedaluwarsa.",
+    "paymentFailed": "Pembayaran gagal.",
+    "tryAgain": "Coba lagi",
+    "waitingForPayment": "Menunggu pembayaran...",
+    "completeYourPaymentInTheOpenedTabThisPageWillUpdateAutomaticallyOncePaymentIsDetected": "Selesaikan pembayaran di tab yang terbuka. Halaman ini akan otomatis berubah begitu pembayaran terdeteksi.",
+    "openPaymentPage": "Buka halaman pembayaran",
+    "changePlan": "Ganti paket",
+    "youSelected": "Kamu memilih",
+    "30Days": "/ 30 hari",
+    "phoneNumber": "Nomor HP",
+    "requiredByThePaymentProviderForYourReceiptNotStoredInDuonear": "Diperlukan oleh penyedia pembayaran untuk bukti transaksi. Tidak disimpan di DUONEAR.",
+    "qrisVirtualAccountsAndEWalletsProcessedByMayar": "QRIS, virtual account, dan e-wallet · diproses oleh Mayar",
+    "screenTimeIcon": "Ikon screen time",
+    "youHaveReachedTheHighestTier": "Tier tertinggi sudah tercapai.",
+    "shape": "Bentuk",
+    "theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice": "Bentuk belum tersimpan di akun. Tampilan di perangkat ini tetap berubah.",
+    "color": "Warna",
+    "default": "Bawaan",
+    "customColor": "Warna custom",
+    "chooseACustomColor": "Pilih warna custom",
+    "animation": "Animasi",
+    "pulsingGlowAndTwinklingSparkles": "Cahaya berdenyut dan kilauan berkelip",
+    "iconAnimation": "Animasi ikon",
+    "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Tier naik otomatis sesuai waktu bersama. Bentuk, warna, dan animasi tersimpan di perangkat ini.",
+    "cardAppearance": "Tampilan kartu",
+    "chooseTheLookForYourCountdown": "Pilih tampilan countdown kalian",
+    "custom": "Kustom",
+    "presets": "Preset",
+    "styles": "gaya",
+    "yourOwnPalette": "Palet warna kalian",
+    "createAGradientThatFeelsLikeYours": "Buat gradien yang terasa seperti milik kalian.",
+    "active": "Aktif",
+    "preview": "Pratinjau",
+    "nextMeetup": "Pertemuan berikutnya",
+    "aLittleCloser": "Selangkah lebih dekat",
+    "saving": "Menyimpan...",
+    "applyCustomPalette": "Terapkan palet kustom",
+    "makeItYours": "Buat sesuai gaya kalian",
+    "unlockCustomColorsAndPremiumTemplatesWithDuonearPremium": "Buka warna kustom dan template premium dengan DUONEAR Premium.",
+    "yourTrialIsEndingSoon": "Trial Kamu Segera Berakhir",
+    "yourPremiumAccessIsEndingSoon": "Premium Kamu Segera Berakhir",
+    "today": "hari ini",
+    "days": "hari",
+    "afterThatPremiumFeaturesWillBeLockedAgain": "Setelah itu, fitur premium akan terkunci kembali.",
+    "upgradeToPremium": "Upgrade ke Premium",
+    "maybeLater": "Nanti saja",
+    "proActive": "Pro aktif",
+    "plusActive": "Plus aktif",
+    "upgradeToUnlockMore": "Upgrade untuk akses lebih banyak",
+    "premiumTrialIsActive": "Trial Premium Aktif! 🎉",
+    "unlimitedAiDebate": "✨ AI Debate tanpa batas",
+    "unlimitedCountdown": "✨ Countdown tanpa batas",
+    "customTemplateShareCard": "✨ Template share card kustom",
+    "unlimitedMoodCheckIn": "✨ Mood check-in tanpa batas",
+    "startExploring": "Mulai Eksplor",
+    "aChapterAbout": "Sebuah bab tentang",
+    "stillBecomingAStory": "masih menjadi sebuah cerita",
+    "sharedTime": "Waktu bersama",
+    "theFeelingYouShared": "Perasaan yang kalian bagi",
+    "checkIns": "check-in",
+    "theMilesYouCrossed": "Jarak yang kalian tempuh",
+    "visits": "pertemuan",
+    "kilometers": "kilometer",
+    "somethingYouAreBuilding": "Sesuatu yang sedang kalian bangun",
+    "goals": "tujuan",
+    "distanceBecameSmaller": "Jarak terasa lebih kecil",
+    "everyTimeYouShowedUp": "setiap kali kalian hadir.",
+    "haveBeenTogetherFor": "sudah bersama selama",
+    "andStillCounting": "dan masih terus berjalan",
+    "timesMet": "kali ketemu",
+    "kmTraveled": "km dilewati",
+    "mostFrequentMood": "mood paling sering",
+    "of2": "x dari",
+    "sharedSavings": "tabungan bersama",
+    "coupleGoals": "tujuan bersama",
+    "daysAcrossTheDistance": "hari terpisah jarak",
+    "stillTogether": "tetap bersama.",
+    "somewhereBetweenHereAndThere": "Di suatu tempat antara sini dan sana",
+    "twoPlacesOneStory": "dua tempat · satu cerita",
+    "daysYouStayedClose": "Hari-hari kalian tetap dekat",
+    "mostFelt": "Paling sering dirasakan",
+    "placesBetweenYou": "Tempat di antara kalian",
+    "visits2": "Pertemuan",
+    "timesTogether": "kali bersama",
+    "kilometersCrossed": "kilometer ditempuh",
+    "thingsYouReBuilding": "Hal-hal yang kalian bangun",
+    "theNightMadeTheDistanceVisible": "Malam membuat jarak terlihat.",
+    "loveMadeItFeelSmaller": "Cinta membuatnya terasa lebih dekat.",
+    "aRecordOfTwo": "Catatan tentang dua hati",
+    "aStoryWorthKeeping": "cerita yang layak disimpan",
+    "daysTogether": "Hari bersama",
+    "timeShared": "Waktu yang dibagi",
+    "mostSharedFeeling": "Perasaan yang paling sering dibagi",
+    "acrossTheDistance": "Melintasi jarak",
+    "memories": "kenangan",
+    "madeForTwo": "untuk berdua",
+    "someDistancesAreMeasuredInMiles": "Sebagian jarak diukur dengan kilometer.",
+    "yoursWasMeasuredInMemories": "Jarak kalian diukur dengan kenangan.",
+    "aLittleStoryAbout": "Cerita kecil tentang",
+    "stillChoosingEachOther": "masih saling memilih",
+    "togetherAcrossTheDistance": "Bersama melintasi jarak",
+    "everyDayApartBecameAnother": "Setiap hari terpisah menjadi satu",
+    "dayYouChoseToStayTogether": "hari kalian memilih tetap bersama.",
+    "theFeelingYouSharedMost": "Perasaan yang paling sering kalian bagi",
+    "memoriesBetweenTheMiles": "Kenangan di antara jarak",
+    "timesTogether2": "Waktu bertemu",
+    "distanceCrossed": "Jarak yang ditempuh",
+    "somethingYouBuiltTogether": "Sesuatu yang kalian bangun bersama",
+    "goal": "tujuan",
+    "theDistanceWasNever": "Jarak bukanlah",
+    "theWholeStory": "seluruh cerita kalian.",
+    "preparingYourStory": "Menyiapkan cerita kalian...",
+    "makeItYours2": "Buat sesuai gaya kalian.",
+    "chooseTheAppearanceAndMomentsToIncludeInYourWrapped": "pilih tampilan dan momen yang ingin ditampilkan didalam wrapped.",
+    "preparing": "Menyiapkan...",
+    "appearance": "Tampilan",
+    "chooseYourTemplate": "Pilih template kamu",
+    "previousTemplates": "Template sebelumnya",
+    "nextTemplates": "Template berikutnya",
+    "yourStory": "Cerita kalian",
+    "chooseWhatToDisplay": "Pilih apa yang mau ditampilkan",
+    "theTotalDaysOfYourRelationshipWillAlwaysAppearInYourWrapped": "Total hari hubungan kalian akan selalu terlihat di wrapped.",
+    "screenTime": "Waktu bersama",
+    "customizeYourIcon": "Sesuaikan ikonmu",
+    "customColors": "Warna kustom",
+    "personalizeTheGradientColorsOnYourWrappedCard": "Personalisasi warna gradient didalam wrapped card",
+    "primary": "Utama",
+    "secondary": "Sekunder",
+    "applyColors": "Terapkan warna",
+    "plusCustomization": "Personalisasi Plus",
+    "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Warna kustom tersedia mulai dari paket DUONEAR Plus.",
+    "duonearAiAssistantLocked": "DUONEAR AI Assistant (terkunci)",
+    "togetherFor": "Bersama selama",
+    "days2": "Hari",
+    "hours": "Jam",
+    "minutes": "Menit",
+    "seconds": "Detik",
+    "startTogether": "Mulai bersama",
+    "everythingStartsHere": "Semuanya berawal di sini.",
+    "aSimpleWayToStayConnectedShareMomentsAndBuildYourRelationshipTogether": "Cara sederhana untuk tetap terhubung, berbagi momen, dan membangun hubungan bersama.",
+    "3Messages": "3 pesan",
+    "limited": "Terbatas",
+    "1Active": "1 aktif",
+    "basic": "Dasar",
+    "forMoreMoments": "Untuk lebih banyak momen",
+    "moreSpaceForTheTwoOfYou": "Lebih banyak ruang untuk kalian berdua.",
+    "moreRoomForSharedPlansCheckInsCountdownsAndMemories": "Lebih banyak ruang untuk rencana bersama, check-in, countdown, dan kenangan.",
+    "upTo3Active": "Hingga 3 aktif",
+    "premiumTemplates": "Template premium",
+    "allTemplates": "Semua template",
+    "everythingUnlimited": "Semuanya, tanpa batas",
+    "moreRoomForEverything": "Lebih banyak ruang untuk semuanya.",
+    "unlockTheFullDuonearExperienceWithHigherLimitsAndUnlimitedAccess": "Buka pengalaman DUONEAR sepenuhnya dengan batas lebih tinggi dan akses tak terbatas.",
+    "unlimitedMessages": "Pesan tanpa batas",
+    "customTemplates": "Template kustom",
+    "debateRooms": "Ruang debat",
+    "dailyCheckInMood": "Check-in mood harian",
+    "meetingCountdown": "Countdown pertemuan",
+    "shareCards": "Kartu berbagi",
+    "aiDebates": "Debat AI",
+    "debateRoom": "Ruang debat",
+    "activeCountdowns2": "Countdown aktif",
+    "moodCheckIn": "Check-in mood",
+    "shareCard": "Kartu berbagi",
+    "manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship": "Kelola akses DUONEAR dan lihat ruang yang tersedia untuk relationship kalian.",
+    "chooseAWordDraw": "Pilih kata & gambar",
+    "60SecondTimer": "Waktu 60 detik",
+    "partnerGuesses": "Pasangan menebak",
+    "ourChemistryOnDuonear": "Chemistry kami di DUONEAR",
+    "enterAValidPhoneNumberEG081234567890": "Masukkan nomor HP yang valid, contoh 081234567890",
+    "savedTogether": "Ditabung Bersama",
+    "meetups": "Sudah Bertemu",
+    "mostFrequentMood2": "Perasaan Paling Sering",
+    "start": "Awal",
+    "middle": "Tengah",
+    "end": "Akhir",
+    "yourEmotionalRhythm": "Ritme emosi kalian",
+    "meetupsDistance": "Pertemuan & jarak",
+    "goalsSavings": "Tujuan & tabungan",
+    "yourPartner": "pasanganmu",
+    "visitsAndDistanceTraveled": "Kunjungan dan jarak yang ditempuh",
+    "thingsYouReBuildingTogether": "Hal yang kalian bangun bersama",
+    "yourDigitalTimeTogether": "Waktu digital kalian bersama",
+    "rememberYourMeet": "Ingat momen pertemuan kalian!",
+    "shareTheMoment": "Bagikan momen kalian!",
+    "flame": "Api",
+    "heart": "Hati",
+    "star": "Bintang",
+    "moon": "Bulan",
+    "youLower": "kamu",
+    "endsInDays": "Berakhir dalam {days, number} hari",
+    "daysLeft": "{days, number} hari lagi",
+    "payAmount": "Bayar {price}",
+    "nextRound": "Ronde berikutnya ({name} menggambar)",
+    "isDrawing": "{name} sedang menggambar",
+    "winnerGuess": "{name} berhasil menebak! +20 Chemistry",
+    "meetInDays": "{days, number} hari lagi ketemu! 💕",
+    "coupleGoalsCount": "{count, number} tujuan bersama",
+    "distanceTraveled": "{distance, number} km dilewati",
+    "moodCount": "{count, number} dari {total, number} check-in",
+    "hoursUntilTier": "{hours} jam lagi menuju {tier}. Ikon makin besar seiring tier naik.",
+    "trialActiveDescription": "Kalian dapat akses penuh ke semua fitur premium DUONEAR selama <strong>{days, number} hari</strong> ke depan.",
+    "expiryToday": "{plan} kamu berakhir <strong>hari ini</strong>.",
+    "expiryIn": "{plan} kamu berakhir dalam <strong>{days, number} hari</strong>.",
+    "trialLabel": "trial",
+    "premiumLabel": "Premium",
+    "paymentError0": "Paket tidak valid",
+    "paymentError1": "Nomor HP tidak valid",
+    "paymentError2": "Kamu belum punya relationship",
+    "paymentError3": "Paket tidak ditemukan",
+    "paymentError4": "Paket Pro kamu masih aktif.",
+    "paymentError5": "Gagal membuat pesanan",
+    "paymentError6": "Gagal membuat pembayaran. Coba lagi sebentar lagi.",
+    "paymentError7": "Silakan login kembali.",
+    "paymentError8": "Terjadi kesalahan",
+    "paymentErrorUnknown": "Pembayaran belum dapat diproses. Coba lagi.",
+    "trialErrorUsed": "Trial sudah pernah digunakan sebelumnya",
+    "trialErrorUnknown": "Gagal mengaktifkan trial. Coba lagi.",
+    "yourPartnerCapital": "Pasanganmu",
+    "partner": "Pasangan",
+    "wordProgress": "{remaining, number} dari {total, number} kata belum terselesaikan",
+    "moodHappy": "Bahagia",
+    "moodNeutral": "Biasa aja",
+    "moodSad": "Sedih",
+    "moodTired": "Capek",
+    "moodStressed": "Stres",
+    "moodUnknown": "Tidak diketahui",
+    "templateSoft": "Minimalis, hangat, seperti halaman jurnal",
+    "templateBold": "Gradien penuh warna, gaya Spotify Wrapped",
+    "templateMinimal": "Sangat minimalis, fokus ke satu momen utama",
+    "templateNoir": "Editorial gelap dengan nuansa elegan",
+    "templateBloom": "Romantis, ringan, dan berlapis lembut",
+    "templateNight": "Gelap sinematik dengan cahaya biru lembut",
+    "builtTogether": "Dibangun bersama",
+    "screenTimeStreak": "Waktu bersama & streak",
+    "drawDifficultyEasy": "Mudah",
+    "drawDifficultyMedium": "Sedang",
+    "drawDifficultyHard": "Sulit",
+    "drawTotalChemistry": "Total chemistry kalian"
+  }
 }
