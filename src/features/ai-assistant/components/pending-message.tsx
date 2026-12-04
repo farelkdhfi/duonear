@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 
 export function PendingUserBubble({ text }: { text: string }) {
   return (
@@ -10,11 +14,12 @@ export function PendingUserBubble({ text }: { text: string }) {
 }
 
 export function TypingIndicator() {
+  const t = useTranslations("aiAssistant");
   return (
     <div className="space-y-1.5">
       <div
         className="inline-flex items-center gap-1 rounded-2xl border border-white/10 bg-primary px-4 py-3.5 shadow-sm"
-        aria-label="DUONEAR AI sedang mengetik"
+        aria-label={t("typing")}
       >
         {[0, 150, 300].map((delay) => (
           <span

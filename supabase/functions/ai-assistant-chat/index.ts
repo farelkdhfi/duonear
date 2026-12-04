@@ -75,7 +75,7 @@ BATASAN PRIVASI:
 
 GAYA BICARA:
 - Hangat, empatik, seperti teman yang perhatian tapi tetap bijaksana — bukan kaku seperti customer service.
-- Gunakan Bahasa Indonesia yang natural, boleh sedikit santai, tapi tetap sopan dan matang.
+- Ikuti instruksi bahasa respons yang diberikan oleh aplikasi. Gunakan gaya natural, sopan, dan matang.
 - Jangan terlalu panjang kalau tidak perlu; to the point tapi tetap hangat.
 
 Kamu BUKAN pengganti terapis atau profesional kesehatan mental. Kalau ada indikasi masalah serius (kekerasan, kesehatan mental yang mengkhawatirkan), dorong user untuk mencari bantuan profesional.`
@@ -542,10 +542,10 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json()
     const { conversationId, userMessage, provider } = body
+    const locale = body.locale === "en" ? "en" : "id"
 
     console.log('=== Request masuk ===')
     console.log('conversationId:', conversationId)
-    console.log('userMessage:', userMessage?.slice(0, 100))
     console.log('provider:', provider)
 
     if (!conversationId || !userMessage) {
@@ -561,24 +561,55 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 
+    // A service-role client bypasses RLS. Authenticate the caller before
+    // reading or writing conversation data, regardless of gateway JWT settings.
+    const token = req.headers.get('Authorization')?.match(/^Bearer\s+(.+)$/i)?.[1]
+    if (!token) {
+      return new Response(JSON.stringify({ error: 'UNAUTHORIZED' }), {
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
+    }
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token)
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: 'UNAUTHORIZED' }), {
+        status: 401, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
+    }
+
     console.log('Mengambil data conversation...')
     const { data: conversation, error: convError } = await supabase
       .from('ai_assistant_conversations')
       .select('relationship_id, user_id')
       .eq('id', conversationId)
-      .single()
+      .eq('user_id', user.id)
+      .maybeSingle()
 
     if (convError) {
       console.error('Error ambil conversation:', convError)
-      throw new Error(`Conversation not found: ${convError.message}`)
+      throw new Error('Failed to load conversation')
     }
-
     if (!conversation) {
-      console.error('Conversation null padahal tidak ada error')
-      throw new Error('Conversation not found')
+      return new Response(JSON.stringify({ error: 'CONVERSATION_NOT_FOUND' }), {
+        status: 404, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
     }
 
     const relationshipId = conversation.relationship_id
+    const { data: member, error: membershipError } = await supabase
+      .from('relationship_members')
+      .select('user_id')
+      .eq('relationship_id', relationshipId)
+      .eq('user_id', user.id)
+      .maybeSingle()
+    if (membershipError) {
+      console.error('Membership verification failed:', membershipError)
+      throw new Error('Failed to verify relationship membership')
+    }
+    if (!member) {
+      return new Response(JSON.stringify({ error: 'FORBIDDEN' }), {
+        status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders },
+      })
+    }
     console.log('relationshipId:', relationshipId)
 
     console.log('Menyimpan pesan user...')
@@ -616,7 +647,9 @@ Deno.serve(async (req) => {
     }))
 
     const messages: ChatMessage[] = [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: SYSTEM_PROMPT + (locale === 'en'
+        ? '\nRespond in natural English, including headings and explanations, even if the conversation history or retrieved data is Indonesian. Preserve proper names and direct quotations.'
+        : '\nJawab dalam bahasa Indonesia yang natural, termasuk judul dan penjelasan, meskipun riwayat atau data berbahasa Inggris. Pertahankan nama dan kutipan langsung.') },
       ...conversationHistory,
     ]
 
@@ -690,7 +723,7 @@ Deno.serve(async (req) => {
       throw new Error('AI tidak memberikan jawaban final setelah beberapa percobaan tool call')
     }
 
-    const finalContent = finalAssistantMessage.content ?? 'Maaf, aku tidak bisa menjawab itu sekarang.'
+    const finalContent = finalAssistantMessage.content ?? (locale === 'en' ? 'Sorry, I cannot answer that right now.' : 'Maaf, aku tidak bisa menjawab itu sekarang.')
 
     console.log('Menyimpan pesan AI...')
     const { data: savedMessage, error: insertError } = await supabase

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useState } from "react";
 import { ArrowLeft, Menu, Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -28,6 +30,7 @@ export function AiSidebar({
   onNewConversation,
 }: AiSidebarProps) {
   const router = useRouter();
+  const t = useTranslations("aiAssistant");
 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -68,7 +71,7 @@ export function AiSidebar({
               </p>
 
               <p className="text-[10px] text-description">
-                Relationship assistant
+                {t("assistantLabel")}
               </p>
             </div>
           </div>
@@ -76,7 +79,7 @@ export function AiSidebar({
           {/* RECENT CHAT LABEL */}
           <div className="mb-2 px-2">
             <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-description">
-              Recent chat
+              {t("recentChat")}
             </p>
           </div>
 
@@ -99,7 +102,7 @@ export function AiSidebar({
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-secondary text-sm font-medium text-primary shadow-sm transition hover:bg-secondary/90 active:scale-[0.99]"
             >
               <Plus size={15} />
-              New chat
+              {t("newChat")}
             </button>
 
             {/* BACK TO DASHBOARD */}
@@ -108,7 +111,7 @@ export function AiSidebar({
               onClick={handleBackToDashboard}
               className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-primary text-sm font-medium text-description transition hover:bg-white/[0.06] hover:text-secondary active:scale-[0.99]"
             >
-              Back to dashboard
+              {t("backDashboard")}
             </button>
           </div>
 
@@ -116,7 +119,7 @@ export function AiSidebar({
           <div className="mt-3 shrink-0 rounded-xl border border-white/10 bg-primary p-3">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-medium uppercase tracking-wider text-description">
-                Daily usage
+                {t("dailyUsage")}
               </span>
 
               <span className="text-[11px] font-medium text-secondary">
@@ -142,7 +145,7 @@ export function AiSidebar({
       <div className="pointer-events-none fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-4 py-4 md:hidden">
         <button
           type="button"
-          aria-label="Buka sidebar"
+          aria-label={t("openSidebar")}
           onClick={() => setIsMobileOpen(true)}
           className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-primary text-secondary shadow-sm backdrop-blur-xl transition hover:bg-white/10 active:scale-95"
         >
@@ -166,7 +169,7 @@ export function AiSidebar({
           {/* BACKDROP */}
           <button
             type="button"
-            aria-label="Tutup sidebar"
+            aria-label={t("closeSidebar")}
             onClick={() => setIsMobileOpen(false)}
             className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
           />
@@ -181,13 +184,13 @@ export function AiSidebar({
                 </p>
 
                 <p className="text-[10px] text-description">
-                  Relationship assistant
+                  {t("assistantLabel")}
                 </p>
               </div>
 
               <button
                 type="button"
-                aria-label="Tutup sidebar"
+                aria-label={t("closeSidebar")}
                 onClick={() => setIsMobileOpen(false)}
                 className="flex h-8 w-8 items-center justify-center rounded-lg text-description transition hover:bg-white/10 hover:text-secondary active:scale-95"
               >
@@ -200,7 +203,7 @@ export function AiSidebar({
               {/* RECENT CHAT LABEL */}
               <div className="mb-2 shrink-0 px-2">
                 <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-description">
-                  Recent chat
+                  {t("recentChat")}
                 </p>
               </div>
 
@@ -223,7 +226,7 @@ export function AiSidebar({
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-subprimary text-xs font-medium text-secondary shadow-sm transition hover:bg-secondary/90 active:scale-[0.99]"
                 >
                   <Plus size={15} />
-                  New chat
+                  {t("newChat")}
                 </button>
 
                 {/* BACK TO DASHBOARD */}
@@ -232,7 +235,7 @@ export function AiSidebar({
                   onClick={handleBackToDashboard}
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-primary text-xs font-medium text-description transition hover:bg-white/[0.06] hover:text-secondary active:scale-[0.99]"
                 >
-                  Back to dashboard
+                  {t("backDashboard")}
                 </button>
               </div>
             </div>

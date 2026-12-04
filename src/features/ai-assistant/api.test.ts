@@ -51,8 +51,8 @@ describe('AI assistant API', () => {
   it('invokes AI only through mocked edge function', async () => {
     const response={message:{id:'m'},providerUsed:'groq',toolsUsed:[]}
     mocks.invoke.mockResolvedValue({data:response,error:null})
-    expect(await api.sendMessage({conversationId:'c',message:'hello',provider:'groq'})).toEqual(response)
-    expect(mocks.invoke).toHaveBeenCalledWith('ai-assistant-chat',{body:{conversationId:'c',userMessage:'hello',provider:'groq'}})
+    expect(await api.sendMessage({conversationId:'c',message:'hello',provider:'groq',locale:'en'})).toEqual(response)
+    expect(mocks.invoke).toHaveBeenCalledWith('ai-assistant-chat',{body:{conversationId:'c',userMessage:'hello',provider:'groq',locale:'en'}})
   })
   it.each([{data:null,error:failure},{data:{error:'database failure'},error:null}])('rejects AI errors', async result => {
     mocks.invoke.mockResolvedValue(result)

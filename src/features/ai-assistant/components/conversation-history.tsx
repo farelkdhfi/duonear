@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
+
 import { useState } from "react";
 import {
   Check,
@@ -28,6 +30,8 @@ export function ConversationHistory({
   onSelectConversation,
   onNewConversation,
 }: ConversationHistoryProps) {
+  const t = useTranslations("aiAssistant");
+  const locale = useLocale();
   const {
     data: conversations,
     isLoading,
@@ -83,11 +87,11 @@ export function ConversationHistory({
             </div>
 
             <p className="mt-3 text-[11px] font-medium text-description">
-              Belum ada percakapan
+              {t("noConversations")}
             </p>
 
             <p className="mt-1 text-[10px] leading-4 text-description/70">
-              Mulai percakapan baru dengan DUONEAR AI.
+              {t("startConversation")}
             </p>
           </div>
         ) : (
@@ -123,13 +127,13 @@ export function ConversationHistory({
                       }`}
                     >
                       {conv.title ||
-                        "Percakapan baru"}
+                        t("untitled")}
                     </p>
 
                     <p className="mt-0.5 text-[9px] text-description/70">
                       {new Date(
                         conv.updated_at,
-                      ).toLocaleDateString("id-ID", {
+                      ).toLocaleDateString(locale, {
                         day: "numeric",
                         month: "short",
                       })}
@@ -144,8 +148,8 @@ export function ConversationHistory({
                   }
                   aria-label={
                     isConfirmingDelete
-                      ? "Konfirmasi hapus"
-                      : "Hapus percakapan"
+                      ? t("confirmDelete")
+                      : t("delete")
                   }
                   className={`mr-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition ${
                     isConfirmingDelete
