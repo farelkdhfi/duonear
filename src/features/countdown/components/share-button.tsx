@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
@@ -51,6 +52,8 @@ export function ShareButton({
   partnerAName,
   partnerBName,
 }: ShareButtonProps) {
+  const featureText = useTranslations("featureUi");
+
   const [isOpen, setIsOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -150,7 +153,7 @@ export function ShareButton({
         await navigator.share({
           files: [file],
           title: countdown.title,
-          text: `${timeLeft.days} hari lagi ketemu! 💕`,
+          text: featureText("meetInDays", { days: timeLeft.days }),
         });
       } catch {
         // User cancelled share.
@@ -168,13 +171,9 @@ export function ShareButton({
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
           <div>
-            <p className="text-sm font-semibold tracking-[-0.025em] text-secondary">
-              Share countdown
-            </p>
+            <p className="text-sm font-semibold tracking-[-0.025em] text-secondary">{featureText("shareCountdown")}</p>
 
-            <p className="mt-0.5 text-[10px] text-description">
-              Fixed 9:16 · 1080 × 1920
-            </p>
+            <p className="mt-0.5 text-[10px] text-description">{featureText("fixed91610801920")}</p>
           </div>
 
           <button
@@ -251,7 +250,7 @@ export function ShareButton({
             >
               <Download size={14} strokeWidth={1.8} />
 
-              {isGenerating ? "Memproses..." : "Download"}
+              {isGenerating ? featureText("processing") : featureText("download")}
             </button>
 
             <button
@@ -262,13 +261,11 @@ export function ShareButton({
             >
               <Share2 size={14} strokeWidth={1.8} />
 
-              {isGenerating ? "Memproses..." : "Share"}
+              {isGenerating ? featureText("processing") : featureText("share")}
             </button>
           </div>
 
-          <p className="mt-3 text-center text-[10px] text-description">
-            Fixed 9:16 · 1080 × 1920 px
-          </p>
+          <p className="mt-3 text-center text-[10px] text-description">{featureText("fixed91610801920Px")}</p>
         </div>
       </div>
     </div>
@@ -281,10 +278,7 @@ export function ShareButton({
         onClick={() => setIsOpen(true)}
         className="flex items-center gap-1 text-xs text-description transition hover:text-pink-500"
       >
-        <Share2 size={14} strokeWidth={1.7} />
-
-        Share
-      </button>
+        <Share2 size={14} strokeWidth={1.7} />{featureText("share")}</button>
 
       {typeof document !== "undefined" && createPortal(modal, document.body)}
     </>

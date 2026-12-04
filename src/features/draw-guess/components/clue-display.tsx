@@ -1,10 +1,13 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { useEffect } from 'react'
 import { Lightbulb } from 'lucide-react'
 import { useDrawClue } from '../queries'
 
 export default function ClueDisplay({ roundId }: { roundId: string }) {
+  const featureText = useTranslations("featureUi");
+
   const { data: clue, refetch } = useDrawClue(roundId, true)
 
   // refetch tepat saat clue kedua seharusnya terbuka
@@ -19,9 +22,7 @@ export default function ClueDisplay({ roundId }: { roundId: string }) {
   return (
     <div className="rounded-3xl border border-white/[0.08] bg-primary/80 p-4 text-center backdrop-blur">
       <p className="flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-description">
-        <Lightbulb size={12} className="text-amber-300" />
-        Clue
-      </p>
+        <Lightbulb size={12} className="text-amber-300" />{featureText("clue")}</p>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
         {clue.pattern.split('').map((ch, i) =>
@@ -39,7 +40,7 @@ export default function ClueDisplay({ roundId }: { roundId: string }) {
       </div>
 
       <p className="mt-3 text-[11px] text-description">
-        {clue.next_hint_in_ms != null ? 'Satu huruf lagi akan terbuka setelah 30 detik.' : 'Semua clue sudah terbuka.'}
+        {clue.next_hint_in_ms != null ? featureText("oneMoreLetterWillBeRevealedAfter30Seconds") : featureText("allCluesAreRevealed")}
       </p>
     </div>
   )

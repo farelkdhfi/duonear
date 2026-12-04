@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
 import { Download, Loader2, Share2 } from 'lucide-react'
@@ -7,6 +8,8 @@ import ChemistryShareCard from './chemistry-share-card'
 import { useDrawChemistry } from '../queries'
 
 export default function ChemistryShareView({ names }: { names: [string, string] }) {
+  const featureText = useTranslations("featureUi");
+
   const { data: chem } = useDrawChemistry()
   const cardRef = useRef<HTMLDivElement>(null)
   const [busy, setBusy] = useState(false)
@@ -43,7 +46,7 @@ export default function ChemistryShareView({ names }: { names: [string, string] 
       const file = new File([blob], 'duonear-chemistry.png', { type: 'image/png' })
 
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Chemistry kami di DUONEAR' })
+        await navigator.share({ files: [file], title: featureText("ourChemistryOnDuonear") })
       } else {
         await handleDownload()
       }
@@ -57,8 +60,8 @@ export default function ChemistryShareView({ names }: { names: [string, string] 
   return (
     <div className="space-y-4">
       <div className="text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-description">Kartu pencapaian</p>
-        <h2 className="mt-1 text-lg font-semibold tracking-[-0.03em] text-secondary">Bagikan chemistry kalian</h2>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-description">{featureText("achievementCard")}</p>
+        <h2 className="mt-1 text-lg font-semibold tracking-[-0.03em] text-secondary">{featureText("shareYourChemistry")}</h2>
       </div>
 
       {/* preview diperkecil dengan scale; capture tetap memakai ukuran asli */}
@@ -75,18 +78,14 @@ export default function ChemistryShareView({ names }: { names: [string, string] 
           disabled={busy}
           className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-subprimary text-sm font-medium text-secondary hover:bg-subprimary/80 disabled:opacity-50"
         >
-          {busy ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
-          Download
-        </button>
+          {busy ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}{featureText("download")}</button>
         <button
           type="button"
           onClick={handleShare}
           disabled={busy}
           className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-subprimary text-sm font-semibold text-secondary hover:bg-subprimary/80 disabled:opacity-50"
         >
-          <Share2 size={14} />
-          Share
-        </button>
+          <Share2 size={14} />{featureText("share")}</button>
       </div>
     </div>
   )

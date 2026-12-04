@@ -49,6 +49,11 @@ describe('getReachedMilestones', () => {
 })
 
 describe('getCurrentMilestoneLabel', () => {
+  it('formats milestones in English', () => {
+    expect(getCurrentMilestoneLabel(1, 'en')).toBe('1 day')
+    expect(getCurrentMilestoneLabel(365, 'en')).toBe('1 year')
+    expect(getCurrentMilestoneLabel(924, 'en')).toBe('2 years 6 months')
+  })
   it.each([
     [0, '0 Hari'],
     [42, '42 Hari'],

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import Link from 'next/link'
 import { useHydrated } from '../use-hydrated'
 import { Crown, Sparkles, AlertTriangle, ArrowUpRight } from 'lucide-react'
@@ -16,6 +17,8 @@ interface PlanBadgeProps {
 }
 
 export function PlanBadge({ onNavigate }: PlanBadgeProps) {
+  const featureText = useTranslations("featureUi");
+
   const { data: subscription, isLoading } = useMySubscription()
 
   const hydrated = useHydrated()
@@ -54,7 +57,7 @@ export function PlanBadge({ onNavigate }: PlanBadgeProps) {
           </div>
 
           <p className="mt-0.5 truncate text-[10px] text-amber-400/70">
-            {daysLeft === 0 ? 'Berakhir hari ini' : `${daysLeft} hari lagi`}
+            {daysLeft === 0 ? featureText("endsToday") : featureText("daysLeft", { days: daysLeft ?? 0 })}
           </p>
         </div>
 
@@ -89,9 +92,7 @@ export function PlanBadge({ onNavigate }: PlanBadgeProps) {
             <span className="size-1 rounded-full bg-pink-400" />
           </div>
 
-          <p className="mt-0.5 truncate text-[10px] text-pink-400/70">
-            Trial active
-          </p>
+          <p className="mt-0.5 truncate text-[10px] text-pink-400/70">{featureText("trialActive")}</p>
         </div>
 
         <div className="relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full bg-pink-500/15 text-pink-400 transition-transform duration-200 group-active:translate-x-0.5">
@@ -131,9 +132,7 @@ export function PlanBadge({ onNavigate }: PlanBadgeProps) {
             <span className="size-1 rounded-full bg-pink-300" />
           </div>
 
-          <p className="mt-0.5 truncate text-[10px] text-description">
-            Pro active
-          </p>
+          <p className="mt-0.5 truncate text-[10px] text-description">{featureText("proActive")}</p>
         </div>
 
         <div className="relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.07] text-secondary transition-transform duration-200 group-active:translate-x-0.5">
@@ -167,9 +166,7 @@ export function PlanBadge({ onNavigate }: PlanBadgeProps) {
             <span className="size-1 rounded-full bg-pink-400" />
           </div>
 
-          <p className="mt-0.5 truncate text-[10px] text-pink-400/70">
-            Plus active
-          </p>
+          <p className="mt-0.5 truncate text-[10px] text-pink-400/70">{featureText("plusActive")}</p>
         </div>
 
         <div className="relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full bg-pink-500/15 text-pink-400 transition-transform duration-200 group-active:translate-x-0.5">
@@ -202,9 +199,7 @@ export function PlanBadge({ onNavigate }: PlanBadgeProps) {
           <span className="size-1 rounded-full bg-white/20" />
         </div>
 
-        <p className="mt-0.5 truncate text-[10px] text-description">
-          Upgrade to unlock more
-        </p>
+        <p className="mt-0.5 truncate text-[10px] text-description">{featureText("upgradeToUnlockMore")}</p>
       </div>
 
       <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-subprimary text-secondary transition-transform group-active:translate-x-0.5">

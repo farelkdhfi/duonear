@@ -205,11 +205,12 @@ export function useSendDebateMessage(
 
 export function useRequestAiAnalysis(
   debateId: string,
+  locale?: 'id' | 'en',
 ) {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: requestAiAnalysis,
+    mutationFn: (input: Parameters<typeof requestAiAnalysis>[0]) => requestAiAnalysis({ ...input, ...(locale ? { locale } : {}) }),
 
     onSuccess: () => {
       queryClient.invalidateQueries({
@@ -227,12 +228,13 @@ export function useRequestAiAnalysis(
 
 export function useAutoFinalVerdict(
   debateId: string,
+  locale?: 'id' | 'en',
 ) {
   const queryClient = useQueryClient()
   const hasTriggeredRef = useRef(false)
 
   const analysisMutation =
-    useRequestAiAnalysis(debateId)
+    useRequestAiAnalysis(debateId, locale)
 
   useEffect(() => {
     if (!debateId) return
@@ -284,7 +286,7 @@ export function useAutoFinalVerdict(
       supabase.removeChannel(channel)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debateId, queryClient])
+  }, [debateId, queryClient, locale])
 
   return analysisMutation
 }

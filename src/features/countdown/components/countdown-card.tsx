@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import {
     CalendarDays,
@@ -82,6 +83,9 @@ export function CountdownCard({
     members,
     currentUserId,
 }: CountdownCardProps) {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
     const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
         getTimeLeft(countdown.meetup_date)
     );
@@ -106,7 +110,7 @@ export function CountdownCard({
 
     const formattedDate = new Date(
         countdown.meetup_date
-    ).toLocaleDateString("id-ID", {
+    ).toLocaleDateString(uiLocale, {
         day: "numeric",
         month: "long",
         year: "numeric",
@@ -114,36 +118,36 @@ export function CountdownCard({
 
     const formattedTime = new Date(
         countdown.meetup_date
-    ).toLocaleTimeString("id-ID", {
+    ).toLocaleTimeString(uiLocale, {
         hour: "2-digit",
         minute: "2-digit",
     });
 
     const nameA = getMemberName(
         members,
-        countdown.location_user_a_id
+        countdown.location_user_a_id, featureText("partner")
     );
 
     const nameB = getMemberName(
         members,
-        countdown.location_user_b_id
+        countdown.location_user_b_id, featureText("partner")
     );
 
     const timeItems = [
         {
-            label: "Hari",
+            label: featureText("days2"),
             value: timeLeft.days,
         },
         {
-            label: "Jam",
+            label: featureText("hours"),
             value: timeLeft.hours,
         },
         {
-            label: "Menit",
+            label: featureText("minutes"),
             value: timeLeft.minutes,
         },
         {
-            label: "Detik",
+            label: featureText("seconds"),
             value: timeLeft.seconds,
         },
     ];
@@ -160,9 +164,7 @@ export function CountdownCard({
             {/* Top bar */}
             <div className="relative z-10 flex items-start justify-between px-5 py-5 sm:px-8 sm:py-7">
                 <div className="min-w-0 max-w-[70%]">
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-description">
-                        Your next moment
-                    </p>
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-description">{featureText("yourNextMoment")}</p>
 
                     <h2 className="mt-2 truncate text-lg font-semibold tracking-[-0.04em] text-secondary sm:text-xl">
                         {countdown.title}
@@ -189,7 +191,7 @@ export function CountdownCard({
                             setIsMenuOpen((prev) => !prev)
                         }
                         className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-subprimary text-description shadow-sm backdrop-blur transition hover:bg-subprimary hover:text-secondary"
-                        aria-label="Menu countdown"
+                        aria-label={featureText("countdownMenu")}
                     >
                         <MoreHorizontal
                             size={17}
@@ -212,10 +214,7 @@ export function CountdownCard({
                                 <Trash2
                                     size={13}
                                     strokeWidth={2}
-                                />
-
-                                Hapus
-                            </button>
+                                />{featureText("delete")}</button>
                         </div>
                     )}
                 </div>
@@ -233,17 +232,11 @@ export function CountdownCard({
                             />
                         </div>
 
-                        <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-500/60">
-                            Moment completed
-                        </p>
+                        <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-500/60">{featureText("momentCompleted")}</p>
 
-                        <h3 className="mt-2 text-3xl font-semibold tracking-[-0.06em] text-secondary sm:text-5xl">
-                            Sudah ketemu
-                        </h3>
+                        <h3 className="mt-2 text-3xl font-semibold tracking-[-0.06em] text-secondary sm:text-5xl">{featureText("metUp")}</h3>
 
-                        <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-description">
-                            Another moment to remember.
-                        </p>
+                        <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-description">{featureText("anotherMomentToRemember")}</p>
                     </div>
                 ) : timeLeft.isPast ? (
                     <div className="mx-auto w-full max-w-2xl text-center">
@@ -255,17 +248,11 @@ export function CountdownCard({
                             />
                         </div>
 
-                        <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-pink-400/70">
-                            The moment is here
-                        </p>
+                        <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-pink-400/70">{featureText("theMomentIsHere")}</p>
 
-                        <h3 className="mt-2 text-3xl font-semibold tracking-[-0.06em] text-secondary sm:text-5xl">
-                            Hari yang ditunggu tiba
-                        </h3>
+                        <h3 className="mt-2 text-3xl font-semibold tracking-[-0.06em] text-secondary sm:text-5xl">{featureText("theDayYouHaveBeenWaitingForIsHere")}</h3>
 
-                        <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-description">
-                            Saatnya menandai momen ini.
-                        </p>
+                        <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-description">{featureText("timeToMarkThisMoment")}</p>
 
                         <button
                             type="button"
@@ -273,16 +260,12 @@ export function CountdownCard({
                                 markCompleted(countdown.id)
                             }
                             className="mt-7 rounded-full bg-subprimary px-6 py-3 text-xs font-semibold text-secondary shadow-lg shadow-black/10 transition hover:bg-subprimary active:scale-[0.98]"
-                        >
-                            Tandai Sudah Ketemu
-                        </button>
+                        >{featureText("markAsMetUp")}</button>
                     </div>
                 ) : (
                     <div className="mx-auto w-full max-w-3xl">
                         <div className="text-center">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-description">
-                                Counting down to
-                            </p>
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-description">{featureText("countingDownTo")}</p>
 
                             <div className="mt-8 grid grid-cols-4 gap-2 sm:gap-5">
                                 {timeItems.map((item) => (
@@ -343,9 +326,7 @@ export function CountdownCard({
             {/* Bottom meta */}
             <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-white/10 px-5 py-4 sm:px-8 sm:py-5">
                 <div className="min-w-0">
-                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-description">
-                        Together
-                    </p>
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-description">{featureText("together")}</p>
 
                     <p className="mt-1 truncate text-[10px] text-description sm:text-[11px]">
                         {nameA}{" "}

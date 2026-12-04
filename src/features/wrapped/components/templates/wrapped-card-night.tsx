@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { forwardRef } from "react";
 import Image from "next/image";
 
 import {
   getTotalDaysLdr,
-  moodLabel,
   formatRupiah,
 } from "../../utils";
 
@@ -70,6 +70,9 @@ export const WrappedCardNight = forwardRef<
     },
     ref
   ) => {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
     const totalDays = getTotalDaysLdr(startedAt);
 
     const topMood = moodSummary[0] ?? null;
@@ -135,9 +138,7 @@ export const WrappedCardNight = forwardRef<
 
             {/* HERO */}
             <section className="mt-[36px]">
-              <p className="text-[7px] font-semibold uppercase tracking-[0.24em] text-[#9aa7d0]">
-                Somewhere between here and there
-              </p>
+              <p className="text-[7px] font-semibold uppercase tracking-[0.24em] text-[#9aa7d0]">{featureText("somewhereBetweenHereAndThere")}</p>
 
               <h1 className="mt-4 max-w-full break-words text-[46px] font-medium leading-[0.84] tracking-[-0.09em] text-white capitalize">
                 {relationshipName}
@@ -146,9 +147,7 @@ export const WrappedCardNight = forwardRef<
               <div className="mt-5 flex items-center gap-3">
                 <div className="h-px w-9 bg-gradient-to-r from-[#8195ff] to-[#b982ff]" />
 
-                <p className="text-[7px] uppercase tracking-[0.2em] text-white/35">
-                  two places · one story
-                </p>
+                <p className="text-[7px] uppercase tracking-[0.2em] text-white/35">{featureText("twoPlacesOneStory")}</p>
               </div>
             </section>
 
@@ -159,18 +158,14 @@ export const WrappedCardNight = forwardRef<
 
                 <div className="relative flex items-end justify-between">
                   <div>
-                    <p className="text-[6px] font-semibold uppercase tracking-[0.24em] text-white/35">
-                      Days you stayed close
-                    </p>
+                    <p className="text-[6px] font-semibold uppercase tracking-[0.24em] text-white/35">{featureText("daysYouStayedClose")}</p>
 
                     <div className="mt-3 flex items-baseline gap-2">
                       <span className="text-[72px] font-light leading-[0.72] tracking-[-0.11em]">
                         {totalDays}
                       </span>
 
-                      <span className="text-[8px] uppercase tracking-[0.18em] text-white/35">
-                        days
-                      </span>
+                      <span className="text-[8px] uppercase tracking-[0.18em] text-white/35">{featureText("days")}</span>
                     </div>
                   </div>
 
@@ -183,12 +178,10 @@ export const WrappedCardNight = forwardRef<
                       />
 
                       <div>
-                        <p className="text-[6px] uppercase tracking-[0.16em] text-white/35">
-                          Shared time
-                        </p>
+                        <p className="text-[6px] uppercase tracking-[0.16em] text-white/35">{featureText("sharedTime")}</p>
 
                         <p className="mt-1.5 text-[14px] font-medium tracking-[-0.05em]">
-                          {formatHours(screenTimeSummary.totalSeconds)}
+                          {formatHours(screenTimeSummary.totalSeconds, uiLocale)}
                         </p>
                       </div>
                     </div>
@@ -202,17 +195,14 @@ export const WrappedCardNight = forwardRef<
               <section className="mt-[20px]">
                 <div className="flex items-center justify-between rounded-[1.6rem] border border-white/10 bg-white/[0.035] px-5 py-4 backdrop-blur-xl">
                   <div>
-                    <p className="text-[6px] font-semibold uppercase tracking-[0.22em] text-[#9aa7d0]">
-                      Most felt
-                    </p>
+                    <p className="text-[6px] font-semibold uppercase tracking-[0.22em] text-[#9aa7d0]">{featureText("mostFelt")}</p>
 
                     <p className="mt-2 text-[20px] font-medium tracking-[-0.06em]">
-                      {moodLabel[topMood.mood]}
+                      {(({ happy: featureText("moodHappy"), neutral: featureText("moodNeutral"), sad: featureText("moodSad"), tired: featureText("moodTired"), stressed: featureText("moodStressed") } as Record<string, string>)[topMood.mood] ?? featureText("moodUnknown"))}
                     </p>
 
                     <p className="mt-1.5 text-[7px] text-white/35">
-                      {topMood.count} of {totalCheckins} check-ins
-                    </p>
+                      {topMood.count}{" "}{featureText("of")}{" "}{totalCheckins}{" "}{featureText("checkIns")}</p>
                   </div>
 
                   <div className="relative flex size-[70px] items-center justify-center">
@@ -220,7 +210,7 @@ export const WrappedCardNight = forwardRef<
 
                     <Image
                       src={moodImage}
-                      alt={moodLabel[topMood.mood]}
+                      alt={(({ happy: featureText("moodHappy"), neutral: featureText("moodNeutral"), sad: featureText("moodSad"), tired: featureText("moodTired"), stressed: featureText("moodStressed") } as Record<string, string>)[topMood.mood] ?? featureText("moodUnknown"))}
                       width={66}
                       height={66}
                       className="relative size-[64px] object-contain"
@@ -234,42 +224,32 @@ export const WrappedCardNight = forwardRef<
             {showMeetup && meetupSummary.totalMeetups > 0 && (
               <section className="mt-[20px]">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-[6px] font-semibold uppercase tracking-[0.22em] text-white/35">
-                    Places between you
-                  </p>
+                  <p className="text-[6px] font-semibold uppercase tracking-[0.22em] text-white/35">{featureText("placesBetweenYou")}</p>
 
                   <div className="h-px w-12 bg-white/10" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-[1.4rem] border border-white/10 bg-white/[0.035] px-4 py-3.5">
-                    <p className="text-[6px] uppercase tracking-[0.16em] text-white/35">
-                      Visits
-                    </p>
+                    <p className="text-[6px] uppercase tracking-[0.16em] text-white/35">{featureText("visits2")}</p>
 
                     <p className="mt-2 text-[25px] font-light leading-none tracking-[-0.08em]">
                       {meetupSummary.totalMeetups}
                     </p>
 
-                    <p className="mt-1 text-[6px] text-white/30">
-                      times together
-                    </p>
+                    <p className="mt-1 text-[6px] text-white/30">{featureText("timesTogether")}</p>
                   </div>
 
                   <div className="rounded-[1.4rem] border border-white/10 bg-white/[0.035] px-4 py-3.5">
-                    <p className="text-[6px] uppercase tracking-[0.16em] text-white/35">
-                      Distance
-                    </p>
+                    <p className="text-[6px] uppercase tracking-[0.16em] text-white/35">{featureText("distance")}</p>
 
                     <p className="mt-2 text-[25px] font-light leading-none tracking-[-0.08em]">
                       {Math.round(
                         meetupSummary.totalDistanceKm
-                      ).toLocaleString("id-ID")}
+                      ).toLocaleString(uiLocale)}
                     </p>
 
-                    <p className="mt-1 text-[6px] text-white/30">
-                      kilometers crossed
-                    </p>
+                    <p className="mt-1 text-[6px] text-white/30">{featureText("kilometersCrossed")}</p>
                   </div>
                 </div>
               </section>
@@ -280,20 +260,15 @@ export const WrappedCardNight = forwardRef<
               <section className="mt-[20px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.025] px-5 py-4 backdrop-blur-xl">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-[6px] font-semibold uppercase tracking-[0.2em] text-white/35">
-                      Things you&apos;re building
-                    </p>
+                    <p className="text-[6px] font-semibold uppercase tracking-[0.2em] text-white/35">{featureText("thingsYouReBuilding")}</p>
 
                     <p className="mt-2 text-[22px] font-medium tracking-[-0.07em]">
-                      {formatRupiah(
-                        goalsSummary.totalSavedAllGoals
-                      )}
+                      {formatRupiah(goalsSummary.totalSavedAllGoals, uiLocale)}
                     </p>
                   </div>
 
                   <span className="rounded-full border border-white/10 px-2.5 py-1 text-[6px] uppercase tracking-[0.14em] text-white/40">
-                    {goalsSummary.totalGoalsCount} goals
-                  </span>
+                    {goalsSummary.totalGoalsCount}{" "}{featureText("goals")}</span>
                 </div>
 
                 <div className="mt-4 space-y-2">
@@ -313,7 +288,7 @@ export const WrappedCardNight = forwardRef<
                       </div>
 
                       <span className="ml-3 shrink-0 text-[7px] text-white/40">
-                        {formatRupiah(goal.totalSaved)}
+                        {formatRupiah(goal.totalSaved, uiLocale)}
                       </span>
                     </div>
                   ))}
@@ -333,11 +308,7 @@ export const WrappedCardNight = forwardRef<
                 <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/10" />
               </div>
 
-              <p className="mt-4 text-center text-[9px] font-medium leading-[1.55] text-white/50">
-                The night made the distance visible.
-                <br />
-                Love made it feel smaller.
-              </p>
+              <p className="mt-4 text-center text-[9px] font-medium leading-[1.55] text-white/50">{featureText("theNightMadeTheDistanceVisible")}<br />{featureText("loveMadeItFeelSmaller")}</p>
             </section>
           </div>
         </div>

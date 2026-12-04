@@ -24,10 +24,17 @@ export function getReachedMilestones(totalDays: number): MilestoneType[] {
   return milestones;
 }
 
-export function getCurrentMilestoneLabel(totalDays: number): string {
+export function getCurrentMilestoneLabel(totalDays: number, locale = "id"): string {
   const years = Math.floor(totalDays / 365);
   const remainingDaysAfterYears = totalDays % 365;
   const months = Math.floor(remainingDaysAfterYears / 30);
+
+  if (locale === "en") {
+    const unit = (n: number, name: string) => `${n.toLocaleString(locale)} ${name}${n === 1 ? "" : "s"}`;
+    if (years >= 1) return [unit(years, "year"), ...(months ? [unit(months, "month")] : [])].join(" ");
+    if (totalDays >= 182) return unit(Math.floor(totalDays / 30), "month");
+    return unit(totalDays >= 100 ? 100 : totalDays, "day");
+  }
 
   if (years >= 1) {
     if (months === 0) {
@@ -102,8 +109,8 @@ export function summarizeGoalsForWrapped(
   };
 }
 
-export function formatRupiah(amount: number): string {
-  return new Intl.NumberFormat("id-ID", {
+export function formatRupiah(amount: number, locale = "id-ID"): string {
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0,

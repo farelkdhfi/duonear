@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Sparkles } from "lucide-react";
 
 import { useMyRelationshipDetails } from "@/features/relationship/queries";
@@ -7,6 +8,8 @@ import { WrappedGenerator } from "@/features/wrapped/components/wrapped-generato
 import HeaderWithoutShell from "@/components/layout/header-without-shell";
 
 export default function WrappedPage() {
+  const featureText = useTranslations("featureUi");
+
   const { data: relationshipDetails, isLoading } =
     useMyRelationshipDetails();
 
@@ -26,9 +29,7 @@ export default function WrappedPage() {
             />
           </div>
 
-          <p className="mt-3 text-[12px] text-neutral-400">
-            Preparing your wrapped...
-          </p>
+          <p className="mt-3 text-[12px] text-neutral-400">{featureText("preparingYourWrapped")}</p>
         </div>
       </div>
     );
@@ -50,13 +51,9 @@ export default function WrappedPage() {
             />
           </div>
 
-          <h2 className="mt-4 text-base font-semibold tracking-[-0.03em] text-neutral-800">
-            Connect with your partner
-          </h2>
+          <h2 className="mt-4 text-base font-semibold tracking-[-0.03em] text-neutral-800">{featureText("connectWithYourPartner")}</h2>
 
-          <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-5 text-neutral-400">
-            Connect your relationship first to create your shared wrapped.
-          </p>
+          <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-5 text-neutral-400">{featureText("connectYourRelationshipFirstToCreateYourSharedWrapped")}</p>
         </div>
       </div>
     );
@@ -80,13 +77,9 @@ export default function WrappedPage() {
             />
           </div>
 
-          <h2 className="mt-4 text-base font-semibold tracking-[-0.03em] text-neutral-800">
-            Start your story
-          </h2>
+          <h2 className="mt-4 text-base font-semibold tracking-[-0.03em] text-neutral-800">{featureText("startYourStory")}</h2>
 
-          <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-5 text-neutral-400">
-            Set your relationship start date first to create your wrapped.
-          </p>
+          <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-5 text-neutral-400">{featureText("setYourRelationshipStartDateFirstToCreateYourWrapped")}</p>
         </div>
       </div>
     );
@@ -98,7 +91,7 @@ export default function WrappedPage() {
 
       <div className="pointer-events-none absolute -right-40 bottom-20 size-96 rounded-full bg-blue-200/15 blur-[140px]" />
 
-      <HeaderWithoutShell title="Wrapped" text="Share the moment!" />
+      <HeaderWithoutShell title="Wrapped" text={featureText("shareTheMoment")} />
 
       <div className="relative mt-6 sm:mt-8">
         <WrappedGenerator

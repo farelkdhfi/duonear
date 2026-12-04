@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { Loader2 } from 'lucide-react'
 import { useChooseDrawWord, useDrawChoices } from '../queries'
 import { Sparkle } from './ornaments'
@@ -12,6 +13,8 @@ const LABEL: Record<DrawDifficulty, { text: string; cls: string }> = {
 }
 
 export default function WordPicker({ roundId }: { roundId: string }) {
+  const featureText = useTranslations("featureUi");
+
   const { data: choices, isLoading } = useDrawChoices(roundId, true)
   const choose = useChooseDrawWord()
 
@@ -29,9 +32,9 @@ export default function WordPicker({ roundId }: { roundId: string }) {
       <Sparkle className="absolute -left-1 top-0 size-3 animate-twinkle text-pink-300/70 motion-reduce:animate-none" />
       <Sparkle className="absolute -right-1 top-6 size-4 animate-twinkle text-blue-300/70 motion-reduce:animate-none" style={{ animationDelay: '1s' }} />
 
-      <p className="relative text-[10px] font-semibold uppercase tracking-[0.18em] text-description">Giliranmu menggambar</p>
-      <h2 className="relative mt-2 text-2xl font-semibold tracking-[-0.03em] text-secondary">Pilih satu kata</h2>
-      <p className="relative mx-auto mt-2 max-w-xs text-xs leading-5 text-description">Pasanganmu tidak bisa melihat pilihan ini. Waktu 60 detik mulai setelah kamu memilih.</p>
+      <p className="relative text-[10px] font-semibold uppercase tracking-[0.18em] text-description">{featureText("yourTurnToDraw")}</p>
+      <h2 className="relative mt-2 text-2xl font-semibold tracking-[-0.03em] text-secondary">{featureText("chooseAWord")}</h2>
+      <p className="relative mx-auto mt-2 max-w-xs text-xs leading-5 text-description">{featureText("yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose")}</p>
 
       <div className="relative mt-7 grid gap-3">
         {choices.map((c, i) => (
@@ -49,7 +52,7 @@ export default function WordPicker({ roundId }: { roundId: string }) {
         ))}
       </div>
 
-      {choose.isError && <p className="relative mt-3 text-xs text-rose-500">Gagal memilih kata. Coba lagi.</p>}
+      {choose.isError && <p className="relative mt-3 text-xs text-rose-500">{featureText("failedToChooseAWordTryAgain")}</p>}
     </div>
   )
 }

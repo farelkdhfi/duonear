@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations, useLocale } from "next-intl";
 import { useState } from 'react'
 import { Award } from 'lucide-react'
 import ChemistryIcon from './chemistry-icon'
@@ -9,6 +10,9 @@ import { Sparkle } from './ornaments'
 import { useDrawChemistry } from '../queries'
 
 export default function ChemistryPanel({ names }: { names: [string, string] }) {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
   const { data: chem } = useDrawChemistry()
   const [open, setOpen] = useState(false)
 
@@ -27,12 +31,12 @@ export default function ChemistryPanel({ names }: { names: [string, string] }) {
           </div>
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-description">Total Chemistry</p>
-            <p className="text-3xl font-semibold tracking-[-0.05em] text-secondary">{chem.total_points.toLocaleString('id-ID')}</p>
+            <p className="text-3xl font-semibold tracking-[-0.05em] text-secondary">{chem.total_points.toLocaleString(uiLocale)}</p>
           </div>
         </div>
 
         <div className="relative mt-5 flex items-center justify-between rounded-2xl border border-white/[0.06] bg-subprimary px-4 py-3">
-          <p className="text-xs text-description">Tebakan benar</p>
+          <p className="text-xs text-description">{featureText("correctGuesses")}</p>
           <p className="text-sm font-semibold text-secondary">{chem.correct_count}</p>
         </div>
 
@@ -41,12 +45,10 @@ export default function ChemistryPanel({ names }: { names: [string, string] }) {
           onClick={() => setOpen(true)}
           className="relative mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-subprimary text-sm font-medium text-secondary transition hover:bg-subprimary/80"
         >
-          <Award size={14} />
-          Lihat kartu pencapaian
-        </button>
+          <Award size={14} />{featureText("viewAchievementCard")}</button>
       </div>
 
-      <Modal open={open} onClose={() => setOpen(false)} label="Kartu pencapaian">
+      <Modal open={open} onClose={() => setOpen(false)} label={featureText("achievementCard")}>
         <div className="p-6">
           <ChemistryShareView names={names} />
         </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Award, Loader2 } from 'lucide-react'
 import Modal from './modal'
@@ -23,6 +24,9 @@ interface Props {
 }
 
 export default function ResultModal({ open, onClose, winnerName, answer, names, nextLabel, allSolved, isNextPending, isEndPending, onNext, onEnd }: Props) {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
   const { data: chem, refetch } = useDrawChemistry()
   const [showCard, setShowCard] = useState(false)
 
@@ -33,13 +37,11 @@ export default function ResultModal({ open, onClose, winnerName, answer, names, 
   }, [open, refetch])
 
   return (
-    <Modal open={open} onClose={onClose} label="Tebakan berhasil" decoration={showCard ? null : <BurstSparkles />}>
+    <Modal open={open} onClose={onClose} label={featureText("correctGuess")} decoration={showCard ? null : <BurstSparkles />}>
       {showCard ? (
         <div className="p-6 pt-5">
           <button type="button" onClick={() => setShowCard(false)} className="mb-4 flex items-center gap-1 text-xs font-medium text-description hover:text-secondary">
-            <ArrowLeft size={14} />
-            Kembali
-          </button>
+            <ArrowLeft size={14} />{featureText("back")}</button>
           <ChemistryShareView names={names} />
         </div>
       ) : (
@@ -52,25 +54,24 @@ export default function ResultModal({ open, onClose, winnerName, answer, names, 
             <ChemistryIcon size={72} />
           </div>
 
-          <p className="relative mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-description">Berhasil menebak</p>
-          <h2 className="relative mt-1 text-xl font-semibold tracking-[-0.03em] text-secondary">{winnerName} benar!</h2>
-          <p className="relative mt-1 text-sm text-description">
-            Jawabannya <span className="font-semibold capitalize text-secondary">{answer}</span>
+          <p className="relative mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-description">{featureText("correctGuess2")}</p>
+          <h2 className="relative mt-1 text-xl font-semibold tracking-[-0.03em] text-secondary">{winnerName}{" "}{featureText("gotItRight")}</h2>
+          <p className="relative mt-1 text-sm text-description">{featureText("theAnswerIs")}{" "}<span className="font-semibold capitalize text-secondary">{answer}</span>
           </p>
 
           <div className="relative mt-5 grid grid-cols-2 gap-2">
             <div className="rounded-2xl border border-white/[0.06] bg-subprimary px-3 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">Poin</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">{featureText("points")}</p>
               <p className="mt-1 text-xl font-semibold tracking-[-0.03em] text-emerald-400">+20</p>
             </div>
             <div className="rounded-2xl border border-white/[0.06] bg-subprimary px-3 py-3">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">Total Chemistry</p>
-              <p className="mt-1 text-xl font-semibold tracking-[-0.03em] text-secondary">{chem ? chem.total_points.toLocaleString('id-ID') : '—'}</p>
+              <p className="mt-1 text-xl font-semibold tracking-[-0.03em] text-secondary">{chem ? chem.total_points.toLocaleString(uiLocale) : '—'}</p>
             </div>
           </div>
 
           {allSolved ? (
-            <div className="relative mt-5 rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">🎉 Semua kata sudah kalian selesaikan! Tunggu kata baru ya.</div>
+            <div className="relative mt-5 rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">{featureText("youHaveSolvedAllTheWordsStayTunedForNewOnes")}</div>
           ) : (
             <button
               type="button"
@@ -88,21 +89,15 @@ export default function ResultModal({ open, onClose, winnerName, answer, names, 
               onClick={() => setShowCard(true)}
               className="flex h-11 items-center justify-center gap-2 rounded-full border border-white/[0.08] bg-subprimary text-xs font-medium text-secondary transition hover:bg-subprimary/80"
             >
-              <Award size={14} />
-              Kartu pencapaian
-            </button>
+              <Award size={14} />{featureText("achievementCard")}</button>
             <button
               type="button"
               onClick={onClose}
               className="flex h-11 items-center justify-center rounded-full border border-white/[0.08] bg-subprimary text-xs font-medium text-secondary transition hover:bg-subprimary/80"
-            >
-              Lihat gambar
-            </button>
+            >{featureText("viewDrawing")}</button>
           </div>
 
-          <button type="button" onClick={onEnd} disabled={isEndPending} className="relative mt-4 text-xs font-medium text-description hover:text-secondary">
-            Selesai bermain
-          </button>
+          <button type="button" onClick={onEnd} disabled={isEndPending} className="relative mt-4 text-xs font-medium text-description hover:text-secondary">{featureText("endGame")}</button>
         </div>
       )}
     </Modal>

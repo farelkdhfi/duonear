@@ -2,6 +2,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -21,6 +22,8 @@ export function IconCustomizerSection({
   totalSeconds,
   theme,
 }: IconCustomizerSectionProps) {
+  const featureText = useTranslations("featureUi");
+
   const [open, setOpen] = useState(false);
 
   const { style } = useIconStyle();
@@ -45,9 +48,7 @@ export function IconCustomizerSection({
         />
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-secondary">
-            Screen time icon
-          </p>
+          <p className="text-xs font-medium text-secondary">{featureText("screenTimeIcon")}</p>
 
           <p className="mt-0.5 truncate text-[9px] text-secondary/50">
             Tier {tier.level} · {tier.name}

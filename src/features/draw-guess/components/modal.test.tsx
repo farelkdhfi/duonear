@@ -1,6 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render as rtlRender, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import Modal from './modal'
+import type { ReactNode } from 'react'
+import { TestLocale } from '@/tests/helpers/locale'
+function render(ui: ReactNode, locale: 'id' | 'en' = 'id') { return rtlRender(<TestLocale locale={locale}>{ui}</TestLocale>) }
 describe('Draw modal', () => {
   it('does not render while closed', () => {
     render(<Modal open={false} label="Game" onClose={vi.fn()}>Content</Modal>)
@@ -24,6 +27,10 @@ describe('Draw modal', () => {
     render(<Modal open label="Game" onClose={onClose}>Content</Modal>)
     fireEvent.click(screen.getAllByRole('button', { name: 'Tutup' })[index])
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+  it('localizes both dismiss buttons in English', () => {
+    render(<Modal open label="Game" onClose={vi.fn()}>Content</Modal>, 'en')
+    expect(screen.getAllByRole('button', { name: 'Close' })).toHaveLength(2)
   })
   it('restores scroll and removes the Escape listener on unmount', () => {
     const onClose = vi.fn()

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Heart } from 'lucide-react'
 
 interface RelationshipSummaryProps {
@@ -11,6 +12,8 @@ export default function RelationshipSummary({
   partnerName,
   daysTogether,
 }: RelationshipSummaryProps) {
+  const featureText = useTranslations("featureUi");
+
   return (
     <div className="rounded-3xl border bg-background p-6">
       <div className="flex items-center justify-center gap-5">
@@ -42,11 +45,9 @@ export default function RelationshipSummary({
         </div>
       </div>
 
-      <p className="mt-5 text-center text-xs text-muted-foreground">
-        Together for{' '}
+      <p className="mt-5 text-center text-xs text-muted-foreground">{featureText("togetherFor")}{' '}
         <span className="font-medium text-foreground">
-          {daysTogether} days
-        </span>{' '}
+          {daysTogether}{" "}{featureText("days")}</span>{' '}
         ❤️
       </p>
     </div>

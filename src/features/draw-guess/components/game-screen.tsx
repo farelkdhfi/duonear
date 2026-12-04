@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { useState } from 'react'
 import { Check, Eye, Loader2, Pencil, X } from 'lucide-react'
 import DrawCanvas from './draw-canvas'
@@ -47,6 +48,8 @@ function TimerRing({ seconds, percent, danger }: { seconds: number; percent: num
 }
 
 export default function GameScreen({ round, myId, names, nameOf }: Props) {
+  const featureText = useTranslations("featureUi");
+
   const expire = useExpireDrawRound()
   const next = useNextDrawRound()
   const end = useEndDrawSession()
@@ -63,10 +66,10 @@ export default function GameScreen({ round, myId, names, nameOf }: Props) {
     onExpire: () => expire.mutate(round.round_id),
   })
 
-  const drawerName = round.is_drawer ? 'Kamu' : nameOf(round.drawer_id)
+  const drawerName = round.is_drawer ? featureText("you") : nameOf(round.drawer_id)
   const allSolved = !!next.error?.message.includes('ALL_WORDS_SOLVED')
-  const winnerName = round.guessed_by === myId ? 'Kamu' : nameOf(round.guessed_by ?? '')
-  const nextLabel = `Ronde berikutnya (${round.is_drawer ? nameOf('') || 'pasanganmu' : 'kamu'} menggambar)`
+  const winnerName = round.guessed_by === myId ? featureText("you") : nameOf(round.guessed_by ?? '')
+  const nextLabel = featureText("nextRound", { name: round.is_drawer ? nameOf('') || featureText("yourPartner") : featureText("youLower") })
 
   /* ---------- memilih kata ---------- */
   if (round.status === 'choosing') {
@@ -78,7 +81,7 @@ export default function GameScreen({ round, myId, names, nameOf }: Props) {
           <OrbitRing className="absolute inset-0 size-full animate-orbit text-pink-300/40 motion-reduce:animate-none" />
           <Loader2 className="animate-spin text-description" />
         </div>
-        <p className="mt-4 text-sm text-description">{drawerName} sedang memilih kata...</p>
+        <p className="mt-4 text-sm text-description">{drawerName}{" "}{featureText("isChoosingAWord")}</p>
       </div>
     )
   }
@@ -96,11 +99,11 @@ export default function GameScreen({ round, myId, names, nameOf }: Props) {
               {round.is_drawer ? <Pencil size={18} /> : <Eye size={18} />}
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">Ronde {round.round_number}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">{featureText("round")}{" "}{round.round_number}</p>
               {isDrawing && round.is_drawer && round.secret_word ? (
-                <p className="mt-0.5 truncate text-lg font-semibold capitalize tracking-[-0.03em] text-secondary">Gambar: {round.secret_word}</p>
+                <p className="mt-0.5 truncate text-lg font-semibold capitalize tracking-[-0.03em] text-secondary">{featureText("draw")}{" "}{round.secret_word}</p>
               ) : (
-                <p className="mt-0.5 truncate text-sm font-medium text-secondary">{round.is_drawer ? 'Kamu menggambar' : `${drawerName} sedang menggambar`}</p>
+                <p className="mt-0.5 truncate text-sm font-medium text-secondary">{round.is_drawer ? featureText("youAreDrawing") : featureText("isDrawing", { name: drawerName })}</p>
               )}
             </div>
           </div>
@@ -109,7 +112,7 @@ export default function GameScreen({ round, myId, names, nameOf }: Props) {
 
           {isFinished && (
             <span className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${isGuessed ? 'bg-emerald-500/10 text-emerald-400' : 'bg-subprimary text-description'}`}>
-              {isGuessed ? 'Selesai' : 'Waktu habis'}
+              {isGuessed ? featureText("finished") : featureText("timeIsUp")}
             </span>
           )}
         </div>
@@ -130,15 +133,14 @@ export default function GameScreen({ round, myId, names, nameOf }: Props) {
             </div>
 
             <p className="mt-3 text-base font-semibold tracking-[-0.03em] text-secondary">
-              {isGuessed ? `${winnerName} berhasil menebak! +20 Chemistry` : 'Waktu habis'}
+              {isGuessed ? featureText("winnerGuess", { name: winnerName }) : featureText("timeIsUp")}
             </p>
 
-            <p className="mt-1 text-sm text-description">
-              Jawabannya: <span className="font-semibold capitalize text-secondary">{round.secret_word}</span>
+            <p className="mt-1 text-sm text-description">{featureText("theAnswer")}{" "}<span className="font-semibold capitalize text-secondary">{round.secret_word}</span>
             </p>
 
             {allSolved ? (
-              <div className="mt-5 rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">🎉 Semua kata sudah kalian selesaikan! Tunggu kata baru ya.</div>
+              <div className="mt-5 rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">{featureText("youHaveSolvedAllTheWordsStayTunedForNewOnes")}</div>
             ) : (
               <button
                 type="button"
@@ -150,9 +152,7 @@ export default function GameScreen({ round, myId, names, nameOf }: Props) {
               </button>
             )}
 
-            <button type="button" onClick={() => end.mutate()} disabled={end.isPending} className="mt-3 text-xs font-medium text-description hover:text-secondary">
-              Selesai bermain
-            </button>
+            <button type="button" onClick={() => end.mutate()} disabled={end.isPending} className="mt-3 text-xs font-medium text-description hover:text-secondary">{featureText("endGame")}</button>
           </div>
         )}
       </aside>

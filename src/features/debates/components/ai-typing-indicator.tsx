@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 'use client'
 
 interface AiTypingIndicatorProps {
@@ -7,6 +8,8 @@ interface AiTypingIndicatorProps {
 export default function AiTypingIndicator({
   isFinalVerdict = false,
 }: AiTypingIndicatorProps) {
+  const featureText = useTranslations("featureUi");
+
   return (
     <div className="px-4 py-3 sm:px-6 sm:py-4">
       <div
@@ -87,8 +90,8 @@ export default function AiTypingIndicator({
           `}
         >
           {isFinalVerdict
-            ? 'Preparing final verdict'
-            : 'AI is analyzing'}
+            ? featureText("preparingFinalVerdict")
+            : featureText("aiIsAnalyzing")}
         </p>
       </div>
     </div>

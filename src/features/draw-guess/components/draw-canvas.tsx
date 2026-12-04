@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Eraser } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
@@ -17,6 +18,8 @@ interface DrawCanvasProps {
 }
 
 export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProps) {
+  const featureText = useTranslations("featureUi");
+
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const channelRef = useRef<ReturnType<ReturnType<typeof createClient>['channel']> | null>(null)
@@ -273,9 +276,7 @@ export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProp
               onClick={handleClear}
               className="flex h-8 items-center gap-1 rounded-full border border-white/[0.08] bg-subprimary px-3 text-[11px] font-medium text-description hover:bg-subprimary/80"
             >
-              <Eraser size={12} />
-              Hapus
-            </button>
+              <Eraser size={12} />{featureText("delete")}</button>
           </div>
         </div>
       )}

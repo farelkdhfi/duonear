@@ -2,6 +2,7 @@
 
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, Palette } from "lucide-react";
@@ -19,13 +20,6 @@ interface IconCustomizerProps {
   theme: IconTheme;
 }
 
-const THEME_LABELS: Record<IconTheme, string> = {
-  flame: "Api",
-  heart: "Hati",
-  star: "Bintang",
-  moon: "Bulan",
-};
-
 const COLOR_PRESETS = [
   "#f97316",
   "#ef4444",
@@ -38,6 +32,10 @@ const COLOR_PRESETS = [
 ];
 
 export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
+  const THEME_LABELS: Record<IconTheme, string> = { flame: featureText("flame"), heart: featureText("heart"), star: featureText("star"), moon: featureText("moon") };
   const queryClient = useQueryClient();
 
   const { currentTier, nextTier, hoursUntilNextTier } =
@@ -103,19 +101,15 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
 
           <p className="mt-1 text-center text-xs leading-4 text-description">
             {nextTier && hoursUntilNextTier !== null
-              ? `${hoursUntilNextTier.toLocaleString("id-ID", {
-                  maximumFractionDigits: 1,
-                })} jam lagi menuju ${nextTier.name}. Ikon makin besar seiring tier naik.`
-              : "Tier tertinggi sudah tercapai."}
+              ? featureText("hoursUntilTier", { hours: hoursUntilNextTier.toLocaleString(uiLocale, { maximumFractionDigits: 1 }), tier: nextTier.name })
+              : featureText("youHaveReachedTheHighestTier")}
           </p>
         </div>
       </section>
 
       {/* Theme */}
       <section>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">
-          Bentuk
-        </p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-secondary">{featureText("shape")}</p>
 
         <div className="mt-3 grid grid-cols-4 gap-2">
           {ICON_THEMES.map((item) => {
@@ -150,18 +144,13 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
         </div>
 
         {saveFailed && (
-          <p className="mt-2 text-[10px] font-medium text-rose-300">
-            Bentuk belum tersimpan di akun. Tampilan di perangkat ini tetap
-            berubah.
-          </p>
+          <p className="mt-2 text-[10px] font-medium text-rose-300">{featureText("theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice")}</p>
         )}
       </section>
 
       {/* Color */}
       <section>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-300">
-          Warna
-        </p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-300">{featureText("color")}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button
@@ -177,9 +166,7 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
             <span
               className="size-2.5 rounded-full"
               style={{ backgroundColor: THEME_COLORS[activeTheme] }}
-            />
-            Default
-          </button>
+            />{featureText("default")}</button>
 
           {COLOR_PRESETS.map((preset) => {
             const selected = style.color?.toLowerCase() === preset;
@@ -205,7 +192,7 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
 
           <label
             className="relative flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-black/[0.08] bg-white text-neutral-500 transition hover:bg-neutral-50"
-            title="Warna custom"
+            title={featureText("customColor")}
           >
             <Palette size={14} />
 
@@ -213,7 +200,7 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
               type="color"
               value={style.color ?? THEME_COLORS[activeTheme]}
               onChange={(event) => setColor(event.target.value)}
-              aria-label="Pilih warna custom"
+              aria-label={featureText("chooseACustomColor")}
               className="absolute inset-0 size-full cursor-pointer opacity-0"
             />
           </label>
@@ -223,18 +210,16 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
       {/* Animation */}
       <section className="flex items-center justify-between gap-4 rounded-2xl border border-black/[0.05] bg-primary px-3.5 py-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-secondary">Animasi</p>
+          <p className="text-xs font-medium text-secondary">{featureText("animation")}</p>
 
-          <p className="mt-0.5 truncate text-[9px] text-secondary/60">
-            Cahaya berdenyut dan kilauan berkelip
-          </p>
+          <p className="mt-0.5 truncate text-[9px] text-secondary/60">{featureText("pulsingGlowAndTwinklingSparkles")}</p>
         </div>
 
         <button
           type="button"
           role="switch"
           aria-checked={style.animated}
-          aria-label="Animasi ikon"
+          aria-label={featureText("iconAnimation")}
           onClick={() => setAnimated(!style.animated)}
           className={`relative flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ${
             style.animated ? "bg-subprimary" : "bg-neutral-500"
@@ -248,10 +233,7 @@ export function IconCustomizer({ totalSeconds, theme }: IconCustomizerProps) {
         </button>
       </section>
 
-      <p className="text-center text-[10px] leading-4 text-neutral-400">
-        Tier naik otomatis sesuai waktu bersama. Bentuk, warna, dan animasi
-        tersimpan di perangkat ini.
-      </p>
+      <p className="text-center text-[10px] leading-4 text-neutral-400">{featureText("yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice")}</p>
     </div>
   );
 }

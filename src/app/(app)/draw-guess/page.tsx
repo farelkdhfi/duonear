@@ -1,6 +1,7 @@
 // app/(app)/(shell)/draw-guess/page.tsx  (sesuaikan dengan struktur foldermu)
 'use client'
 
+import { useTranslations } from "next-intl";
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Loader2, Sparkles, X } from 'lucide-react'
@@ -14,6 +15,8 @@ import ChemistryPanel from '@/features/draw-guess/components/chemistry-panel'
 import { PageOrnaments } from '@/features/draw-guess/components/ornaments'
 
 export default function DrawGuessPage() {
+  const featureText = useTranslations("featureUi");
+
   const { data: details, isLoading: loadingRel } = useMyRelationshipDetails()
   const { data: profile, isLoading: loadingProfile } = useGetMyProfile()
 
@@ -35,13 +38,13 @@ export default function DrawGuessPage() {
       </div>
     )
   } else if (!details || !profile) {
-    content = <p className="py-16 text-center text-sm text-description">Kamu belum terhubung dengan pasangan.</p>
+    content = <p className="py-16 text-center text-sm text-description">{featureText("youAreNotConnectedWithAPartnerYet")}</p>
   } else {
     const members = details.members ?? []
     const nameOf = (id: string) =>
-      members.find((m: { user_id: string }) => m.user_id === id)?.display_name ?? 'Pasanganmu'
-    const myName = members.find((m: { user_id: string }) => m.user_id === profile.id)?.display_name ?? 'Kamu'
-    const partnerName = members.find((m: { user_id: string }) => m.user_id !== profile.id)?.display_name ?? 'Pasangan'
+      members.find((m: { user_id: string }) => m.user_id === id)?.display_name ?? featureText("yourPartnerCapital")
+    const myName = members.find((m: { user_id: string }) => m.user_id === profile.id)?.display_name ?? featureText("you")
+    const partnerName = members.find((m: { user_id: string }) => m.user_id !== profile.id)?.display_name ?? featureText("partner")
 
     content = round ? (
       <GameScreen round={round} myId={profile.id} names={[myName, partnerName]} nameOf={nameOf} />
@@ -65,13 +68,13 @@ export default function DrawGuessPage() {
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-lg font-semibold tracking-[-0.03em] text-secondary">Draw &amp; Guess</h1>
-              <p className="truncate text-xs text-description">Gambar, tebak, tambah chemistry</p>
+              <p className="truncate text-xs text-description">{featureText("drawGuessAndGrowYourChemistry")}</p>
             </div>
           </div>
 
           <Link
             href="/dashboard"
-            aria-label="Kembali ke dashboard"
+            aria-label={featureText("backToDashboard")}
             className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-subprimary text-description transition duration-300 hover:rotate-90 hover:text-secondary"
           >
             <X size={18} />

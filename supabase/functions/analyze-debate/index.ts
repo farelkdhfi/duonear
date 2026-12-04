@@ -321,6 +321,7 @@ Deno.serve(async (req) => {
       debateId,
       mode,
       provider,
+      locale,
     } = await req.json()
 
     if (!debateId) {
@@ -425,7 +426,7 @@ Deno.serve(async (req) => {
       })
       .join('\n')
 
-    const systemPrompt = isFinalVerdict
+    const baseSystemPrompt = isFinalVerdict
       ? buildFinalVerdictPrompt(
         participantNames,
         persona,
@@ -434,6 +435,14 @@ Deno.serve(async (req) => {
         participantNames,
         persona,
       )
+
+    // Older clients without a locale continue to follow the transcript language.
+    const languageOverride = locale === 'en'
+      ? 'Write every user-facing JSON value in English, regardless of the transcript language. Keep JSON keys unchanged.'
+      : locale === 'id'
+        ? 'Tulis seluruh nilai JSON yang ditampilkan kepada pengguna dalam Bahasa Indonesia, terlepas dari bahasa transkrip. Jangan ubah key JSON.'
+        : ''
+    const systemPrompt = languageOverride ? `${baseSystemPrompt}\n\n${languageOverride}` : baseSystemPrompt
 
     const userPrompt = isFinalVerdict
       ? `Berikut seluruh transkrip diskusi:\n\n${transcript}\n\nBerikan kesimpulan akhir dan tentukan argumen mana yang lebih logis. Sapa ${participantNames.join(' dan ')} secara personal.`

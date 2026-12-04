@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Check, ChevronRight, Lock, Palette, Sparkles } from "lucide-react";
 
@@ -30,6 +31,8 @@ interface TemplatePickerProps {
 export function TemplatePicker({
   relationshipId,
 }: TemplatePickerProps) {
+  const featureText = useTranslations("featureUi");
+
   const { data: subscription } = useMySubscription();
   const { data: preference } =
     useTemplatePreference(relationshipId);
@@ -116,20 +119,14 @@ export function TemplatePicker({
             </div>
 
             <div>
-              <h3 className="text-[13px] font-semibold tracking-[-0.02em] text-secondary">
-                Card appearance
-              </h3>
+              <h3 className="text-[13px] font-semibold tracking-[-0.02em] text-secondary">{featureText("cardAppearance")}</h3>
 
-              <p className="mt-0.5 text-[10px] text-description">
-                Choose the look for your countdown
-              </p>
+              <p className="mt-0.5 text-[10px] text-description">{featureText("chooseTheLookForYourCountdown")}</p>
             </div>
           </div>
 
           {isCustomMode && (
-            <span className="rounded-full bg-subprimary px-2.5 py-1 text-[9px] font-medium text-description">
-              Custom
-            </span>
+            <span className="rounded-full bg-subprimary px-2.5 py-1 text-[9px] font-medium text-description">{featureText("custom")}</span>
           )}
         </div>
       </div>
@@ -137,13 +134,10 @@ export function TemplatePicker({
       {/* Presets */}
       <div className="px-5 py-5">
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-description">
-            Presets
-          </span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-description">{featureText("presets")}</span>
 
           <span className="text-[10px] text-description">
-            {TEMPLATE_PRESETS.length} styles
-          </span>
+            {TEMPLATE_PRESETS.length}{" "}{featureText("styles")}</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -254,20 +248,14 @@ export function TemplatePicker({
                     className="text-description"
                   />
 
-                  <p className="text-[11px] font-semibold text-secondary">
-                    Your own palette
-                  </p>
+                  <p className="text-[11px] font-semibold text-secondary">{featureText("yourOwnPalette")}</p>
                 </div>
 
-                <p className="mt-1 text-[10px] leading-relaxed text-description">
-                  Create a gradient that feels like yours.
-                </p>
+                <p className="mt-1 text-[10px] leading-relaxed text-description">{featureText("createAGradientThatFeelsLikeYours")}</p>
               </div>
 
               {isCustomMode && (
-                <span className="shrink-0 text-[9px] font-medium text-description">
-                  Active
-                </span>
+                <span className="shrink-0 text-[9px] font-medium text-description">{featureText("active")}</span>
               )}
             </div>
 
@@ -275,17 +263,17 @@ export function TemplatePicker({
             <div className="grid grid-cols-3 gap-2">
               {[
                 {
-                  label: "Start",
+                  label: featureText("start"),
                   value: customFrom,
                   onChange: setCustomFrom,
                 },
                 {
-                  label: "Middle",
+                  label: featureText("middle"),
                   value: customVia,
                   onChange: setCustomVia,
                 },
                 {
-                  label: "End",
+                  label: featureText("end"),
                   value: customTo,
                   onChange: setCustomTo,
                 },
@@ -328,9 +316,7 @@ export function TemplatePicker({
             {/* Preview */}
             <div className="mt-4">
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="text-[9px] font-medium uppercase tracking-[0.1em] text-description">
-                  Preview
-                </span>
+                <span className="text-[9px] font-medium uppercase tracking-[0.1em] text-description">{featureText("preview")}</span>
 
                 <span className="text-[9px] text-description">
                   9:16
@@ -348,13 +334,9 @@ export function TemplatePicker({
                 <div className="absolute inset-0 bg-black/[0.04]" />
 
                 <div className="absolute bottom-3 left-3">
-                  <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-white/60">
-                    Next meetup
-                  </p>
+                  <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-white/60">{featureText("nextMeetup")}</p>
 
-                  <p className="mt-0.5 text-sm font-semibold tracking-[-0.03em] text-white">
-                    A little closer
-                  </p>
+                  <p className="mt-0.5 text-sm font-semibold tracking-[-0.03em] text-white">{featureText("aLittleCloser")}</p>
                 </div>
               </div>
             </div>
@@ -366,8 +348,8 @@ export function TemplatePicker({
               className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-subprimary text-[11px] font-medium text-secondary transition hover:bg-subprimary disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending
-                ? "Saving..."
-                : "Apply custom palette"}
+                ? featureText("saving")
+                : featureText("applyCustomPalette")}
 
               {!isPending && (
                 <ChevronRight
@@ -392,14 +374,9 @@ export function TemplatePicker({
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-secondary">
-                    Make it yours
-                  </p>
+                  <p className="text-[11px] font-semibold text-secondary">{featureText("makeItYours")}</p>
 
-                  <p className="mt-1 text-[10px] leading-relaxed text-description">
-                    Unlock custom colors and premium
-                    templates with DUONEAR Premium.
-                  </p>
+                  <p className="mt-1 text-[10px] leading-relaxed text-description">{featureText("unlockCustomColorsAndPremiumTemplatesWithDuonearPremium")}</p>
                 </div>
               </div>
             </div>

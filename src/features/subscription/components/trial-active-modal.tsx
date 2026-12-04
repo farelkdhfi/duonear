@@ -2,12 +2,15 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Sparkles, X } from "lucide-react";
 import { useMySubscription, useMarkTrialModalSeen } from "../queries";
 import { isOnTrial, getTrialDaysLeft } from "../utils";
 
 export function TrialActiveModal() {
+  const featureText = useTranslations("featureUi");
+
   const { data: subscription } = useMySubscription();
   const { mutate: markSeen } = useMarkTrialModalSeen();
   const [isOpen, setIsOpen] = useState(false);
@@ -43,25 +46,20 @@ export function TrialActiveModal() {
           <Sparkles className="text-secondary" size={24} />
         </div>
 
-        <h2 className="mt-4 text-lg font-bold text-secondary">Trial Premium Aktif! 🎉</h2>
-        <p className="mt-2 text-sm text-description">
-          Kalian dapat akses penuh ke semua fitur premium DUONEAR selama{" "}
-          <span className="font-semibold text-pink-500">{daysLeft} hari</span> ke depan.
-        </p>
+        <h2 className="mt-4 text-lg font-bold text-secondary">{featureText("premiumTrialIsActive")}</h2>
+        <p className="mt-2 text-sm text-description">{featureText.rich("trialActiveDescription", { days: daysLeft, strong: (chunks) => <span className="font-semibold text-pink-500">{chunks}</span> })}</p>
 
         <ul className="mt-4 space-y-1.5 text-left text-xs text-description">
-          <li>✨ Unlimited AI Debate</li>
-          <li>✨ Unlimited Countdown</li>
-          <li>✨ Custom template share card</li>
-          <li>✨ Unlimited mood check-in</li>
+          <li>{featureText("unlimitedAiDebate")}</li>
+          <li>{featureText("unlimitedCountdown")}</li>
+          <li>{featureText("customTemplateShareCard")}</li>
+          <li>{featureText("unlimitedMoodCheckIn")}</li>
         </ul>
 
         <button
           onClick={handleClose}
           className="mt-5 w-full rounded-lg bg-subprimary py-2.5 text-sm font-medium text-secondary hover:opacity-90"
-        >
-          Mulai Eksplor
-        </button>
+        >{featureText("startExploring")}</button>
       </div>
     </div>
   );

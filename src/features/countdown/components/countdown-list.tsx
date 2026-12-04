@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
     ChevronLeft,
@@ -28,6 +29,8 @@ export function CountdownList({
     onCreate,
     isLimitReached = false,
 }: CountdownListProps) {
+  const featureText = useTranslations("featureUi");
+
     const { data: countdowns, isLoading, error } =
         useCountdowns(relationshipId);
 
@@ -99,13 +102,9 @@ export function CountdownList({
                         />
                     </div>
 
-                    <p className="mt-4 text-sm font-medium text-secondary">
-                        Gagal memuat countdown
-                    </p>
+                    <p className="mt-4 text-sm font-medium text-secondary">{featureText("failedToLoadCountdown")}</p>
 
-                    <p className="mt-1 text-xs text-description">
-                        Coba refresh halaman dan ulangi lagi.
-                    </p>
+                    <p className="mt-1 text-xs text-description">{featureText("refreshThePageAndTryAgain")}</p>
                 </div>
             </div>
         );
@@ -125,18 +124,11 @@ export function CountdownList({
                         />
                     </div>
 
-                    <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-description">
-                        Your next moment
-                    </p>
+                    <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-description">{featureText("yourNextMoment")}</p>
 
-                    <h2 className="mt-2 text-2xl font-semibold tracking-[-0.05em] text-secondary">
-                        Belum ada countdown
-                    </h2>
+                    <h2 className="mt-2 text-2xl font-semibold tracking-[-0.05em] text-secondary">{featureText("noCountdownsYet")}</h2>
 
-                    <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-description">
-                        Buat countdown untuk momen yang sedang kalian
-                        tunggu bersama.
-                    </p>
+                    <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-description">{featureText("createACountdownForAMomentYouAreLookingForwardToTogether")}</p>
 
                     <button
                         type="button"
@@ -144,9 +136,7 @@ export function CountdownList({
                         disabled={isLimitReached}
                         className="mt-7 inline-flex items-center gap-2 rounded-full bg-subprimary px-5 py-3 text-xs font-semibold text-secondary shadow-lg shadow-black/10 transition hover:bg-subprimary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        <Plus size={14} strokeWidth={2.2} />
-                        Buat Countdown
-                    </button>
+                        <Plus size={14} strokeWidth={2.2} />{featureText("createCountdown")}</button>
                 </div>
             </div>
         );
@@ -187,7 +177,7 @@ export function CountdownList({
                         }
                         disabled={!canGoPrevious}
                         className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-subprimary text-secondary shadow-[0_10px_30px_-15px_rgba(0,0,0,0.25)] backdrop-blur-xl transition hover:bg-subprimary active:scale-[0.96] disabled:pointer-events-none disabled:opacity-30"
-                        aria-label="Countdown sebelumnya"
+                        aria-label={featureText("previousCountdown")}
                     >
                         <ChevronLeft
                             size={17}
@@ -221,7 +211,7 @@ export function CountdownList({
                         }
                         disabled={!canGoNext}
                         className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-subprimary text-secondary shadow-[0_10px_30px_-15px_rgba(0,0,0,0.25)] backdrop-blur-xl transition hover:bg-subprimary active:scale-[0.96] disabled:pointer-events-none disabled:opacity-30"
-                        aria-label="Countdown berikutnya"
+                        aria-label={featureText("nextCountdown")}
                     >
                         <ChevronRight
                             size={17}
@@ -235,9 +225,7 @@ export function CountdownList({
                     onClick={onCreate}
                     disabled={isLimitReached}
                     className="flex h-11 mt-2 w-full text-center justify-center mx-auto shrink-0 items-center gap-2 rounded-full bg-subprimary px-4 text-sm font-semibold text-secondary shadow-[0_12px_30px_-12px_rgba(0,0,0,0.35)] transition hover:bg-subprimary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                    Buat countdown
-                </button>
+                >{featureText("createCountdown2")}</button>
             </div>
         </div>
     );

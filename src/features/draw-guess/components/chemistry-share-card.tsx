@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations, useLocale } from "next-intl";
 import { forwardRef } from 'react'
 import ChemistryIcon from './chemistry-icon'
 
@@ -10,7 +11,11 @@ interface Props {
 }
 
 const ChemistryShareCard = forwardRef<HTMLDivElement, Props>(
-  ({ totalPoints, correctCount, names }, ref) => (
+  ({ totalPoints, correctCount, names }, ref) => {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
+    return (
     <div
       ref={ref}
       className="relative flex aspect-[9/16] w-[540px] flex-col overflow-hidden bg-primary px-[8%] py-[7%] text-secondary"
@@ -33,13 +38,12 @@ const ChemistryShareCard = forwardRef<HTMLDivElement, Props>(
         </p>
 
         <p className="mt-2 text-[96px] font-semibold leading-none tracking-[-0.08em]">
-          {totalPoints.toLocaleString('id-ID')}
+          {totalPoints.toLocaleString(uiLocale)}
         </p>
 
         <div className="mt-8 rounded-full border border-white/[0.07] bg-subprimary px-6 py-3">
           <p className="text-[12px] font-semibold">
-            {correctCount.toLocaleString('id-ID')} tebakan benar
-          </p>
+            {correctCount.toLocaleString(uiLocale)}{" "}{featureText("correctGuesses2")}</p>
         </div>
 
         <p className="mt-10 text-[12px] font-medium text-description">
@@ -49,12 +53,11 @@ const ChemistryShareCard = forwardRef<HTMLDivElement, Props>(
 
       <footer className="relative text-center">
         <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-pink-300 to-transparent" />
-        <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-description">
-          made with duonear
-        </p>
+        <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-description">{featureText("madeWithDuonear2")}</p>
       </footer>
     </div>
-  ),
+    )
+  },
 )
 
 ChemistryShareCard.displayName = 'ChemistryShareCard'

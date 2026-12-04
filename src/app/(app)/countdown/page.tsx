@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CalendarDays, Lock, X } from "lucide-react";
 import { useMyRelationshipDetails } from "@/features/relationship/queries";
@@ -11,6 +12,8 @@ import { useCountdowns } from "@/features/countdown/queries";
 import HeaderWithoutShell from "@/components/layout/header-without-shell";
 
 export default function CountdownPage() {
+  const featureText = useTranslations("featureUi");
+
     const [isFormOpen, setIsFormOpen] = useState(false);
 
     const {
@@ -69,14 +72,9 @@ export default function CountdownPage() {
                         DUONEAR Countdown
                     </p>
 
-                    <h2 className="mt-2 text-xl font-semibold tracking-[-0.04em] text-neutral-800">
-                        Belum terhubung
-                    </h2>
+                    <h2 className="mt-2 text-xl font-semibold tracking-[-0.04em] text-neutral-800">{featureText("notConnectedYet")}</h2>
 
-                    <p className="mt-3 text-sm leading-6 text-neutral-400">
-                        Hubungkan akunmu dengan pasangan terlebih dahulu
-                        untuk membuat countdown bersama.
-                    </p>
+                    <p className="mt-3 text-sm leading-6 text-neutral-400">{featureText("connectWithYourPartnerBeforeCreatingASharedCountdown")}</p>
                 </div>
             </main>
         );
@@ -108,7 +106,7 @@ export default function CountdownPage() {
         <main className="relative min-h-[100svh] overflow-hidden p-4">
             {/* Top minimal navigation */}
             <div className="mb-5">
-                <HeaderWithoutShell title="countdown" text="Remember your meet!" />
+                <HeaderWithoutShell title="countdown" text={featureText("rememberYourMeet")} />
             </div>
             <div className="relative z-10 flex min-h-[calc(100svh-84px)] flex-col">
                 <CountdownList
@@ -126,20 +124,16 @@ export default function CountdownPage() {
                     <div className="flex max-h-[95svh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] border border-neutral-200 bg-white shadow-[0_30px_100px_-30px_rgba(0,0,0,0.3)] sm:max-h-[90svh] sm:rounded-[2rem]">
                         <div className="flex shrink-0 items-center justify-between border-b border-neutral-100 px-5 py-5 sm:px-7">
                             <div>
-                                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-300">
-                                    New moment
-                                </p>
+                                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-300">{featureText("newMoment")}</p>
 
-                                <h2 className="mt-1 text-base font-semibold tracking-[-0.03em] text-neutral-800 sm:text-lg">
-                                    Buat countdown baru
-                                </h2>
+                                <h2 className="mt-1 text-base font-semibold tracking-[-0.03em] text-neutral-800 sm:text-lg">{featureText("createANewCountdown")}</h2>
                             </div>
 
                             <button
                                 type="button"
                                 onClick={() => setIsFormOpen(false)}
                                 className="flex size-9 items-center justify-center rounded-xl bg-neutral-50 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"
-                                aria-label="Tutup"
+                                aria-label={featureText("close")}
                             >
                                 <X size={16} strokeWidth={2} />
                             </button>
@@ -171,13 +165,9 @@ export default function CountdownPage() {
                         </div>
 
                         <div className="min-w-0 flex-1">
-                            <p className="text-xs font-semibold text-neutral-700">
-                                Batas countdown tercapai
-                            </p>
+                            <p className="text-xs font-semibold text-neutral-700">{featureText("countdownLimitReached")}</p>
 
-                            <p className="mt-0.5 truncate text-[10px] text-neutral-400">
-                                Maksimal {maxActiveCountdowns} countdown aktif.
-                            </p>
+                            <p className="mt-0.5 truncate text-[10px] text-neutral-400">{featureText("maximum")}{" "}{maxActiveCountdowns}{" "}{featureText("activeCountdowns")}</p>
                         </div>
 
                         <button

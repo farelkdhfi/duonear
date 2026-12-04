@@ -221,10 +221,12 @@ export async function requestAiAnalysis({
   debateId,
   mode = 'comment',
   provider,
+  locale,
 }: {
   debateId: string
   mode?: 'comment' | 'final_verdict'
   provider?: 'openrouter' | 'groq'
+  locale?: 'id' | 'en'
 }) {
   const supabase = createClient()
 
@@ -258,7 +260,7 @@ export async function requestAiAnalysis({
     } = await supabase.functions.invoke(
       'analyze-debate',
       {
-        body: { debateId, mode, provider },
+        body: { debateId, mode, provider, ...(locale ? { locale } : {}) },
       },
     )
 

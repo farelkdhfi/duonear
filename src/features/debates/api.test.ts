@@ -42,6 +42,7 @@ describe('debate API',()=>{
     expect(mocks.invoke).toHaveBeenCalledWith('analyze-debate',{body:{debateId:'d',mode:'final_verdict',provider:'groq'}})
     expect(db.calls).toHaveLength(2);expect(db.calls[0].payload).toEqual({ai_processing_requested_by:'u',ai_processing_started_at:expect.any(String)});expect(db.calls[1].payload).toEqual({ai_processing_requested_by:null,ai_processing_started_at:null})
   })
+  it('passes the requested locale without changing the AI operation', async () => { setup(); mocks.invoke.mockResolvedValue({data:{},error:null}); await api.requestAiAnalysis({debateId:'d', locale:'en'}); expect(mocks.invoke).toHaveBeenCalledWith('analyze-debate',{body:{debateId:'d',mode:'comment',provider:undefined,locale:'en'}}) })
   it('defaults analysis mode to comment',async()=>{setup();mocks.invoke.mockResolvedValue({data:{},error:null});await api.requestAiAnalysis({debateId:'d'});expect(mocks.invoke).toHaveBeenCalledWith('analyze-debate',{body:{debateId:'d',mode:'comment',provider:undefined}})})
   it('does not invoke AI when setting flag fails',async()=>{setup({'debates.update':{error:failure}});await expect(api.requestAiAnalysis({debateId:'d'})).rejects.toMatchObject({key:'forbidden'});expect(mocks.invoke).not.toHaveBeenCalled()})
   it('resolves via RPC',async()=>{const db=setup();expect(await api.resolveDebate('d')).toBe('d');expect(db.rpc).toHaveBeenCalledWith('resolve_debate',{p_debate_id:'d'})})

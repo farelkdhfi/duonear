@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations, useLocale } from "next-intl";
 import { forwardRef } from "react";
 import Image from "next/image";
 
 import {
   getTotalDaysLdr,
-  moodLabel,
   formatRupiah,
 } from "../../utils";
 
@@ -71,6 +71,9 @@ export const WrappedCardSoft = forwardRef<
     },
     ref
   ) => {
+  const featureText = useTranslations("featureUi");
+  const uiLocale = useLocale();
+
     const totalDays = getTotalDaysLdr(startedAt);
 
     const topMood = moodSummary[0] ?? null;
@@ -121,17 +124,13 @@ export const WrappedCardSoft = forwardRef<
                   </p>
                 </div>
 
-                <p className="mt-1 text-[6px] font-semibold uppercase tracking-[0.24em] text-neutral-500">
-                  made for two
-                </p>
+                <p className="mt-1 text-[6px] font-semibold uppercase tracking-[0.24em] text-neutral-500">{featureText("madeForTwo")}</p>
               </div>
             </header>
 
             {/* INTRO */}
             <section>
-              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-                A little story about
-              </p>
+              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-500">{featureText("aLittleStoryAbout")}</p>
 
               <h1 className="mt-3 max-w-[400px] break-words text-[36px] font-semibold leading-[0.88] tracking-[-0.08em] text-neutral-900 capitalize">
                 {relationshipName}
@@ -140,17 +139,13 @@ export const WrappedCardSoft = forwardRef<
               <div className="mt-5 flex items-center gap-3">
                 <span className="h-px w-10 bg-gradient-to-r from-[#d98ca6] to-[#a9bddd]" />
 
-                <p className="text-[7px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
-                  still choosing each other
-                </p>
+                <p className="text-[7px] font-semibold uppercase tracking-[0.18em] text-neutral-500">{featureText("stillChoosingEachOther")}</p>
               </div>
             </section>
 
             {/* TOGETHER + SCREEN TIME */}
             <section className="mt-10">
-              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-                Together across the distance
-              </p>
+              <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-neutral-500">{featureText("togetherAcrossTheDistance")}</p>
 
               <div className="mt-4 flex items-center">
                 {/* TOTAL DAYS */}
@@ -160,9 +155,7 @@ export const WrappedCardSoft = forwardRef<
                       {totalDays}
                     </span>
 
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
-                      days
-                    </span>
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-500">{featureText("days")}</span>
                   </div>
                 </div>
 
@@ -175,12 +168,10 @@ export const WrappedCardSoft = forwardRef<
                 {showScreenTime && screenTimeSummary && (
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[7px] font-bold uppercase tracking-[0.16em] text-neutral-500">
-                        Waktu bersama
-                      </p>
+                      <p className="text-[7px] font-bold uppercase tracking-[0.16em] text-neutral-500">{featureText("sharedTime")}</p>
 
                       <p className="mt-1.5 truncate text-[30px] font-semibold tracking-[-0.055em] text-neutral-900">
-                        {formatHours(screenTimeSummary.totalSeconds)}
+                        {formatHours(screenTimeSummary.totalSeconds, uiLocale)}
                       </p>
 
                       <p className="mt-1 text-[7px] font-medium text-neutral-600">
@@ -199,11 +190,7 @@ export const WrappedCardSoft = forwardRef<
                 )}
               </div>
 
-              <p className="mt-4 max-w-[320px] text-[9px] font-medium leading-[1.65] text-neutral-600">
-                Every day apart became another
-                <br />
-                day you chose to stay together.
-              </p>
+              <p className="mt-4 max-w-[320px] text-[9px] font-medium leading-[1.65] text-neutral-600">{featureText("everyDayApartBecameAnother")}<br />{featureText("dayYouChoseToStayTogether")}</p>
             </section>
 
             {/* MOOD */}
@@ -213,17 +200,14 @@ export const WrappedCardSoft = forwardRef<
 
                 <div className="relative flex items-center">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                      The feeling you shared most
-                    </p>
+                    <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-neutral-500">{featureText("theFeelingYouSharedMost")}</p>
 
                     <p className="mt-2 text-[18px] font-semibold tracking-[-0.055em] text-neutral-900">
-                      {moodLabel[topMood.mood]}
+                      {(({ happy: featureText("moodHappy"), neutral: featureText("moodNeutral"), sad: featureText("moodSad"), tired: featureText("moodTired"), stressed: featureText("moodStressed") } as Record<string, string>)[topMood.mood] ?? featureText("moodUnknown"))}
                     </p>
 
                     <p className="mt-1.5 text-[8px] font-medium text-neutral-600">
-                      {topMood.count} of {totalCheckins} check-ins
-                    </p>
+                      {topMood.count}{" "}{featureText("of")}{" "}{totalCheckins}{" "}{featureText("checkIns")}</p>
                   </div>
 
                   <div className="relative ml-4 flex size-[82px] shrink-0 items-center justify-center">
@@ -231,7 +215,7 @@ export const WrappedCardSoft = forwardRef<
 
                     <Image
                       src={moodImage}
-                      alt={moodLabel[topMood.mood]}
+                      alt={(({ happy: featureText("moodHappy"), neutral: featureText("moodNeutral"), sad: featureText("moodSad"), tired: featureText("moodTired"), stressed: featureText("moodStressed") } as Record<string, string>)[topMood.mood] ?? featureText("moodUnknown"))}
                       width={82}
                       height={82}
                       priority
@@ -246,40 +230,32 @@ export const WrappedCardSoft = forwardRef<
             {showMeetup && meetupSummary.totalMeetups > 0 && (
               <section className="mt-7">
                 <div className="mb-3 flex items-center gap-3">
-                  <p className="shrink-0 text-[7px] font-bold uppercase tracking-[0.2em] text-neutral-500">
-                    Memories between the miles
-                  </p>
+                  <p className="shrink-0 text-[7px] font-bold uppercase tracking-[0.2em] text-neutral-500">{featureText("memoriesBetweenTheMiles")}</p>
 
                   <div className="h-px flex-1 bg-black/[0.09]" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-[1.25rem] border border-black/[0.06] bg-white/55 px-4 py-3.5">
-                    <p className="text-[7px] font-bold uppercase tracking-[0.15em] text-neutral-500">
-                      Times together
-                    </p>
+                    <p className="text-[7px] font-bold uppercase tracking-[0.15em] text-neutral-500">{featureText("timesTogether2")}</p>
 
                     <div className="mt-2 flex items-baseline gap-2">
                       <span className="text-[24px] font-semibold leading-none tracking-[-0.07em] text-neutral-900">
                         {meetupSummary.totalMeetups}
                       </span>
 
-                      <span className="text-[7px] font-semibold text-neutral-500">
-                        visits
-                      </span>
+                      <span className="text-[7px] font-semibold text-neutral-500">{featureText("visits")}</span>
                     </div>
                   </div>
 
                   <div className="rounded-[1.25rem] border border-black/[0.06] bg-white/55 px-4 py-3.5">
-                    <p className="text-[7px] font-bold uppercase tracking-[0.15em] text-neutral-500">
-                      Distance crossed
-                    </p>
+                    <p className="text-[7px] font-bold uppercase tracking-[0.15em] text-neutral-500">{featureText("distanceCrossed")}</p>
 
                     <div className="mt-2 flex items-baseline gap-2">
                       <span className="text-[24px] font-semibold leading-none tracking-[-0.07em] text-neutral-900">
                         {Math.round(
                           meetupSummary.totalDistanceKm
-                        ).toLocaleString("id-ID")}
+                        ).toLocaleString(uiLocale)}
                       </span>
 
                       <span className="text-[7px] font-semibold text-neutral-500">
@@ -296,21 +272,16 @@ export const WrappedCardSoft = forwardRef<
               <section className="mt-7 rounded-[1.55rem] bg-[#1b1b1b] px-5 py-4 text-white shadow-[0_15px_40px_rgba(0,0,0,0.1)]">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-[7px] font-semibold uppercase tracking-[0.19em] text-white/60">
-                      Something you built together
-                    </p>
+                    <p className="text-[7px] font-semibold uppercase tracking-[0.19em] text-white/60">{featureText("somethingYouBuiltTogether")}</p>
 
                     <p className="mt-2 text-[22px] font-semibold leading-none tracking-[-0.07em]">
-                      {formatRupiah(
-                        goalsSummary.totalSavedAllGoals
-                      )}
+                      {formatRupiah(goalsSummary.totalSavedAllGoals, uiLocale)}
                     </p>
                   </div>
 
                   <div className="rounded-full border border-white/15 px-2.5 py-1">
                     <p className="text-[6px] font-semibold uppercase tracking-[0.15em] text-white/60">
-                      {goalsSummary.totalGoalsCount} goals
-                    </p>
+                      {goalsSummary.totalGoalsCount}{" "}{featureText("goals")}</p>
                   </div>
                 </div>
 
@@ -332,15 +303,14 @@ export const WrappedCardSoft = forwardRef<
                             {goal.title}
                           </p>
 
-                          <p className="mt-0.5 text-[6px] font-medium uppercase tracking-[0.12em] text-white/45">
-                            goal{" "}
+                          <p className="mt-0.5 text-[6px] font-medium uppercase tracking-[0.12em] text-white/45">{featureText("goal")}{" "}
                             {String(index + 1).padStart(2, "0")}
                           </p>
                         </div>
                       </div>
 
                       <span className="ml-3 shrink-0 text-[8px] font-semibold text-white/70">
-                        {formatRupiah(goal.totalSaved)}
+                        {formatRupiah(goal.totalSaved, uiLocale)}
                       </span>
                     </div>
                   ))}
@@ -360,11 +330,7 @@ export const WrappedCardSoft = forwardRef<
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#aebfdd] to-transparent" />
               </div>
 
-              <p className="mt-4 text-center text-[10px] font-semibold leading-[1.55] tracking-[-0.015em] text-neutral-700">
-                The distance was never
-                <br />
-                the whole story.
-              </p>
+              <p className="mt-4 text-center text-[10px] font-semibold leading-[1.55] tracking-[-0.015em] text-neutral-700">{featureText("theDistanceWasNever")}<br />{featureText("theWholeStory")}</p>
             </section>
           </div>
         </div>
