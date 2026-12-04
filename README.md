@@ -6,7 +6,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33)
-![Tests](https://img.shields.io/badge/Tests-1213%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-1228%20Passed-brightgreen)
 ![Deployment](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)
 
 DUONEAR is a full-stack relationship management platform designed to help couples communicate, collaborate, and grow together through shared goals, emotional check-ins, financial planning, interactive activities, and AI-powered conversations.
@@ -78,7 +78,9 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 
 ### Couple Q&A
 
-- Interactive relationship questions across multiple categories.
+- 512 relationship questions across five categories, available in Indonesian and English.
+- Database-backed question translations with stable question IDs, preserving existing answers and session history.
+- Locale-aware active sessions, rerolls, reveal, history, and dashboard previews.
 - Shared question sessions and answer history.
 - Privacy boundaries that prevent unauthorized access to answers.
 - Real-time session synchronization between partners.
@@ -115,7 +117,7 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 
 ### Localization & Responsive Design
 
-- Expanded Indonesian and English localization across AI features, Draw & Guess, subscriptions, checkout, Wrapped, screen time, share templates, and countdowns.
+- Expanded Indonesian and English localization across AI features, Q&A, Draw & Guess, subscriptions, checkout, Wrapped, screen time, share templates, and countdowns.
 - Locale-aware presentation of dates, numbers, and durations, while preserving existing user-generated content.
 - Responsive layouts for desktop and mobile devices.
 - Consistent navigation and reusable UI components.
@@ -283,13 +285,13 @@ DUONEAR implements a multi-layered testing strategy covering isolated business l
 
 | Testing Layer | Passed | Framework |
 |---|---:|---|
-| Unit & Component Tests | 1,063 | Vitest |
-| Database Integration Tests | 133 | Vitest + Supabase |
+| Unit & Component Tests | 1,074 | Vitest |
+| Database Integration Tests | 137 | Vitest + Supabase |
 | Edge Function Authorization Tests | 4 | Vitest + Supabase Edge Runtime |
 | End-to-End Tests | 13 | Playwright |
-| **Total** | **1,213** | |
+| **Total** | **1,228** | |
 
-A total of 1,213 automated tests passed across validation runs: 1,196 unit and database integration tests in the final regression run, four Edge Function authorization tests in a separate runtime-enabled run, and 13 Playwright tests at the preceding localization checkpoint. The four runtime tests are skipped by default unless explicitly enabled.
+A total of 1,228 distinct automated tests passed across validation runs: 1,196 unit and database integration tests in the AI hardening regression run, 15 additional Q&A localization tests in subsequent targeted runs, four Edge Function authorization tests in a separate runtime-enabled run, and 13 Playwright tests at the preceding localization checkpoint. The four runtime tests are skipped by default unless explicitly enabled. The Q&A patch passed 76 targeted unit and component tests and 15 targeted integration tests, including existing tests. A full regression run after the Q&A patch has not been recorded.
 
 ### Unit & Component Testing
 
@@ -310,7 +312,8 @@ Coverage includes:
 - Authentication and relationship membership boundaries.
 - Row Level Security and unauthorized access rejection.
 - Shared goals, savings, notes, planner, and check-ins.
-- Q&A answer privacy.
+- Q&A answer privacy and bilingual RPC access boundaries.
+- Locale selection, translation fallback, and answer-draft preservation.
 - Interactive game database workflows.
 - AI and debate authorization.
 - Subscription activation, expiration, and personalization entitlements.
@@ -372,7 +375,7 @@ Security and reliability improvements implemented throughout development include
 
 | Check | Latest Recorded Result |
 |---|---|
-| Automated tests | 1,213 passed across validation runs |
+| Automated tests | 1,228 passed across validation runs |
 | TypeScript validation | Passed |
 | Production build | Passed |
 | ESLint errors | 0 |
@@ -380,7 +383,7 @@ Security and reliability improvements implemented throughout development include
 | Production dependency audit | 0 known vulnerabilities |
 | Git diff validation | Passed |
 
-These results reflect the latest localization and AI backend hardening validation cycle, except for dependency audit results recorded during Batch 7. They are not a guarantee of complete security or defect-free behavior.
+These results reflect the localization, AI backend hardening, and targeted Q&A validation cycles, except for dependency audit results recorded during Batch 7. They are not a guarantee of complete security or defect-free behavior.
 
 ---
 
