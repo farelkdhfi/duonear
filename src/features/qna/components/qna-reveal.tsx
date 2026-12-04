@@ -3,7 +3,8 @@
 "use client";
 
 import { ArrowUpRight, Loader2, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getLocalizedQuestion } from "../localization";
 import { getQnaErrorKey } from "../errors";
 import { useSessionDetail, useStartNewQna } from "../queries";
 
@@ -44,6 +45,7 @@ export function QnaReveal({
   showNewQuestionButton = false,
 }: QnaRevealProps) {
   const t = useTranslations("qna.reveal");
+  const locale = useLocale();
   const tcat = useTranslations("qna.categories");
   const te = useTranslations("qna.errors");
 
@@ -117,7 +119,7 @@ export function QnaReveal({
           <div className="qna-card-in relative z-10 flex min-h-[100px] flex-col rounded-[2rem] border border-black/[0.06] bg-primary px-6 py-5 shadow-[0_30px_80px_-45px_rgba(30,19,24,0.35)] sm:min-h-[340px] sm:px-9">
             <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
               <p className="mt-6 max-w-xl text-sm font-medium leading-snug tracking-[-0.02em] text-secondary sm:text-[32px] md:text-[38px]">
-                {session.question_text}
+                {getLocalizedQuestion(session, locale)}
               </p>
             </div>
 

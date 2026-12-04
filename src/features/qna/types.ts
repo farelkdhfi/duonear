@@ -13,6 +13,7 @@ export interface QnaQuestion {
   id: string;
   category: QnaCategory;
   question_text: string;
+  question_text_en?: string | null;
   is_active: boolean;
   created_at: string;
 }
@@ -21,6 +22,7 @@ export interface ActiveQnaSession {
   session_id: string;
   question_id: string;
   question_text: string;
+  question_text_en?: string | null;
   category: QnaCategory;
   status: QnaSessionStatus;
   my_answer: string | null;
@@ -32,6 +34,7 @@ export interface ActiveQnaSession {
 export interface QnaSessionDetail {
   session_id: string;
   question_text: string;
+  question_text_en?: string | null;
   category: QnaCategory;
   status: QnaSessionStatus;
   answer_a_user_id: string | null;
@@ -47,6 +50,7 @@ export interface QnaSessionDetail {
 export interface QnaHistoryItem {
   session_id: string;
   question_text: string;
+  question_text_en?: string | null;
   category: QnaCategory;
   status: QnaSessionStatus;
   completed_at: string | null;

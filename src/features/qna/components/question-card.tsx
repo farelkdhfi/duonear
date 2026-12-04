@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { RefreshCw } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getLocalizedQuestion } from "../localization";
 import { getQnaErrorKey, type QnaErrorKey } from "../errors";
 import { useRerollQuestion } from "../queries";
 import type { ActiveQnaSession } from "../types";
@@ -86,6 +87,7 @@ const qnaStyles = `
 
 export function QuestionCard({ session, onShufflingChange }: QuestionCardProps) {
   const t = useTranslations("qna.card");
+  const locale = useLocale();
   const tcat = useTranslations("qna.categories");
   const te = useTranslations("qna.errors");
 
@@ -99,7 +101,7 @@ export function QuestionCard({ session, onShufflingChange }: QuestionCardProps) 
   const [lockedHeight, setLockedHeight] = useState<number | undefined>();
   const [prevQuestion, setPrevQuestion] = useState({
     id: session.session_id,
-    text: session.question_text,
+    questionId: session.question_id,
   });
 
   const deckRef = useRef<HTMLDivElement>(null);
@@ -122,9 +124,9 @@ export function QuestionCard({ session, onShufflingChange }: QuestionCardProps) 
    */
   if (
     prevQuestion.id !== session.session_id ||
-    prevQuestion.text !== session.question_text
+    prevQuestion.questionId !== session.question_id
   ) {
-    setPrevQuestion({ id: session.session_id, text: session.question_text });
+    setPrevQuestion({ id: session.session_id, questionId: session.question_id });
 
     const sameSession = prevQuestion.id === session.session_id;
 
@@ -170,7 +172,7 @@ export function QuestionCard({ session, onShufflingChange }: QuestionCardProps) 
     );
 
     return () => clearTimeout(t);
-  }, [isRemoteShuffling, session.question_text]);
+  }, [isRemoteShuffling, session.question_id]);
 
   useEffect(() => {
     return () => {
@@ -254,12 +256,12 @@ export function QuestionCard({ session, onShufflingChange }: QuestionCardProps) 
 
             {/* Kartu utama */}
             <div
-              key={session.question_text}
+              key={session.question_id}
               className="qna-card-in relative z-10 flex min-h-[100px] flex-col rounded-[2rem] border border-black/[0.06] bg-primary px-6 py-5 shadow-[0_30px_80px_-45px_rgba(30,19,24,0.35)] sm:min-h-[340px] sm:px-9"
             >
               <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
                 <p className="mt-6 max-w-xl text-sm font-medium leading-snug tracking-[-0.02em] text-secondary sm:text-[32px] md:text-[38px]">
-                  {session.question_text}
+                  {getLocalizedQuestion(session, locale)}
                 </p>
               </div>
 
