@@ -65,7 +65,7 @@ export default function ResultModal({ open, onClose, winnerName, answer, names, 
               <p className="mt-1 text-xl font-semibold tracking-[-0.03em] text-emerald-400">+20</p>
             </div>
             <div className="rounded-2xl border border-white/[0.06] bg-subprimary px-3 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">Total Chemistry</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-description">{featureText("drawTotalChemistry")}</p>
               <p className="mt-1 text-xl font-semibold tracking-[-0.03em] text-secondary">{chem ? chem.total_points.toLocaleString(uiLocale) : '—'}</p>
             </div>
           </div>

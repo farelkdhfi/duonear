@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useEffect } from 'react'
 import { Lightbulb } from 'lucide-react'
 import { useDrawClue } from '../queries'
@@ -8,7 +8,7 @@ import { useDrawClue } from '../queries'
 export default function ClueDisplay({ roundId }: { roundId: string }) {
   const featureText = useTranslations("featureUi");
 
-  const { data: clue, refetch } = useDrawClue(roundId, true)
+  const { data: clue, refetch } = useDrawClue(roundId, true, useLocale())
 
   // refetch tepat saat clue kedua seharusnya terbuka
   useEffect(() => {

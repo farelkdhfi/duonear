@@ -1,1623 +1,1627 @@
 {
-    "metadata": {
-        "title": "DUONEAR — AI Relationship Companion for Long-Distance Couples",
-        "description": "DUONEAR is an AI relationship companion for long-distance couples. Its AI Assistant knows your goals, check-ins, plans, and notes, so every answer feels personal.",
-        "ogTitle": "DUONEAR — A Personal AI Assistant for Your Long-Distance Relationship",
-        "ogDescription": "Ask anything about your relationship and get answers based on your own goals, daily check-ins, plans, and notes. Resolve disagreements with AI Debate, and grow closer with shared goals, Q&A, and more."
-    },
+  "metadata": {
+    "title": "DUONEAR — AI Relationship Companion for Long-Distance Couples",
+    "description": "DUONEAR is an AI relationship companion for long-distance couples. Its AI Assistant knows your goals, check-ins, plans, and notes, so every answer feels personal.",
+    "ogTitle": "DUONEAR — A Personal AI Assistant for Your Long-Distance Relationship",
+    "ogDescription": "Ask anything about your relationship and get answers based on your own goals, daily check-ins, plans, and notes. Resolve disagreements with AI Debate, and grow closer with shared goals, Q&A, and more."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "loading": "Loading...",
+    "back": "Back",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "error": "Something went wrong",
+    "tryAgain": "Try again",
+    "language": "Language",
+    "relative": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "inDays": "In {count} days",
+      "daysAgo": "{count} days ago"
+    }
+  },
+  "landing": {
+    "homeLabel": "DUONEAR home",
+    "cta": "Start your LDR",
+    "slideOf": "{current} of {total}",
+    "pageOf": "Page {current} of {total}",
+    "goToPage": "Go to page {page}",
+    "slides": {
+      "loveLivesHere": {
+        "alt": "Two fluffy cat characters staying connected through DUONEAR",
+        "line1": "Love",
+        "line2": "lives <accent>here.</accent>",
+        "description": "A cozy place to stay close and connected, even when you're apart."
+      },
+      "assistant": {
+        "alt": "DUONEAR AI assistant helping a couple with their relationship",
+        "line1": "Assistant",
+        "line2": "your <accent>relationship</accent>",
+        "description": "Ask anything about your relationship, DUONEAR AI understands the context."
+      }
+    }
+  },
+  "auth": {
     "common": {
-        "save": "Save",
-        "cancel": "Cancel",
-        "delete": "Delete",
-        "edit": "Edit",
-        "create": "Create",
-        "loading": "Loading...",
-        "back": "Back",
-        "confirm": "Confirm",
-        "close": "Close",
-        "search": "Search",
-        "error": "Something went wrong",
-        "tryAgain": "Try again",
-        "language": "Language",
-        "relative": {
-            "today": "Today",
-            "tomorrow": "Tomorrow",
-            "yesterday": "Yesterday",
-            "inDays": "In {count} days",
-            "daysAgo": "{count} days ago"
-        }
+      "tagline": "one for two",
+      "or": "or",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "continueWithGoogle": "Continue with Google",
+      "connecting": "Connecting…"
     },
-    "landing": {
-        "homeLabel": "DUONEAR home",
-        "cta": "Start your LDR",
-        "slideOf": "{current} of {total}",
-        "pageOf": "Page {current} of {total}",
-        "goToPage": "Go to page {page}",
-        "slides": {
-            "loveLivesHere": {
-                "alt": "Two fluffy cat characters staying connected through DUONEAR",
-                "line1": "Love",
-                "line2": "lives <accent>here.</accent>",
-                "description": "A cozy place to stay close and connected, even when you're apart."
-            },
-            "assistant": {
-                "alt": "DUONEAR AI assistant helping a couple with their relationship",
-                "line1": "Assistant",
-                "line2": "your <accent>relationship</accent>",
-                "description": "Ask anything about your relationship, DUONEAR AI understands the context."
-            }
-        }
+    "login": {
+      "title": "welcome back",
+      "headline": "<line>Keep the</line><line><accent>distance close.</accent></line>",
+      "subtitle": "A private space for two people to stay connected, share little moments, and make distance feel closer.",
+      "legal": "By continuing, you agree to DUONEAR <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. Don't have an account? <signup>Sign up</signup>.",
+      "signIn": "Sign in",
+      "signingIn": "Signing in"
     },
-    "auth": {
-        "common": {
-            "tagline": "one for two",
-            "or": "or",
-            "email": "Email",
-            "password": "Password",
-            "showPassword": "Show password",
-            "hidePassword": "Hide password",
-            "continueWithGoogle": "Continue with Google",
-            "connecting": "Connecting…"
+    "register": {
+      "title": "create your space.",
+      "headline": "<line>Make the</line><line><accent>distance</accent></line><line><accent>feel closer.</accent></line>",
+      "subtitle": "Create your private space for two people to stay connected, share little moments, and make distance feel closer.",
+      "legal": "By continuing, you agree to DUONEAR <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. Already have an account? <signin>Sign in</signin>.",
+      "signUpWithEmail": "Sign up with email",
+      "continue": "Continue",
+      "createAccount": "Create account",
+      "creatingAccount": "Creating account",
+      "goBack": "Go back",
+      "showConfirmPassword": "Show confirm password",
+      "hideConfirmPassword": "Hide confirm password",
+      "emailConfirmation": "Account created. Check your email to confirm, then sign in.",
+      "steps": {
+        "method": {
+          "title": "How do you want to join?",
+          "description": "Choose the easiest way to create your DUONEAR space."
         },
-        "login": {
-            "title": "welcome back",
-            "headline": "<line>Keep the</line><line><accent>distance close.</accent></line>",
-            "subtitle": "A private space for two people to stay connected, share little moments, and make distance feel closer.",
-            "legal": "By continuing, you agree to DUONEAR <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. Don't have an account? <signup>Sign up</signup>.",
-            "signIn": "Sign in",
-            "signingIn": "Signing in"
+        "username": {
+          "title": "Choose your username.",
+          "description": "This is how you will be recognized inside DUONEAR."
         },
-        "register": {
-            "title": "create your space.",
-            "headline": "<line>Make the</line><line><accent>distance</accent></line><line><accent>feel closer.</accent></line>",
-            "subtitle": "Create your private space for two people to stay connected, share little moments, and make distance feel closer.",
-            "legal": "By continuing, you agree to DUONEAR <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. Already have an account? <signin>Sign in</signin>.",
-            "signUpWithEmail": "Sign up with email",
-            "continue": "Continue",
-            "createAccount": "Create account",
-            "creatingAccount": "Creating account",
-            "goBack": "Go back",
-            "showConfirmPassword": "Show confirm password",
-            "hideConfirmPassword": "Hide confirm password",
-            "emailConfirmation": "Account created. Check your email to confirm, then sign in.",
-            "steps": {
-                "method": {
-                    "title": "How do you want to join?",
-                    "description": "Choose the easiest way to create your DUONEAR space."
-                },
-                "username": {
-                    "title": "Choose your username.",
-                    "description": "This is how you will be recognized inside DUONEAR."
-                },
-                "displayName": {
-                    "title": "What should we call you?",
-                    "description": "Use your name or anything you want your partner to see."
-                },
-                "email": {
-                    "title": "What’s your email?",
-                    "description": "We’ll use this email to secure your account."
-                },
-                "password": {
-                    "title": "Create your password.",
-                    "description": "Choose something secure that you can remember."
-                },
-                "confirmPassword": {
-                    "title": "One last thing.",
-                    "description": "Confirm your password and your DUONEAR account is ready."
-                }
-            }
+        "displayName": {
+          "title": "What should we call you?",
+          "description": "Use your name or anything you want your partner to see."
         },
-        "validation": {
-            "invalidEmail": "Invalid email address",
-            "passwordMin": "Password must be at least {min} characters",
-            "usernameMin": "Username must be at least {min} characters",
-            "usernameMax": "Username must be less than {max} characters",
-            "usernameFormat": "Username can only contain letters, numbers, and underscores",
-            "displayNameMin": "Display name must be at least {min} characters",
-            "displayNameMax": "Display name must be at most {max} characters",
-            "passwordMismatch": "Passwords do not match"
+        "email": {
+          "title": "What’s your email?",
+          "description": "We’ll use this email to secure your account."
         },
-        "errors": {
-            "invalidCredentials": "Incorrect email or password",
-            "emailNotConfirmed": "Your email isn't confirmed yet. Check your inbox first.",
-            "emailTaken": "This email is already registered. Try signing in instead.",
-            "weakPassword": "That password is too weak. Try a stronger one.",
-            "rateLimited": "Too many attempts. Please wait a moment and try again.",
-            "invalidEmail": "Invalid email address",
-            "signupDisabled": "Sign up is currently disabled",
-            "userBanned": "This account has been disabled",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
+        "password": {
+          "title": "Create your password.",
+          "description": "Choose something secure that you can remember."
+        },
+        "confirmPassword": {
+          "title": "One last thing.",
+          "description": "Confirm your password and your DUONEAR account is ready."
         }
+      }
     },
-    "nav": {
-        "items": {
-            "overview": "Overview",
-            "debates": "Debates",
-            "goals": "Goals",
-            "planner": "Planner",
-            "checkin": "Daily Check-in",
-            "notes": "Notes",
-            "wrapped": "Wrapped",
-            "countdown": "Countdown",
-            "profile": "Profile",
-            "activities": "Activities",
-            "qna": "Q&A",
-            "draw&guess": "Draw & Guess"
-        },
-        "brandTagline": "Grow together.",
-        "workspace": "Workspace",
-        "subscription": "Subscription",
-        "locked": "Locked",
-        "managePlan": "Manage plan",
-        "waitingForPartner": "Waiting for partner",
-        "lockedHint": "Your space unlocks once your partner joins with the invite code.",
-        "yourRelationship": "Your relationship",
-        "relationshipQuote": "Every little moment you share becomes part of your story.",
-        "growingTogether": "Growing together",
-        "youInitial": "Y",
-        "partnerInitial": "P",
-        "closeMenu": "Close menu",
-        "logout": "Log out",
-        "loggingOut": "Logging out...",
-        "footer": "Grow together with DUONEAR"
+    "validation": {
+      "invalidEmail": "Invalid email address",
+      "passwordMin": "Password must be at least {min} characters",
+      "usernameMin": "Username must be at least {min} characters",
+      "usernameMax": "Username must be less than {max} characters",
+      "usernameFormat": "Username can only contain letters, numbers, and underscores",
+      "displayNameMin": "Display name must be at least {min} characters",
+      "displayNameMax": "Display name must be at most {max} characters",
+      "passwordMismatch": "Passwords do not match"
     },
-    "checkins": {
-        "moods": {
-            "happy": "Happy",
-            "neutral": "Neutral",
-            "sad": "Sad",
-            "tired": "Tired",
-            "stressed": "Stressed"
-        },
-        "details": {
-            "liked_today": "Liked today",
-            "disliked_today": "Didn't like today",
-            "needs_from_partner": "Needs from partner",
-            "note": "Note"
-        },
-        "validation": {
-            "moodInvalid": "Pick a mood",
-            "scoreRange": "Pick a value between {min} and {max}",
-            "textMax": "Must be at most {max} characters"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        },
-        "page": {
-            "noRelationshipTitle": "Connect with your partner",
-            "noRelationshipDescription": "Connect your relationship first to start checking in with each other."
-        },
-        "form": {
-            "eyebrow": "Daily check-in",
-            "title": "How do you feel today?",
-            "updated": "Updated",
-            "backToDashboard": "Back to dashboard",
-            "unlimited": "Unlimited mood changes today",
-            "limitReached": "Daily mood limit reached",
-            "editCount": "{used}/{max} mood changes today",
-            "saving": "Saving...",
-            "submitLimit": "Daily limit reached",
-            "update": "Update check-in",
-            "save": "Save check-in",
-            "actions": {
-                "history": "View history",
-                "wellbeing": "How are you doing?",
-                "reflection": "Reflection"
-            },
-            "wellbeing": {
-                "title": "How are you doing?",
-                "description": "Take a moment to check in with your energy and stress.",
-                "energy": "Energy",
-                "energyMin": "Exhausted",
-                "energyMax": "Energetic",
-                "stress": "Stress",
-                "stressMin": "Relaxed",
-                "stressMax": "Very stressed"
-            },
-            "reflection": {
-                "title": "A little reflection",
-                "description": "A few thoughts can help you and your partner understand each other better.",
-                "liked": "What did you like today?",
-                "likedPlaceholder": "Something your partner did, something that made you smile...",
-                "disliked": "What didn't you like today?",
-                "dislikedPlaceholder": "Something that bothered you or felt difficult...",
-                "needs": "What do you need from your partner?",
-                "needsPlaceholder": "Maybe you need space, attention, encouragement...",
-                "note": "Anything else?",
-                "notePlaceholder": "Write anything else that's on your mind..."
-            }
-        },
-        "selector": {
-            "groupLabel": "Mood selector",
-            "swipeHint": "Swipe to change",
-            "select": "Select {mood}"
-        },
-        "slider": {
-            "hint": "Rate from {min} to {max}"
-        },
-        "history": {
-            "backToCheckin": "Back to check-in",
-            "title": "Check-in history",
-            "description": "A quiet look at how you and your partner have been feeling.",
-            "noRelationship": "Connect with your partner first.",
-            "filters": {
-                "all": "All",
-                "you": "You",
-                "partner": "Partner"
-            },
-            "fallbackYou": "You",
-            "fallbackPartner": "Your partner",
-            "loading": "Loading history...",
-            "emptyTitle": "No check-ins yet.",
-            "emptyCta": "Create your first check-in",
-            "emptyFilter": {
-                "you": "You haven't checked in yet.",
-                "partner": "Your partner hasn't checked in yet."
-            }
-        },
-        "card": {
-            "expand": "Show more",
-            "collapse": "Show less",
-            "reflection": "Reflection",
-            "entries": "{count, plural, one {# entry} other {# entries}}",
-            "energy": "Energy",
-            "stress": "Stress",
-            "viewHistory": "View history ({count}x)"
-        },
-        "historyModal": {
-            "eyebrow": "Check-in history",
-            "title": "{name}'s mood journey",
-            "subtitle": "See the check-in changes saved today.",
-            "changes": "{count, plural, one {# change} other {# changes}}",
-            "today": "Today",
-            "loading": "Loading history...",
-            "emptyTitle": "No history yet",
-            "emptyDescription": "Changes to this check-in will show up here.",
-            "latest": "Latest",
-            "energy": "Energy {value}/{max}",
-            "stress": "Stress {value}/{max}",
-            "noExtraNotes": "No additional notes",
-            "footer": "Today's check-in change history"
-        }
+    "errors": {
+      "invalidCredentials": "Incorrect email or password",
+      "emailNotConfirmed": "Your email isn't confirmed yet. Check your inbox first.",
+      "emailTaken": "This email is already registered. Try signing in instead.",
+      "weakPassword": "That password is too weak. Try a stronger one.",
+      "rateLimited": "Too many attempts. Please wait a moment and try again.",
+      "invalidEmail": "Invalid email address",
+      "signupDisabled": "Sign up is currently disabled",
+      "userBanned": "This account has been disabled",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "nav": {
+    "items": {
+      "overview": "Overview",
+      "debates": "Debates",
+      "goals": "Goals",
+      "planner": "Planner",
+      "checkin": "Daily Check-in",
+      "notes": "Notes",
+      "wrapped": "Wrapped",
+      "countdown": "Countdown",
+      "profile": "Profile",
+      "activities": "Activities",
+      "qna": "Q&A",
+      "draw&guess": "Draw & Guess"
     },
-    "dashboard": {
-        "people": {
-            "you": "You",
-            "partner": "Partner"
-        },
-        "page": {
-            "checkinTitle": "How are you two?",
-            "openCheckin": "Open check-in",
-            "planningTitle": "Your planning",
-            "workspaceTitle": "Your Workspace"
-        },
-        "header": {
-            "notifications": "Notifications",
-            "notificationsUnread": "Notifications, {count} unread",
-            "daysTogether": "{count, plural, one {day together} other {days together}}",
-            "since": "Since {date}"
-        },
-        "waiting": {
-            "imageAlt": "A couple waiting for each other",
-            "instruction": "Share this invite code with your partner to start building your shared space on DUONEAR.",
-            "copy": "Copy invite code",
-            "copied": "Code copied",
-            "wrongPick": "Picked the wrong one? Delete this relationship to join with your partner's code.",
-            "deleteRelationship": "Delete this relationship",
-            "confirmDelete": "Delete \"{name}\" and its invite code? Afterwards you can create a new one or join with your partner's code.",
-            "partnerAlreadyJoined": "Your partner has already joined, so this relationship can't be cancelled from here.",
-            "deleteFailed": "Couldn't delete the relationship. Please try again.",
-            "deleting": "Deleting...",
-            "confirmYes": "Yes, delete"
-        },
-        "checkin": {
-            "now": "Now",
-            "stats": {
-                "energy": "energy",
-                "stress": "stressed"
-            },
-            "moodAlt": "{mood} mood",
-            "checkInCta": "Check in",
-            "noCheckin": "No check-in",
-            "notYet": "Not yet",
-            "sliderLabel": "Check-in history, last 7 days"
-        },
-        "planner": {
-            "plansLabel": "Plans",
-            "tabLabel": "Plan {number}: {title}",
-            "tabEmptyLabel": "Plan {number}: none yet",
-            "noPlan": "No plan yet",
-            "past": "Past",
-            "pastPlans": "Past plans",
-            "noHistory": "No past plans yet",
-            "allDay": "All day",
-            "open": "Open planner",
-            "emptyUpcomingTitle": "No upcoming plans",
-            "emptyTitle": "Your planner is empty",
-            "emptyUpcomingDescription": "Check your past plans or create a new one.",
-            "emptyDescription": "Add a date night or a trip first.",
-            "addPlan": "Plan"
-        },
-        "goals": {
-            "title": "Building goals",
-            "open": "Open goals",
-            "loadError": "Couldn't load goals",
-            "emptyTitle": "Nothing here yet.",
-            "emptyDescription": "Create your first shared goal.",
-            "totalSavings": "Total savings",
-            "acrossGoals": "across {count, plural, one {# goal} other {# goals}}"
-        },
-        "debates": {
-            "title": "Latest debate",
-            "open": "Open debates",
-            "loadError": "Couldn't load debates",
-            "emptyTitle": "No debates yet.",
-            "emptyDescription": "Start your first AI debate.",
-            "status": {
-                "active": "Ongoing",
-                "pending_verdict": "Awaiting verdict",
-                "resolved": "Resolved"
-            }
-        },
-        "qna": {
-            "title": "Latest question",
-            "open": "Open Q&A",
-            "loadError": "Couldn't load Q&A",
-            "emptyTitle": "No questions yet.",
-            "emptyDescription": "Answer your first question together."
-        }
+    "brandTagline": "Grow together.",
+    "workspace": "Workspace",
+    "subscription": "Subscription",
+    "locked": "Locked",
+    "managePlan": "Manage plan",
+    "waitingForPartner": "Waiting for partner",
+    "lockedHint": "Your space unlocks once your partner joins with the invite code.",
+    "yourRelationship": "Your relationship",
+    "relationshipQuote": "Every little moment you share becomes part of your story.",
+    "growingTogether": "Growing together",
+    "youInitial": "Y",
+    "partnerInitial": "P",
+    "closeMenu": "Close menu",
+    "logout": "Log out",
+    "loggingOut": "Logging out...",
+    "footer": "Grow together with DUONEAR"
+  },
+  "checkins": {
+    "moods": {
+      "happy": "Happy",
+      "neutral": "Neutral",
+      "sad": "Sad",
+      "tired": "Tired",
+      "stressed": "Stressed"
+    },
+    "details": {
+      "liked_today": "Liked today",
+      "disliked_today": "Didn't like today",
+      "needs_from_partner": "Needs from partner",
+      "note": "Note"
+    },
+    "validation": {
+      "moodInvalid": "Pick a mood",
+      "scoreRange": "Pick a value between {min} and {max}",
+      "textMax": "Must be at most {max} characters"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "page": {
+      "noRelationshipTitle": "Connect with your partner",
+      "noRelationshipDescription": "Connect your relationship first to start checking in with each other."
+    },
+    "form": {
+      "eyebrow": "Daily check-in",
+      "title": "How do you feel today?",
+      "updated": "Updated",
+      "backToDashboard": "Back to dashboard",
+      "unlimited": "Unlimited mood changes today",
+      "limitReached": "Daily mood limit reached",
+      "editCount": "{used}/{max} mood changes today",
+      "saving": "Saving...",
+      "submitLimit": "Daily limit reached",
+      "update": "Update check-in",
+      "save": "Save check-in",
+      "actions": {
+        "history": "View history",
+        "wellbeing": "How are you doing?",
+        "reflection": "Reflection"
+      },
+      "wellbeing": {
+        "title": "How are you doing?",
+        "description": "Take a moment to check in with your energy and stress.",
+        "energy": "Energy",
+        "energyMin": "Exhausted",
+        "energyMax": "Energetic",
+        "stress": "Stress",
+        "stressMin": "Relaxed",
+        "stressMax": "Very stressed"
+      },
+      "reflection": {
+        "title": "A little reflection",
+        "description": "A few thoughts can help you and your partner understand each other better.",
+        "liked": "What did you like today?",
+        "likedPlaceholder": "Something your partner did, something that made you smile...",
+        "disliked": "What didn't you like today?",
+        "dislikedPlaceholder": "Something that bothered you or felt difficult...",
+        "needs": "What do you need from your partner?",
+        "needsPlaceholder": "Maybe you need space, attention, encouragement...",
+        "note": "Anything else?",
+        "notePlaceholder": "Write anything else that's on your mind..."
+      }
+    },
+    "selector": {
+      "groupLabel": "Mood selector",
+      "swipeHint": "Swipe to change",
+      "select": "Select {mood}"
+    },
+    "slider": {
+      "hint": "Rate from {min} to {max}"
+    },
+    "history": {
+      "backToCheckin": "Back to check-in",
+      "title": "Check-in history",
+      "description": "A quiet look at how you and your partner have been feeling.",
+      "noRelationship": "Connect with your partner first.",
+      "filters": {
+        "all": "All",
+        "you": "You",
+        "partner": "Partner"
+      },
+      "fallbackYou": "You",
+      "fallbackPartner": "Your partner",
+      "loading": "Loading history...",
+      "emptyTitle": "No check-ins yet.",
+      "emptyCta": "Create your first check-in",
+      "emptyFilter": {
+        "you": "You haven't checked in yet.",
+        "partner": "Your partner hasn't checked in yet."
+      }
+    },
+    "card": {
+      "expand": "Show more",
+      "collapse": "Show less",
+      "reflection": "Reflection",
+      "entries": "{count, plural, one {# entry} other {# entries}}",
+      "energy": "Energy",
+      "stress": "Stress",
+      "viewHistory": "View history ({count}x)"
+    },
+    "historyModal": {
+      "eyebrow": "Check-in history",
+      "title": "{name}'s mood journey",
+      "subtitle": "See the check-in changes saved today.",
+      "changes": "{count, plural, one {# change} other {# changes}}",
+      "today": "Today",
+      "loading": "Loading history...",
+      "emptyTitle": "No history yet",
+      "emptyDescription": "Changes to this check-in will show up here.",
+      "latest": "Latest",
+      "energy": "Energy {value}/{max}",
+      "stress": "Stress {value}/{max}",
+      "noExtraNotes": "No additional notes",
+      "footer": "Today's check-in change history"
+    }
+  },
+  "dashboard": {
+    "people": {
+      "you": "You",
+      "partner": "Partner"
+    },
+    "page": {
+      "checkinTitle": "How are you two?",
+      "openCheckin": "Open check-in",
+      "planningTitle": "Your planning",
+      "workspaceTitle": "Your Workspace"
+    },
+    "header": {
+      "notifications": "Notifications",
+      "notificationsUnread": "Notifications, {count} unread",
+      "daysTogether": "{count, plural, one {day together} other {days together}}",
+      "since": "Since {date}"
+    },
+    "waiting": {
+      "imageAlt": "A couple waiting for each other",
+      "instruction": "Share this invite code with your partner to start building your shared space on DUONEAR.",
+      "copy": "Copy invite code",
+      "copied": "Code copied",
+      "wrongPick": "Picked the wrong one? Delete this relationship to join with your partner's code.",
+      "deleteRelationship": "Delete this relationship",
+      "confirmDelete": "Delete \"{name}\" and its invite code? Afterwards you can create a new one or join with your partner's code.",
+      "partnerAlreadyJoined": "Your partner has already joined, so this relationship can't be cancelled from here.",
+      "deleteFailed": "Couldn't delete the relationship. Please try again.",
+      "deleting": "Deleting...",
+      "confirmYes": "Yes, delete"
+    },
+    "checkin": {
+      "now": "Now",
+      "stats": {
+        "energy": "energy",
+        "stress": "stressed"
+      },
+      "moodAlt": "{mood} mood",
+      "checkInCta": "Check in",
+      "noCheckin": "No check-in",
+      "notYet": "Not yet",
+      "sliderLabel": "Check-in history, last 7 days"
     },
     "planner": {
-        "page": {
-            "title": "planner",
-            "description": "Plan the moments you want to remember.",
-            "createEvent": "Create event",
-            "noRelationshipTitle": "Connect with your partner",
-            "noRelationshipDescription": "Connect your relationship first to start planning meaningful moments together."
-        },
-        "people": {
-            "you": "You",
-            "partner": "Partner"
-        },
-        "calendar": {
-            "toggleMonthView": "Toggle month view",
-            "today": "Today",
-            "previousMonth": "Previous month",
-            "nextMonth": "Next month",
-            "previousWeek": "Previous week",
-            "nextWeek": "Next week",
-            "dayLabel": "{date}",
-            "dayLabelWithPlans": "{date}, has plans"
-        },
-        "list": {
-            "errorLabel": "Error",
-            "errorTitle": "Couldn't load your plans",
-            "emptyLabel": "Nothing planned yet",
-            "emptyTitle": "Give yourselves something to look forward to.",
-            "nextPlan": "Go to next plan · {date}"
-        },
-        "timeline": {
-            "ariaLabel": "Plans for {date}",
-            "count": "{count, plural, one {# plan} other {# plans}}",
-            "allDay": "All day",
-            "emptyDayTitle": "No plans on this day",
-            "emptyDayDescription": "Pick another date or add a new plan."
-        },
-        "card": {
-            "status": {
-                "inProgress": "In Progress",
-                "upcoming": "Upcoming",
-                "done": "Done"
-            },
-            "allDay": "All day",
-            "options": "Event options",
-            "deleteTitle": "Delete this event?",
-            "deleteWarning": "This action cannot be undone.",
-            "deleting": "Deleting...",
-            "confirmYes": "Yes, delete",
-            "noDescription": "No description."
-        },
-        "categories": {
-            "relationship": "Relationship",
-            "finance": "Finance",
-            "birthday": "Birthday",
-            "anniversary": "Anniversary",
-            "travel": "Travel",
-            "health": "Health",
-            "work": "Work",
-            "other": "Other"
-        },
-        "form": {
-            "eyebrow": "Couple planner",
-            "title": "Create a moment.",
-            "description": "Add something worth remembering to your shared calendar.",
-            "sections": {
-                "details": "Details",
-                "when": "When"
-            },
-            "fields": {
-                "title": "Event name",
-                "category": "Category",
-                "description": "Description",
-                "date": "Date",
-                "schedule": "Schedule",
-                "allDay": "All day",
-                "allDayHint": "No specific time",
-                "startTime": "Start time",
-                "endTime": "End time"
-            },
-            "placeholders": {
-                "title": "Anniversary dinner",
-                "description": "Dinner at our favorite restaurant..."
-            },
-            "footerNote": "Make memories together.",
-            "submit": "Create moment",
-            "submitting": "Creating..."
-        },
-        "validation": {
-            "titleMin": "Event name must be at least {min} characters",
-            "titleMax": "Event name must be at most {max} characters",
-            "descriptionMax": "Description must be at most {max} characters",
-            "dateRequired": "Please pick a date",
-            "endBeforeStart": "End time can't be earlier than start time"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This plan couldn't be found. It may have been deleted.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
+      "plansLabel": "Plans",
+      "tabLabel": "Plan {number}: {title}",
+      "tabEmptyLabel": "Plan {number}: none yet",
+      "noPlan": "No plan yet",
+      "past": "Past",
+      "pastPlans": "Past plans",
+      "noHistory": "No past plans yet",
+      "allDay": "All day",
+      "open": "Open planner",
+      "emptyUpcomingTitle": "No upcoming plans",
+      "emptyTitle": "Your planner is empty",
+      "emptyUpcomingDescription": "Check your past plans or create a new one.",
+      "emptyDescription": "Add a date night or a trip first.",
+      "addPlan": "Plan"
     },
     "goals": {
-        "page": {
-            "title": "Shared Goals",
-            "description": "Build something together.",
-            "noRelationshipTitle": "Connect with your partner",
-            "noRelationshipDescription": "You need to connect your relationship before creating shared goals."
-        },
-        "list": {
-            "filters": {
-                "all": "All",
-                "newest": "Newest",
-                "under": "< {amount}",
-                "over": "> {amount}"
-            },
-            "createGoal": "Create a new goal",
-            "emptyUnder": "No goals under {amount}.",
-            "emptyOver": "No goals over {amount}.",
-            "emptyDefault": "No goals found.",
-            "emptyHint": "Try another filter or create a new goal!",
-            "count": "{count, plural, one {# goal} other {# goals}}"
-        },
-        "card": {
-            "deleteTitle": "Delete “{title}”?",
-            "deleteWarning": "This action cannot be undone.",
-            "deleting": "Deleting...",
-            "deleteAria": "Delete goal",
-            "noTarget": "No target set yet",
-            "noTargetHint": "Add a target to start tracking"
-        },
-        "empty": {
-            "title": "Build something together.",
-            "description": "Create your first goal and reach everything together!"
-        },
-        "detail": {
-            "notFoundTitle": "Goal not found",
-            "notFoundDescription": "This goal may have been deleted or is no longer available.",
-            "backToGoals": "Back to goals",
-            "deleteGoal": "Delete goal",
-            "deleteConfirm": "Delete permanently?",
-            "deleting": "Deleting...",
-            "targetPill": "Target {amount}",
-            "categoryLabels": {
-                "wedding": "Wedding",
-                "house": "House",
-                "vacation": "Vacation",
-                "education": "Education",
-                "business": "Business",
-                "savings": "Shared Goal",
-                "personal": "Personal",
-                "other": "Goal"
-            },
-            "savingsEyebrow": "Shared savings",
-            "savingsTitle": "Growing together",
-            "contributeEyebrow": "Contribute",
-            "contributeTitle": "Add to shared savings",
-            "contributeDescription": "Every contribution brings you both one step closer to this goal.",
-            "checklistEyebrow": "Progress",
-            "checklistTitle": "Things to accomplish",
-            "activityEyebrow": "Activity",
-            "historyTitle": "Savings history"
-        },
-        "checklist": {
-            "eyebrow": "Together",
-            "title": "Checklist",
-            "markIncomplete": "Mark as incomplete",
-            "markComplete": "Mark as completed",
-            "percentCompleted": "{progress}% completed",
-            "allComplete": "Everything is complete",
-            "allDone": "All done",
-            "deleting": "Deleting...",
-            "deleteAria": "Delete checklist item: {title}",
-            "emptyTitle": "Nothing to check off yet",
-            "emptyDescription": "Add a small step and work toward this goal together.",
-            "placeholder": "Add a small step...",
-            "addAria": "Add checklist item",
-            "hint": "Press Enter to add"
-        },
-        "editForm": {
-            "eyebrow": "Editing goal",
-            "title": "Update the details",
-            "save": "Save changes",
-            "saving": "Saving..."
-        },
-        "summary": {
-            "label": "Total savings",
-            "description": "Saved together across all goals"
-        },
-        "form": {
-            "eyebrow": "Shared goal",
-            "title": "Build something together.",
-            "description": "Turn something you both want into a goal worth working toward.",
-            "sections": {
-                "details": "Details",
-                "target": "Target"
-            },
-            "fields": {
-                "title": "Goal name",
-                "category": "Category",
-                "description": "Description",
-                "targetAmount": "Target amount",
-                "deadline": "Deadline"
-            },
-            "placeholders": {
-                "title": "Our dream vacation",
-                "description": "Save together for our trip...",
-                "targetAmount": "10,000,000"
-            },
-            "footerNote": "Small steps. Shared dreams.",
-            "submit": "Create goal",
-            "submitting": "Creating..."
-        },
-        "categories": {
-            "personal": "Personal",
-            "vacation": "Vacation",
-            "wedding": "Wedding",
-            "house": "House",
-            "education": "Education",
-            "business": "Business",
-            "savings": "Savings",
-            "other": "Other"
-        },
-        "validation": {
-            "titleMin": "Goal name must be at least {min} characters",
-            "titleMax": "Goal name must be at most {max} characters",
-            "descriptionMax": "Description must be at most {max} characters",
-            "targetAmountPositive": "Target amount must be greater than 0"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This goal couldn't be found. It may have been deleted.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
-    },
-    "savings": {
-        "form": {
-            "amount": "Amount",
-            "required": "Required",
-            "note": "Note",
-            "optional": "Optional",
-            "placeholders": {
-                "amount": "500,000",
-                "note": "This week's savings..."
-            },
-            "successTitle": "Savings added",
-            "successHint": "Another little step toward your goal.",
-            "submit": "Add savings",
-            "submitting": "Adding savings...",
-            "footerNote": "Every contribution brings you two a little closer."
-        },
-        "history": {
-            "emptyTitle": "Nothing here yet",
-            "emptyDescription": "Contributions will appear here as you start saving together.",
-            "unknown": "Unknown",
-            "deleteTitle": "Delete this contribution?",
-            "deleteDetail": "+ {amount} from {name}",
-            "deleting": "Deleting...",
-            "deleteAria": "Delete contribution from {name}",
-            "together": "Together"
-        },
-        "progress": {
-            "eyebrow": "Shared savings",
-            "title": "Your progress together",
-            "savedTogether": "Saved together",
-            "target": "Target",
-            "completedTitle": "Goal completed",
-            "completedHint": "You made it together. ❤️",
-            "remaining": "{amount} to go",
-            "keepGrowing": "Keep growing together.",
-            "noTarget": "Keep saving together. Set a target to see your progress."
-        },
-        "validation": {
-            "amountRequired": "Enter an amount",
-            "amountPositive": "Amount must be greater than 0",
-            "noteMax": "Note must be at most {max} characters"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This contribution couldn't be found. It may have been deleted.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
-    },
-    "notes": {
-        "page": {
-            "title": "notes",
-            "description": "Keep the little thoughts and moments you want to remember together.",
-            "noRelationship": "You need to connect with your partner first."
-        },
-        "board": {
-            "emptyTitle": "No notes yet",
-            "emptyDescription": "Save ideas, plans, reminders, or little messages for your partner.",
-            "newEyebrow": "New note",
-            "newTitle": "Write something",
-            "titlePlaceholder": "Note title",
-            "contentPlaceholder": "Write a note, idea, or message for your partner...",
-            "categoryPlaceholder": "category",
-            "footerNote": "This note will be saved for both of you.",
-            "saving": "Saving...",
-            "save": "Save note",
-            "writeNew": "Write a new note"
-        },
-        "card": {
-            "noteLabel": "Note",
-            "someone": "Someone",
-            "favoriteAdd": "Add to favorites",
-            "favoriteRemove": "Remove from favorites",
-            "pinAdd": "Pin note",
-            "pinRemove": "Unpin note",
-            "titlePlaceholder": "Note title",
-            "contentPlaceholder": "Write a note...",
-            "categoryPlaceholder": "Category (optional)",
-            "addChecklistPlaceholder": "Add checklist...",
-            "addItemAria": "Add checklist item",
-            "markComplete": "Mark as completed",
-            "markIncomplete": "Mark as incomplete",
-            "deleteItemAria": "Delete checklist item: {content}",
-            "deleting": "Deleting...",
-            "deleteConfirm": "Are you sure?",
-            "moreItems": "+{count} more"
-        },
-        "time": {
-            "justNow": "Just now",
-            "minutesAgo": "{count}m ago",
-            "hoursAgo": "{count}h ago",
-            "daysAgo": "{count}d ago"
-        },
-        "validation": {
-            "titleRequired": "Note title is required",
-            "titleMax": "Note title must be at most {max} characters",
-            "contentMax": "Note must be at most {max} characters",
-            "categoryMax": "Category must be at most {max} characters",
-            "checklistItemRequired": "Checklist item can't be empty"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This note couldn't be found. It may have been deleted.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
-    },
-    "profile": {
-        "page": {
-            "title": "Profile",
-            "description": "Manage your profile and relationship"
-        },
-        "form": {
-            "avatarAlt": "Avatar",
-            "yourName": "Your name",
-            "changePhoto": "Change photo",
-            "uploading": "Uploading",
-            "photoHint": "PNG, JPG, or WEBP · Max {max}MB",
-            "displayName": "Display name",
-            "saving": "Saving",
-            "nameSaved": "Name updated.",
-            "avatarErrors": {
-                "invalidType": "Use PNG, JPG, or WEBP.",
-                "tooLarge": "Max file size is {max}MB."
-            }
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
-    },
-    "relationship": {
-        "form": {
-            "title": "Relationship",
-            "description": "The details of your shared space.",
-            "nameLabel": "Relationship name",
-            "namePlaceholder": "e.g. Tika & Farel",
-            "startedAtLabel": "Together since",
-            "saving": "Saving",
-            "save": "Save changes",
-            "saved": "Relationship updated."
-        },
-        "onboarding": {
-            "choose": {
-                "title": "Where do you want to start?",
-                "description": "DUONEAR only works once you and your partner are connected.",
-                "groupLabel": "Relationship setup"
-            },
-            "choices": {
-                "create": {
-                    "title": "Create a new relationship",
-                    "description": "Start a new space and invite your partner."
-                },
-                "join": {
-                    "title": "Join with a code",
-                    "description": "Enter the code from your partner."
-                }
-            },
-            "name": {
-                "title": "What's your relationship called?",
-                "description": "Pick a name you both like. You can change it later.",
-                "label": "Relationship name",
-                "hint": "At least {min} characters, at most {max}."
-            },
-            "date": {
-                "title": "When did your relationship start?",
-                "description": "We use this date to count your days together.",
-                "label": "Start date"
-            },
-            "join": {
-                "title": "Enter your invite code",
-                "description": "Ask your partner for the 8-character code from their DUONEAR account.",
-                "label": "Invite code"
-            },
-            "next": "Continue",
-            "submit": "Finish"
-        },
-        "delete": {
-            "title": "Delete relationship",
-            "warning": "Deleting a relationship permanently erases all of your shared data (goals, check-ins, Q&A, planner, countdown, debates, and subscription). Your partner doesn't need to approve, and this can't be undone.",
-            "open": "Delete relationship",
-            "confirmPrompt": "Type <name>{relationshipName}</name> to confirm",
-            "deleting": "Deleting...",
-            "confirm": "Delete permanently"
-        },
-        "validation": {
-            "nameRequired": "Relationship name is required",
-            "nameMin": "Relationship name must be at least {min} characters",
-            "nameMax": "Relationship name must be at most {max} characters",
-            "startedAtRequired": "Please enter the date you got together",
-            "startedAtInvalid": "Invalid date",
-            "startedAtTooOld": "Date can't be more than {years} years ago",
-            "startedAtFuture": "Date can't be in the future",
-            "inviteCodeRequired": "Invite code is required",
-            "inviteCodeInvalid": "Invalid invite code"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This relationship couldn't be found. It may have been deleted.",
-            "confirmationMismatch": "Name doesn't match.",
-            "partnerAlreadyJoined": "Your partner has already joined, so this relationship can't be cancelled from here.",
-            "network": "Connection problem. Check your internet and try again.",
-            "noRelationship": "You're not part of a relationship yet.",
-            "alreadyInRelationship": "You're already in a relationship. Refresh the page to continue.",
-            "invalidInviteCode": "That invite code isn't valid. Double-check it with your partner.",
-            "relationshipFull": "This relationship already has two members.",
-            "unknown": "Something went wrong. Please try again."
-        }
-    },
-    "activities": {
-        "page": {
-            "title": "Activities",
-            "description": "See the little moments and activities you share together.",
-            "noRelationship": "You need to connect with your partner first."
-        },
-        "feed": {
-            "someone": "Someone",
-            "emptyTitle": "No activity yet",
-            "emptyDescription": "All activities from you and your partner will appear here.",
-            "loadMore": "Load more",
-            "loadingMore": "Loading activities..."
-        },
-        "time": {
-            "justNow": "Just now",
-            "minutesAgo": "{count}m ago",
-            "hoursAgo": "{count}h ago",
-            "daysAgo": "{count}d ago"
-        },
-        "types": {
-            "goal_created": "created a new goal “{goal}”",
-            "goal_updated": "updated the goal “{goal}”",
-            "goal_deleted": "deleted the goal “{goal}”",
-            "saving_added": "saved {amount} for “{goal}”",
-            "saving_deleted": "deleted savings of {amount} from “{goal}”",
-            "checkin_added": "completed today's mood check-in",
-            "checkin_updated": "updated their mood check-in",
-            "plan_created": "created a plan “{plan}”",
-            "plan_updated": "updated the plan “{plan}”",
-            "plan_deleted": "deleted the plan “{plan}”",
-            "checklist_completed": "completed “{item}” in the goal “{goal}”",
-            "checklist_uncompleted": "unchecked “{item}” in the goal “{goal}”",
-            "note_created": "created a note “{note}”",
-            "note_updated": "updated the note “{note}”",
-            "note_deleted": "deleted the note “{note}”"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Couldn't load activities. Please try again."
-        }
+      "title": "Building goals",
+      "open": "Open goals",
+      "loadError": "Couldn't load goals",
+      "emptyTitle": "Nothing here yet.",
+      "emptyDescription": "Create your first shared goal.",
+      "totalSavings": "Total savings",
+      "acrossGoals": "across {count, plural, one {# goal} other {# goals}}"
     },
     "debates": {
-        "page": {
-            "title": "AI Debates",
-            "subtitle": "Resolve disagreements",
-            "noRelationship": "You need to connect with your partner first."
-        },
-        "status": {
-            "active": "Active",
-            "pending_verdict": "Thinking",
-            "resolved": "Resolved",
-            "archived": "Archived"
-        },
-        "personas": {
-            "formal": {
-                "label": "Formal",
-                "description": "Neutral & structured"
-            },
-            "lembut": {
-                "label": "Lembut",
-                "description": "Calm & empathetic"
-            },
-            "kasar": {
-                "label": "Nyeletuk",
-                "description": "Casual & witty"
-            },
-            "lebay": {
-                "label": "Lebay",
-                "description": "Expressive & dramatic"
-            }
-        },
-        "list": {
-            "filters": {
-                "all": "All",
-                "today": "Today",
-                "in_progress": "In progress",
-                "resolved": "Resolved"
-            },
-            "count": "{count, plural, one {# debate} other {# debates}}",
-            "aiMediated": "AI mediated",
-            "mediatorAlt": "DUONEAR mediator",
-            "deleteAria": "Delete {title}",
-            "cancelDeleteAria": "Cancel delete",
-            "viewMode": {
-                "groupLabel": "Debate view mode",
-                "cards": "Card view",
-                "list": "List view"
-            },
-            "carousel": {
-                "goTo": "Go to debate {number}",
-                "previous": "Previous debate",
-                "next": "Next debate"
-            },
-            "pagination": {
-                "previous": "Previous page",
-                "next": "Next page"
-            },
-            "create": {
-                "button": "Create debate",
-                "limitReached": "Limit reached",
-                "tooltip": "Start a new debate",
-                "limitTitle": "Monthly limit reached ({used}/{max})"
-            },
-            "empty": {
-                "all": {
-                    "title": "No debates yet.",
-                    "description": "Start your first debate whenever you need a little help finding common ground."
-                },
-                "today": {
-                    "title": "No debates today.",
-                    "description": "Start a conversation whenever you need a little help finding common ground."
-                },
-                "in_progress": {
-                    "title": "Nothing in progress.",
-                    "description": "Your active debates will appear here."
-                },
-                "resolved": {
-                    "title": "No resolved debates.",
-                    "description": "Resolved conversations will appear here."
-                }
-            }
-        },
-        "room": {
-            "you": "You",
-            "partnerFallback": "Partner",
-            "backToList": "Back to discussions",
-            "mediator": {
-                "menuLabel": "Mediator menu",
-                "open": "Open mediator menu",
-                "close": "Close mediator menu",
-                "ask": "Ask AI",
-                "asking": "AI is replying",
-                "history": "View answers",
-                "end": "End discussion",
-                "providerLabel": "AI provider",
-                "providerAuto": "Auto",
-                "label": "{persona} mediator",
-                "tapHint": "Tap the AI avatar to open the menu",
-                "hintWaitAi": "Wait for the AI to finish replying first",
-                "hintNoAi": "No answers from the AI yet",
-                "confirmTitle": "End this discussion?",
-                "confirmBody": "The discussion will be closed and DUONEAR AI will prepare a final verdict for you both.",
-                "confirmYes": "Yes, end it"
-            },
-            "partners": {
-                "groupLabel": "Switch between partners",
-                "showLatest": "Show {name}'s latest message"
-            },
-            "bubble": {
-                "emptyYou": "You haven't sent a message yet.",
-                "emptyPartner": "{name} hasn't sent a message yet.",
-                "previous": "{count, plural, one {# earlier message} other {# earlier messages}}",
-                "tapHint": "Tap an avatar to see the conversation"
-            },
-            "pocket": {
-                "eyebrow": "Memory pocket",
-                "title": "{name}'s thoughts",
-                "close": "Close memory pocket"
-            },
-            "empty": {
-                "title": "Start with what you feel.",
-                "description": "There is no need to be right here. Just say what is on your mind."
-            },
-            "ai": {
-                "waiting": "Waiting for AI response...",
-                "requesting": "{name} is requesting AI assistance",
-                "sendFirst": "Send a message before asking the AI",
-                "sendAgain": "Send a new message before asking the AI again",
-                "failed": "AI failed to respond.",
-                "retryShort": "Retry"
-            }
-        },
-        "aiMemory": {
-            "eyebrow": "Memory pocket",
-            "title": "DUONEAR AI",
-            "count": "{count, plural, one {# saved response} other {# saved responses}}",
-            "close": "Close AI memory pocket"
-        },
-        "composer": {
-            "placeholderBusy": "Waiting for the mediator...",
-            "placeholder": "Say what's on your mind...",
-            "send": "Share thought",
-            "hintDesktop": "Enter to share · Shift + Enter for a new line",
-            "hintMobile": "Enter to share",
-            "mediatorListening": "The mediator is listening...",
-            "partnerInvited": "{name} invited the mediator",
-            "partnerFallback": "Your partner",
-            "shareAnother": "Share another thought to invite the mediator again.",
-            "preparing": "The mediator is preparing your resolution.",
-            "ended": "This discussion has ended."
-        },
-        "create": {
-            "dialogLabel": "Create debate",
-            "eyebrow": "New debate",
-            "titleStep1": "What do you want to talk about?",
-            "titleStep2": "Choose your mediator",
-            "closeAria": "Close create debate modal",
-            "swipeHint": "Swipe to change persona",
-            "placeholder": "e.g. Where should we spend New Year's Eve?",
-            "continue": "Continue",
-            "creating": "Creating...",
-            "start": "Start debate",
-            "selectPersona": "Select {name}"
-        },
-        "intro": {
-            "perspectives": "Two perspectives",
-            "topic": "Topic",
-            "yourMediator": "Your mediator",
-            "middle": "Find a place in the middle"
-        },
-        "overlay": {
-            "resolutionTag": "Resolution",
-            "closeAria": "Close AI response",
-            "eyebrow": "{persona} mediator",
-            "processingResolution": "Finding your middle ground",
-            "processingComment": "Listening to both sides",
-            "subtitleVerdict": "DUONEAR AI is preparing the final verdict.",
-            "subtitleRequester": "{name} invited DUONEAR AI into the discussion.",
-            "subtitleDefault": "DUONEAR is reading both perspectives.",
-            "doneResolution": "A calmer place to meet in the middle.",
-            "doneComment": "Here is what DUONEAR heard.",
-            "disclaimer": "● AI responses can make mistakes"
-        },
-        "message": {
-            "someone": "Someone",
-            "strongerArgument": "Stronger argument",
-            "facts": "Facts",
-            "perspectives": "Perspectives",
-            "commonGround": "Common ground"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This debate couldn't be found. It may have been deleted.",
-            "roomLimitReached": "You've reached the limit of {max} debate rooms this month. Upgrade to create more.",
-            "rateLimited": "Too many requests. Please wait a moment and try again.",
-            "aiFailed": "The AI couldn't respond. Please try again.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
+      "title": "Latest debate",
+      "open": "Open debates",
+      "loadError": "Couldn't load debates",
+      "emptyTitle": "No debates yet.",
+      "emptyDescription": "Start your first AI debate.",
+      "status": {
+        "active": "Ongoing",
+        "pending_verdict": "Awaiting verdict",
+        "resolved": "Resolved"
+      }
     },
     "qna": {
-        "notConnected": {
-            "title": "Not connected yet",
-            "description": "Connect with your partner first to start using Q&A together."
-        },
-        "menu": {
-            "title": "Q&A",
-            "subtitle": "A little closer",
-            "activeEyebrow": "Session in progress",
-            "waitingTitle": "Your partner is waiting :)",
-            "continueTitle": "Let's continue this conversation.",
-            "waitingBody": "It's your turn to answer now.",
-            "continueBody": "One of you already started a Q&A session. Let's continue.",
-            "continueCta": "Continue session",
-            "historyHint": "Conversations you've started",
-            "categoryHint": "Pick something to talk about together",
-            "tabCategories": "Categories",
-            "tabHistory": "History"
-        },
-        "session": {
-            "eyebrow": "Q&A",
-            "title": "Answer anything.",
-            "backAria": "Back to Q&A",
-            "endedEyebrow": "Session over",
-            "endedTitle": "This session has ended.",
-            "endedBody": "There's no conversation in progress. You can go back to Q&A and pick something you'd like to talk about.",
-            "backCta": "Back to Q&A",
-            "preparing": "Preparing session"
-        },
-        "categories": {
-            "love_and_us": {
-                "name": "Love & Us",
-                "description": "About the two of you"
-            },
-            "deep_talk": {
-                "name": "Deep Talk",
-                "description": "Deeper, more reflective conversations"
-            },
-            "future": {
-                "name": "Future",
-                "description": "Plans & hopes ahead"
-            },
-            "memories": {
-                "name": "Memories",
-                "description": "Memories & precious moments"
-            },
-            "fun_and_random": {
-                "name": "Fun & Random",
-                "description": "Light, random, and fun"
-            }
-        },
-        "picker": {
-            "groupLabel": "Choose a category",
-            "previous": "Previous category",
-            "next": "Next category",
-            "select": "Choose {name}",
-            "swipeHint": "Swipe to change",
-            "tapToStart": "Tap to start"
-        },
-        "card": {
-            "shuffling": "Shuffling the question",
-            "change": "Change",
-            "rerollExhausted": "No more questions in this category. You can't reroll again."
-        },
-        "answer": {
-            "mine": "Your answer",
-            "syncing": "Syncing your answers...",
-            "waitingPartner": "Waiting for your partner to answer...",
-            "privacy": "Private until you both answer",
-            "placeholder": "Write what you're thinking...",
-            "partnerAnswered": "Your partner has answered. Answer now to see their response.",
-            "submit": "Submit answer"
-        },
-        "reveal": {
-            "loading": "Loading answers",
-            "myAnswer": "Your answer",
-            "meBadge": "You",
-            "partnerAnswer": "Your partner's answer",
-            "partnerBadge": "Partner",
-            "newQuestion": "New question",
-            "close": "Close"
-        },
-        "history": {
-            "emptyTitle": "No stories yet",
-            "emptyDescription": "Answers from your conversations will be saved here.",
-            "me": "You",
-            "partner": "Partner",
-            "deleteAria": "Delete session",
-            "delete": "Delete",
-            "previousPage": "Previous page",
-            "nextPage": "Next page"
-        },
-        "errors": {
-            "notAuthenticated": "Your session has expired. Please sign in again.",
-            "forbidden": "You don't have permission to do that.",
-            "invalidInput": "Some details look invalid. Check them and try again.",
-            "notFound": "This session couldn't be found. It may have been deleted.",
-            "exhausted": "No more questions in this category. Try another one.",
-            "network": "Connection problem. Check your internet and try again.",
-            "unknown": "Something went wrong. Please try again."
-        }
-    },
-    "aiAssistant": {
-        "loading": "Loading DUONEAR AI...",
-        "connectTitle": "Connect with your partner first",
-        "connectDescription": "DUONEAR AI needs a connected relationship to understand your shared context.",
-        "premiumDescription": "A personal assistant to help you understand your relationship, recognize patterns, and discover new perspectives.",
-        "premiumTitle": "Available on Plus & Pro",
-        "premiumUpgrade": "Upgrade to use DUONEAR AI and get more personalized insights.",
-        "disclaimer": "DUONEAR AI can make mistakes",
-        "dailyCount": "{used}/{limit} messages today",
-        "welcome": "Tell me about your relationship.",
-        "welcomeDescription": "Ask anything about your relationship. DUONEAR AI can use context from mood check-ins, goals, the planner, Q&A, and previous conversations.",
-        "limitTomorrow": "You have reached your daily limit of {limit} messages. Try again tomorrow.",
-        "emptyMessages": "No messages yet",
-        "emptyMessagesHint": "Start a conversation using the field below.",
-        "sendError": "Failed to send the message. Please try again.",
-        "limitUpgrade": "You have reached your daily limit of {limit} messages. Try again tomorrow, or upgrade for a higher limit.",
-        "limitReached": "Daily message limit reached",
-        "tryTomorrow": "Try again tomorrow to continue the conversation.",
-        "placeholder": "Ask something...",
-        "send": "Send message",
-        "assistantLabel": "Relationship assistant",
-        "recentChat": "Recent chat",
-        "newChat": "New chat",
-        "backDashboard": "Back to dashboard",
-        "dailyUsage": "Daily usage",
-        "openSidebar": "Open sidebar",
-        "closeSidebar": "Close sidebar",
-        "noConversations": "No conversations yet",
-        "startConversation": "Start a new conversation with DUONEAR AI.",
-        "untitled": "New conversation",
-        "confirmDelete": "Confirm deletion",
-        "delete": "Delete conversation",
-        "typing": "DUONEAR AI is typing",
-        "get_mood_summary": "Mood Check-in",
-        "get_goals_summary": "Couple Goals",
-        "get_qna_history": "Q&A History",
-        "get_debate_history": "AI Debate History",
-        "get_planner_events": "Planner",
-        "copyReply": "Copy reply",
-        "copied": "Copied",
-        "copy": "Copy"
-    },
-    "featureUi": {
-        "loadingSubscription": "Loading subscription...",
-        "notConnectedYet": "Not connected yet",
-        "connectWithYourPartnerBeforeManagingYourDuonearSubscription": "Connect with your partner before managing your DUONEAR subscription.",
-        "unlimited": "Unlimited",
-        "10MessagesRoom": "10 messages / room",
-        "3MessagesRoom": "3 messages / room",
-        "unlimitedMonth": "Unlimited / month",
-        "10RoomsMonth": "10 rooms / month",
-        "3RoomsMonth": "3 rooms / month",
-        "3Countdowns": "3 countdowns",
-        "10EditsDay": "10 edits / day",
-        "3EditsDay": "3 edits / day",
-        "allCustom": "All + custom",
-        "5TemplatesCustom": "5 templates + custom",
-        "2FreeTemplates": "2 free templates",
-        "subscription": "Subscription",
-        "premiumTrial": "Premium trial",
-        "yourPremiumAccessIsActive": "Your premium access is active.",
-        "fullAccessToEverythingInDuonear": "Full access to everything in DUONEAR.",
-        "moreRoomForYourRelationship": "More room for your relationship.",
-        "theEssentialsForStayingConnected": "The essentials for staying connected.",
-        "endsToday": "Ends today",
-        "endsOn": "Ends on",
-        "currentAccess": "Current access",
-        "yourAvailableFeatures": "Your available features",
-        "freeExperience": "Free experience",
-        "trialAlreadyUsed": "Trial already used",
-        "tryDuonearForFree": "Try DUONEAR+ for free",
-        "youHaveAlreadyUsedYour3DayPremiumTrial": "You have already used your 3-day premium trial.",
-        "enjoyPlusAccessFor3DaysAtNoCost": "Enjoy Plus access for 3 days at no cost.",
-        "activating": "Activating...",
-        "startTrial": "Start trial",
-        "trialActive": "Trial active",
-        "duonearPlan": "DUONEAR plan",
-        "keepYourPremiumMomentsGoing": "Keep your premium moments going.",
-        "makeMoreSpaceForYourRelationship": "Make more space for your relationship.",
-        "moreRoomForDebatesCountdownsCheckInsAndMemoriesYouWantToKeepTogether": "More room for debates, countdowns, check-ins, and memories you want to keep together.",
-        "explorePremium": "Explore Premium",
-        "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR gives you more room for the moments that matter.",
-        "privateForTwo": "Private for two",
-        "connectWithYourPartnerBeforeCreatingASharedCountdown": "Connect with your partner before creating a shared countdown.",
-        "newMoment": "New moment",
-        "createANewCountdown": "Create a new countdown",
-        "close": "Close",
-        "countdownLimitReached": "Countdown limit reached",
-        "maximum": "Maximum",
-        "activeCountdowns": "active countdowns.",
-        "youAreNotConnectedWithAPartnerYet": "You are not connected with a partner yet.",
-        "drawGuessAndGrowYourChemistry": "Draw, guess, and grow your chemistry",
-        "backToDashboard": "Back to dashboard",
-        "back": "Back",
-        "chooseYourPlan": "Choose your plan",
-        "pickWhatFitsTheTwoOfYou": "Pick what fits the two of you.",
-        "changeAnytime": "Change anytime.",
-        "noLongTermCommitment": "No long-term commitment.",
-        "popular": "Popular",
-        "month": "/ month",
-        "introPrice": "Intro price",
-        "noPaymentRequired": "No payment required",
-        "whatSIncluded": "What's included.",
-        "activatingTrial": "Activating trial...",
-        "tryPlusFreeFor3Days": "Try Plus free for 3 days",
-        "freePlan": "Free plan",
-        "choose": "Choose",
-        "chooseAPlanToSeeItsDetailsAndPrice": "Choose a plan to see its details and price.",
-        "preparingYourWrapped": "Preparing your wrapped...",
-        "connectWithYourPartner": "Connect with your partner",
-        "connectYourRelationshipFirstToCreateYourSharedWrapped": "Connect your relationship first to create your shared wrapped.",
-        "startYourStory": "Start your story",
-        "setYourRelationshipStartDateFirstToCreateYourWrapped": "Set your relationship start date first to create your wrapped.",
-        "yourNextMoment": "Your next moment",
-        "countdownMenu": "Countdown menu",
-        "delete": "Delete",
-        "momentCompleted": "Moment completed",
-        "metUp": "Met up",
-        "anotherMomentToRemember": "Another moment to remember.",
-        "theMomentIsHere": "The moment is here",
-        "theDayYouHaveBeenWaitingForIsHere": "The day you have been waiting for is here",
-        "timeToMarkThisMoment": "Time to mark this moment.",
-        "markAsMetUp": "Mark as met up",
-        "countingDownTo": "Counting down to",
-        "together": "Together",
-        "failedToLoadCountdown": "Failed to load countdown",
-        "refreshThePageAndTryAgain": "Refresh the page and try again.",
-        "noCountdownsYet": "No countdowns yet",
-        "createACountdownForAMomentYouAreLookingForwardToTogether": "Create a countdown for a moment you are looking forward to together.",
-        "createCountdown": "Create Countdown",
-        "previousCountdown": "Previous countdown",
-        "nextCountdown": "Next countdown",
-        "createCountdown2": "Create countdown",
-        "distance": "Distance",
-        "madeWithDuonear": "made with DUONEAR",
-        "coupleCountdown": "Couple countdown",
-        "countTheDays": "Count the days.",
-        "createSomethingWorthWaitingForAndMakeTheDistanceFeelALittleCloser": "Create something worth waiting for and make the distance feel a little closer.",
-        "moment": "Moment",
-        "title": "Title",
-        "meetUpInJakarta": "Meet up in Jakarta",
-        "meetingLocation": "Meeting location",
-        "optionalWhereYouWillMeet2": "Optional · Where you will meet.",
-        "description": "Description",
-        "canTWaitToSeeYou": "Can't wait to see you...",
-        "optionalAddALittleNoteForThisMoment": "Optional · Add a little note for this moment.",
-        "when": "When",
-        "meetupDate": "Meetup date",
-        "chooseTheDateYouAreLookingForwardTo": "Choose the date you are looking forward to.",
-        "time": "Time",
-        "travelDistance": "Travel distance",
-        "optionalTheTravelDistanceBetweenYou": "Optional · The travel distance between you.",
-        "failedToSaveTheCountdownTryAgain": "Failed to save the countdown. Try again.",
-        "thisMomentWillBeSharedBetweenYouTwo": "This moment will be shared between you two.",
-        "cancel": "Cancel",
-        "creating": "Creating...",
-        "shareCountdown": "Share countdown",
-        "fixed91610801920": "Fixed 9:16 · 1080 × 1920",
-        "fixed91610801920Px": "Fixed 9:16 · 1080 × 1920 px",
-        "processing": "Processing...",
-        "download": "Download",
-        "share": "Share",
-        "preparingFinalVerdict": "Preparing final verdict",
-        "aiIsAnalyzing": "AI is analyzing",
-        "correctGuesses": "Correct guesses",
-        "viewAchievementCard": "View achievement card",
-        "achievementCard": "Achievement card",
-        "correctGuesses2": "correct guesses",
-        "madeWithDuonear2": "made with duonear",
-        "shareYourChemistry": "Share your chemistry",
-        "clue": "Clue",
-        "oneMoreLetterWillBeRevealedAfter30Seconds": "One more letter will be revealed after 30 seconds.",
-        "allCluesAreRevealed": "All clues are revealed.",
-        "you": "You",
-        "isChoosingAWord": "is choosing a word...",
-        "round": "Round",
-        "draw": "Draw:",
-        "youAreDrawing": "You are drawing",
-        "finished": "Finished",
-        "timeIsUp": "Time is up",
-        "theAnswer": "The answer:",
-        "youHaveSolvedAllTheWordsStayTunedForNewOnes": "🎉 You have solved all the words! Stay tuned for new ones.",
-        "endGame": "End game",
-        "guesses": "Guesses",
-        "guessTheDrawing": "Guess the drawing...",
-        "notQuiteRightTryAgain": "Not quite right. Try again! 💪",
-        "thisRoundHasEnded": "This round has ended.",
-        "failedToSubmitYourGuessTryAgain": "Failed to submit your guess. Try again.",
-        "yourPartnerIsGuessingYourDrawing": "Your partner is guessing your drawing...",
-        "noGuessesYet": "No guesses yet.",
-        "takeTurnsDrawingAndGuessing": "Take turns drawing and guessing",
-        "eachCorrectGuessAdds": "Each correct guess adds",
-        "forBothOfYou": "for both of you.",
-        "of": "of",
-        "yourPartnerMustJoinBeforeYouCanPlay": "Your partner must join before you can play.",
-        "startGame": "Start game",
-        "failedToStartTheGameTryAgain": "Failed to start the game. Try again.",
-        "correctGuess": "Correct guess",
-        "correctGuess2": "Correct guess",
-        "gotItRight": "got it right!",
-        "theAnswerIs": "The answer is",
-        "points": "Points",
-        "viewDrawing": "View drawing",
-        "yourTurnToDraw": "Your turn to draw",
-        "chooseAWord": "Choose a word",
-        "yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose": "Your partner cannot see these choices. The 60-second timer starts when you choose.",
-        "failedToChooseAWordTryAgain": "Failed to choose a word. Try again.",
-        "paymentSuccessful": "Payment successful 🎉",
-        "isNowActiveForBothOfYou": "is now active for both of you.",
-        "paymentExpired": "Payment expired.",
-        "paymentFailed": "Payment failed.",
-        "tryAgain": "Try again",
-        "waitingForPayment": "Waiting for payment...",
-        "completeYourPaymentInTheOpenedTabThisPageWillUpdateAutomaticallyOncePaymentIsDetected": "Complete your payment in the opened tab. This page will update automatically once payment is detected.",
-        "openPaymentPage": "Open payment page",
-        "changePlan": "Change plan",
-        "youSelected": "You selected",
-        "30Days": "/ 30 days",
-        "phoneNumber": "Phone number",
-        "requiredByThePaymentProviderForYourReceiptNotStoredInDuonear": "Required by the payment provider for your receipt. Not stored in DUONEAR.",
-        "qrisVirtualAccountsAndEWalletsProcessedByMayar": "QRIS, virtual accounts, and e-wallets · processed by Mayar",
-        "screenTimeIcon": "Screen time icon",
-        "youHaveReachedTheHighestTier": "You have reached the highest tier.",
-        "shape": "Shape",
-        "theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice": "The shape has not been saved to your account. It is still updated on this device.",
-        "color": "Color",
-        "default": "Default",
-        "customColor": "Custom color",
-        "chooseACustomColor": "Choose a custom color",
-        "animation": "Animation",
-        "pulsingGlowAndTwinklingSparkles": "Pulsing glow and twinkling sparkles",
-        "iconAnimation": "Icon animation",
-        "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Your tier increases automatically with shared time. Shape, color, and animation are saved on this device.",
-        "cardAppearance": "Card appearance",
-        "chooseTheLookForYourCountdown": "Choose the look for your countdown",
-        "custom": "Custom",
-        "presets": "Presets",
-        "styles": "styles",
-        "yourOwnPalette": "Your own palette",
-        "createAGradientThatFeelsLikeYours": "Create a gradient that feels like yours.",
-        "active": "Active",
-        "preview": "Preview",
-        "nextMeetup": "Next meetup",
-        "aLittleCloser": "A little closer",
-        "saving": "Saving...",
-        "applyCustomPalette": "Apply custom palette",
-        "makeItYours": "Make it yours",
-        "unlockCustomColorsAndPremiumTemplatesWithDuonearPremium": "Unlock custom colors and premium templates with DUONEAR Premium.",
-        "yourTrialIsEndingSoon": "Your trial is ending soon",
-        "yourPremiumAccessIsEndingSoon": "Your premium access is ending soon",
-        "today": "today",
-        "days": "days",
-        "afterThatPremiumFeaturesWillBeLockedAgain": "After that, premium features will be locked again.",
-        "upgradeToPremium": "Upgrade to Premium",
-        "maybeLater": "Maybe later",
-        "proActive": "Pro active",
-        "plusActive": "Plus active",
-        "upgradeToUnlockMore": "Upgrade to unlock more",
-        "premiumTrialIsActive": "Premium trial is active! 🎉",
-        "unlimitedAiDebate": "✨ Unlimited AI Debate",
-        "unlimitedCountdown": "✨ Unlimited Countdown",
-        "customTemplateShareCard": "✨ Custom template share card",
-        "unlimitedMoodCheckIn": "✨ Unlimited mood check-in",
-        "startExploring": "Start exploring",
-        "aChapterAbout": "A chapter about",
-        "stillBecomingAStory": "still becoming a story",
-        "sharedTime": "Shared time",
-        "theFeelingYouShared": "The feeling you shared",
-        "checkIns": "check-ins",
-        "theMilesYouCrossed": "The miles you crossed",
-        "visits": "visits",
-        "kilometers": "kilometers",
-        "somethingYouAreBuilding": "Something you are building",
-        "goals": "goals",
-        "distanceBecameSmaller": "Distance became smaller",
-        "everyTimeYouShowedUp": "every time you showed up.",
-        "haveBeenTogetherFor": "have been together for",
-        "andStillCounting": "and still counting",
-        "timesMet": "times met",
-        "kmTraveled": "km traveled",
-        "mostFrequentMood": "most frequent mood",
-        "of2": "of",
-        "sharedSavings": "shared savings",
-        "coupleGoals": "couple goals",
-        "daysAcrossTheDistance": "days across the distance",
-        "stillTogether": "still, together.",
-        "somewhereBetweenHereAndThere": "Somewhere between here and there",
-        "twoPlacesOneStory": "two places · one story",
-        "daysYouStayedClose": "Days you stayed close",
-        "mostFelt": "Most felt",
-        "placesBetweenYou": "Places between you",
-        "visits2": "Visits",
-        "timesTogether": "times together",
-        "kilometersCrossed": "kilometers crossed",
-        "thingsYouReBuilding": "Things you're building",
-        "theNightMadeTheDistanceVisible": "The night made the distance visible.",
-        "loveMadeItFeelSmaller": "Love made it feel smaller.",
-        "aRecordOfTwo": "A record of two",
-        "aStoryWorthKeeping": "a story worth keeping",
-        "daysTogether": "Days together",
-        "timeShared": "Time shared",
-        "mostSharedFeeling": "Most shared feeling",
-        "acrossTheDistance": "Across the distance",
-        "memories": "memories",
-        "madeForTwo": "made for two",
-        "someDistancesAreMeasuredInMiles": "Some distances are measured in miles.",
-        "yoursWasMeasuredInMemories": "Yours was measured in memories.",
-        "aLittleStoryAbout": "A little story about",
-        "stillChoosingEachOther": "still choosing each other",
-        "togetherAcrossTheDistance": "Together across the distance",
-        "everyDayApartBecameAnother": "Every day apart became another",
-        "dayYouChoseToStayTogether": "day you chose to stay together.",
-        "theFeelingYouSharedMost": "The feeling you shared most",
-        "memoriesBetweenTheMiles": "Memories between the miles",
-        "timesTogether2": "Times together",
-        "distanceCrossed": "Distance crossed",
-        "somethingYouBuiltTogether": "Something you built together",
-        "goal": "goal",
-        "theDistanceWasNever": "The distance was never",
-        "theWholeStory": "the whole story.",
-        "preparingYourStory": "Preparing your story...",
-        "makeItYours2": "Make it yours.",
-        "chooseTheAppearanceAndMomentsToIncludeInYourWrapped": "Choose the appearance and moments to include in your wrapped.",
-        "preparing": "Preparing...",
-        "appearance": "Appearance",
-        "chooseYourTemplate": "Choose your template",
-        "previousTemplates": "Previous templates",
-        "nextTemplates": "Next templates",
-        "yourStory": "Your story",
-        "chooseWhatToDisplay": "Choose what to display",
-        "theTotalDaysOfYourRelationshipWillAlwaysAppearInYourWrapped": "The total days of your relationship will always appear in your wrapped.",
-        "screenTime": "Screen time",
-        "customizeYourIcon": "Customize your icon",
-        "customColors": "Custom colors",
-        "personalizeTheGradientColorsOnYourWrappedCard": "Personalize the gradient colors on your wrapped card",
-        "primary": "Primary",
-        "secondary": "Secondary",
-        "applyColors": "Apply colors",
-        "plusCustomization": "Plus customization",
-        "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Custom colors are available starting from the DUONEAR Plus plan.",
-        "duonearAiAssistantLocked": "DUONEAR AI Assistant (locked)",
-        "togetherFor": "Together for",
-        "days2": "Days",
-        "hours": "Hours",
-        "minutes": "Minutes",
-        "seconds": "Seconds",
-        "startTogether": "Start together",
-        "everythingStartsHere": "Everything starts here.",
-        "aSimpleWayToStayConnectedShareMomentsAndBuildYourRelationshipTogether": "A simple way to stay connected, share moments, and build your relationship together.",
-        "3Messages": "3 messages",
-        "limited": "Limited",
-        "1Active": "1 active",
-        "basic": "Basic",
-        "forMoreMoments": "For more moments",
-        "moreSpaceForTheTwoOfYou": "More space for the two of you.",
-        "moreRoomForSharedPlansCheckInsCountdownsAndMemories": "More room for shared plans, check-ins, countdowns, and memories.",
-        "upTo3Active": "Up to 3 active",
-        "premiumTemplates": "Premium templates",
-        "allTemplates": "All templates",
-        "everythingUnlimited": "Everything, unlimited",
-        "moreRoomForEverything": "More room for everything.",
-        "unlockTheFullDuonearExperienceWithHigherLimitsAndUnlimitedAccess": "Unlock the full DUONEAR experience with higher limits and unlimited access.",
-        "unlimitedMessages": "Unlimited messages",
-        "customTemplates": "Custom templates",
-        "debateRooms": "Debate Rooms",
-        "dailyCheckInMood": "Daily Check-in Mood",
-        "meetingCountdown": "Meeting Countdown",
-        "shareCards": "Share Cards",
-        "aiDebates": "AI Debates",
-        "debateRoom": "Debate room",
-        "activeCountdowns2": "Active countdowns",
-        "moodCheckIn": "Mood check-in",
-        "shareCard": "Share card",
-        "manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship": "Manage DUONEAR access and see what is available for your relationship.",
-        "chooseAWordDraw": "Choose a word & draw",
-        "60SecondTimer": "60-second timer",
-        "partnerGuesses": "Partner guesses",
-        "ourChemistryOnDuonear": "Our chemistry on DUONEAR",
-        "enterAValidPhoneNumberEG081234567890": "Enter a valid phone number, e.g. 081234567890",
-        "savedTogether": "Saved together",
-        "meetups": "Meetups",
-        "mostFrequentMood2": "Most frequent mood",
-        "start": "Start",
-        "middle": "Middle",
-        "end": "End",
-        "yourEmotionalRhythm": "Your emotional rhythm",
-        "meetupsDistance": "Meetups & distance",
-        "goalsSavings": "Goals & savings",
-        "yourPartner": "your partner",
-        "visitsAndDistanceTraveled": "Visits and distance traveled",
-        "thingsYouReBuildingTogether": "Things you're building together",
-        "yourDigitalTimeTogether": "Your digital time together",
-        "rememberYourMeet": "Remember your meet!",
-        "shareTheMoment": "Share the moment!",
-        "flame": "Flame",
-        "heart": "Heart",
-        "star": "Star",
-        "moon": "Moon",
-        "youLower": "you",
-        "endsInDays": "Ends in {days, plural, one {# day} other {# days}}",
-        "daysLeft": "{days, plural, one {# day} other {# days}} left",
-        "payAmount": "Pay {price}",
-        "nextRound": "Next round ({name} draws)",
-        "isDrawing": "{name} is drawing",
-        "winnerGuess": "{name} guessed correctly! +20 Chemistry",
-        "meetInDays": "{days, plural, one {# day} other {# days}} until we meet! 💕",
-        "coupleGoalsCount": "{count, plural, one {# couple goal} other {# couple goals}}",
-        "distanceTraveled": "{distance, number} km traveled",
-        "moodCount": "{count, number} of {total, number} check-ins",
-        "hoursUntilTier": "{hours} hours until {tier}. Your icon grows as you level up.",
-        "trialActiveDescription": "You have full access to all DUONEAR premium features for <strong>{days, plural, one {# day} other {# days}}</strong>.",
-        "expiryToday": "Your {plan} expires <strong>today</strong>.",
-        "expiryIn": "Your {plan} expires in <strong>{days, plural, one {# day} other {# days}}</strong>.",
-        "trialLabel": "trial",
-        "premiumLabel": "premium access",
-        "paymentError0": "Invalid plan",
-        "paymentError1": "Invalid phone number",
-        "paymentError2": "You have not connected with your partner",
-        "paymentError3": "Plan not found",
-        "paymentError4": "Your Pro plan is still active.",
-        "paymentError5": "Failed to create order",
-        "paymentError6": "Failed to create payment. Please try again shortly.",
-        "paymentError7": "Please sign in again.",
-        "paymentError8": "Something went wrong. Please try again.",
-        "paymentErrorUnknown": "Payment could not be processed. Please try again.",
-        "trialErrorUsed": "You have already used your trial.",
-        "trialErrorUnknown": "Could not activate the trial. Please try again.",
-        "yourPartnerCapital": "Your partner",
-        "partner": "Partner",
-        "wordProgress": "{remaining, number} of {total, number} words remaining",
-        "moodHappy": "Happy",
-        "moodNeutral": "Neutral",
-        "moodSad": "Sad",
-        "moodTired": "Tired",
-        "moodStressed": "Stressed",
-        "moodUnknown": "Unknown",
-        "templateSoft": "Minimal, warm, like a journal page",
-        "templateBold": "Colorful gradients, Spotify Wrapped style",
-        "templateMinimal": "Ultra-minimal, focused on one highlight",
-        "templateNoir": "Dark editorial with a refined feel",
-        "templateBloom": "Romantic, airy and softly layered",
-        "templateNight": "Cinematic dark with subtle blue glow",
-        "builtTogether": "Built together",
-        "screenTimeStreak": "Screen time & streak"
+      "title": "Latest question",
+      "open": "Open Q&A",
+      "loadError": "Couldn't load Q&A",
+      "emptyTitle": "No questions yet.",
+      "emptyDescription": "Answer your first question together."
     }
+  },
+  "planner": {
+    "page": {
+      "title": "planner",
+      "description": "Plan the moments you want to remember.",
+      "createEvent": "Create event",
+      "noRelationshipTitle": "Connect with your partner",
+      "noRelationshipDescription": "Connect your relationship first to start planning meaningful moments together."
+    },
+    "people": {
+      "you": "You",
+      "partner": "Partner"
+    },
+    "calendar": {
+      "toggleMonthView": "Toggle month view",
+      "today": "Today",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "previousWeek": "Previous week",
+      "nextWeek": "Next week",
+      "dayLabel": "{date}",
+      "dayLabelWithPlans": "{date}, has plans"
+    },
+    "list": {
+      "errorLabel": "Error",
+      "errorTitle": "Couldn't load your plans",
+      "emptyLabel": "Nothing planned yet",
+      "emptyTitle": "Give yourselves something to look forward to.",
+      "nextPlan": "Go to next plan · {date}"
+    },
+    "timeline": {
+      "ariaLabel": "Plans for {date}",
+      "count": "{count, plural, one {# plan} other {# plans}}",
+      "allDay": "All day",
+      "emptyDayTitle": "No plans on this day",
+      "emptyDayDescription": "Pick another date or add a new plan."
+    },
+    "card": {
+      "status": {
+        "inProgress": "In Progress",
+        "upcoming": "Upcoming",
+        "done": "Done"
+      },
+      "allDay": "All day",
+      "options": "Event options",
+      "deleteTitle": "Delete this event?",
+      "deleteWarning": "This action cannot be undone.",
+      "deleting": "Deleting...",
+      "confirmYes": "Yes, delete",
+      "noDescription": "No description."
+    },
+    "categories": {
+      "relationship": "Relationship",
+      "finance": "Finance",
+      "birthday": "Birthday",
+      "anniversary": "Anniversary",
+      "travel": "Travel",
+      "health": "Health",
+      "work": "Work",
+      "other": "Other"
+    },
+    "form": {
+      "eyebrow": "Couple planner",
+      "title": "Create a moment.",
+      "description": "Add something worth remembering to your shared calendar.",
+      "sections": {
+        "details": "Details",
+        "when": "When"
+      },
+      "fields": {
+        "title": "Event name",
+        "category": "Category",
+        "description": "Description",
+        "date": "Date",
+        "schedule": "Schedule",
+        "allDay": "All day",
+        "allDayHint": "No specific time",
+        "startTime": "Start time",
+        "endTime": "End time"
+      },
+      "placeholders": {
+        "title": "Anniversary dinner",
+        "description": "Dinner at our favorite restaurant..."
+      },
+      "footerNote": "Make memories together.",
+      "submit": "Create moment",
+      "submitting": "Creating..."
+    },
+    "validation": {
+      "titleMin": "Event name must be at least {min} characters",
+      "titleMax": "Event name must be at most {max} characters",
+      "descriptionMax": "Description must be at most {max} characters",
+      "dateRequired": "Please pick a date",
+      "endBeforeStart": "End time can't be earlier than start time"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This plan couldn't be found. It may have been deleted.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "goals": {
+    "page": {
+      "title": "Shared Goals",
+      "description": "Build something together.",
+      "noRelationshipTitle": "Connect with your partner",
+      "noRelationshipDescription": "You need to connect your relationship before creating shared goals."
+    },
+    "list": {
+      "filters": {
+        "all": "All",
+        "newest": "Newest",
+        "under": "< {amount}",
+        "over": "> {amount}"
+      },
+      "createGoal": "Create a new goal",
+      "emptyUnder": "No goals under {amount}.",
+      "emptyOver": "No goals over {amount}.",
+      "emptyDefault": "No goals found.",
+      "emptyHint": "Try another filter or create a new goal!",
+      "count": "{count, plural, one {# goal} other {# goals}}"
+    },
+    "card": {
+      "deleteTitle": "Delete “{title}”?",
+      "deleteWarning": "This action cannot be undone.",
+      "deleting": "Deleting...",
+      "deleteAria": "Delete goal",
+      "noTarget": "No target set yet",
+      "noTargetHint": "Add a target to start tracking"
+    },
+    "empty": {
+      "title": "Build something together.",
+      "description": "Create your first goal and reach everything together!"
+    },
+    "detail": {
+      "notFoundTitle": "Goal not found",
+      "notFoundDescription": "This goal may have been deleted or is no longer available.",
+      "backToGoals": "Back to goals",
+      "deleteGoal": "Delete goal",
+      "deleteConfirm": "Delete permanently?",
+      "deleting": "Deleting...",
+      "targetPill": "Target {amount}",
+      "categoryLabels": {
+        "wedding": "Wedding",
+        "house": "House",
+        "vacation": "Vacation",
+        "education": "Education",
+        "business": "Business",
+        "savings": "Shared Goal",
+        "personal": "Personal",
+        "other": "Goal"
+      },
+      "savingsEyebrow": "Shared savings",
+      "savingsTitle": "Growing together",
+      "contributeEyebrow": "Contribute",
+      "contributeTitle": "Add to shared savings",
+      "contributeDescription": "Every contribution brings you both one step closer to this goal.",
+      "checklistEyebrow": "Progress",
+      "checklistTitle": "Things to accomplish",
+      "activityEyebrow": "Activity",
+      "historyTitle": "Savings history"
+    },
+    "checklist": {
+      "eyebrow": "Together",
+      "title": "Checklist",
+      "markIncomplete": "Mark as incomplete",
+      "markComplete": "Mark as completed",
+      "percentCompleted": "{progress}% completed",
+      "allComplete": "Everything is complete",
+      "allDone": "All done",
+      "deleting": "Deleting...",
+      "deleteAria": "Delete checklist item: {title}",
+      "emptyTitle": "Nothing to check off yet",
+      "emptyDescription": "Add a small step and work toward this goal together.",
+      "placeholder": "Add a small step...",
+      "addAria": "Add checklist item",
+      "hint": "Press Enter to add"
+    },
+    "editForm": {
+      "eyebrow": "Editing goal",
+      "title": "Update the details",
+      "save": "Save changes",
+      "saving": "Saving..."
+    },
+    "summary": {
+      "label": "Total savings",
+      "description": "Saved together across all goals"
+    },
+    "form": {
+      "eyebrow": "Shared goal",
+      "title": "Build something together.",
+      "description": "Turn something you both want into a goal worth working toward.",
+      "sections": {
+        "details": "Details",
+        "target": "Target"
+      },
+      "fields": {
+        "title": "Goal name",
+        "category": "Category",
+        "description": "Description",
+        "targetAmount": "Target amount",
+        "deadline": "Deadline"
+      },
+      "placeholders": {
+        "title": "Our dream vacation",
+        "description": "Save together for our trip...",
+        "targetAmount": "10,000,000"
+      },
+      "footerNote": "Small steps. Shared dreams.",
+      "submit": "Create goal",
+      "submitting": "Creating..."
+    },
+    "categories": {
+      "personal": "Personal",
+      "vacation": "Vacation",
+      "wedding": "Wedding",
+      "house": "House",
+      "education": "Education",
+      "business": "Business",
+      "savings": "Savings",
+      "other": "Other"
+    },
+    "validation": {
+      "titleMin": "Goal name must be at least {min} characters",
+      "titleMax": "Goal name must be at most {max} characters",
+      "descriptionMax": "Description must be at most {max} characters",
+      "targetAmountPositive": "Target amount must be greater than 0"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This goal couldn't be found. It may have been deleted.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "savings": {
+    "form": {
+      "amount": "Amount",
+      "required": "Required",
+      "note": "Note",
+      "optional": "Optional",
+      "placeholders": {
+        "amount": "500,000",
+        "note": "This week's savings..."
+      },
+      "successTitle": "Savings added",
+      "successHint": "Another little step toward your goal.",
+      "submit": "Add savings",
+      "submitting": "Adding savings...",
+      "footerNote": "Every contribution brings you two a little closer."
+    },
+    "history": {
+      "emptyTitle": "Nothing here yet",
+      "emptyDescription": "Contributions will appear here as you start saving together.",
+      "unknown": "Unknown",
+      "deleteTitle": "Delete this contribution?",
+      "deleteDetail": "+ {amount} from {name}",
+      "deleting": "Deleting...",
+      "deleteAria": "Delete contribution from {name}",
+      "together": "Together"
+    },
+    "progress": {
+      "eyebrow": "Shared savings",
+      "title": "Your progress together",
+      "savedTogether": "Saved together",
+      "target": "Target",
+      "completedTitle": "Goal completed",
+      "completedHint": "You made it together. ❤️",
+      "remaining": "{amount} to go",
+      "keepGrowing": "Keep growing together.",
+      "noTarget": "Keep saving together. Set a target to see your progress."
+    },
+    "validation": {
+      "amountRequired": "Enter an amount",
+      "amountPositive": "Amount must be greater than 0",
+      "noteMax": "Note must be at most {max} characters"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This contribution couldn't be found. It may have been deleted.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "notes": {
+    "page": {
+      "title": "notes",
+      "description": "Keep the little thoughts and moments you want to remember together.",
+      "noRelationship": "You need to connect with your partner first."
+    },
+    "board": {
+      "emptyTitle": "No notes yet",
+      "emptyDescription": "Save ideas, plans, reminders, or little messages for your partner.",
+      "newEyebrow": "New note",
+      "newTitle": "Write something",
+      "titlePlaceholder": "Note title",
+      "contentPlaceholder": "Write a note, idea, or message for your partner...",
+      "categoryPlaceholder": "category",
+      "footerNote": "This note will be saved for both of you.",
+      "saving": "Saving...",
+      "save": "Save note",
+      "writeNew": "Write a new note"
+    },
+    "card": {
+      "noteLabel": "Note",
+      "someone": "Someone",
+      "favoriteAdd": "Add to favorites",
+      "favoriteRemove": "Remove from favorites",
+      "pinAdd": "Pin note",
+      "pinRemove": "Unpin note",
+      "titlePlaceholder": "Note title",
+      "contentPlaceholder": "Write a note...",
+      "categoryPlaceholder": "Category (optional)",
+      "addChecklistPlaceholder": "Add checklist...",
+      "addItemAria": "Add checklist item",
+      "markComplete": "Mark as completed",
+      "markIncomplete": "Mark as incomplete",
+      "deleteItemAria": "Delete checklist item: {content}",
+      "deleting": "Deleting...",
+      "deleteConfirm": "Are you sure?",
+      "moreItems": "+{count} more"
+    },
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "daysAgo": "{count}d ago"
+    },
+    "validation": {
+      "titleRequired": "Note title is required",
+      "titleMax": "Note title must be at most {max} characters",
+      "contentMax": "Note must be at most {max} characters",
+      "categoryMax": "Category must be at most {max} characters",
+      "checklistItemRequired": "Checklist item can't be empty"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This note couldn't be found. It may have been deleted.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "profile": {
+    "page": {
+      "title": "Profile",
+      "description": "Manage your profile and relationship"
+    },
+    "form": {
+      "avatarAlt": "Avatar",
+      "yourName": "Your name",
+      "changePhoto": "Change photo",
+      "uploading": "Uploading",
+      "photoHint": "PNG, JPG, or WEBP · Max {max}MB",
+      "displayName": "Display name",
+      "saving": "Saving",
+      "nameSaved": "Name updated.",
+      "avatarErrors": {
+        "invalidType": "Use PNG, JPG, or WEBP.",
+        "tooLarge": "Max file size is {max}MB."
+      }
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "relationship": {
+    "form": {
+      "title": "Relationship",
+      "description": "The details of your shared space.",
+      "nameLabel": "Relationship name",
+      "namePlaceholder": "e.g. Tika & Farel",
+      "startedAtLabel": "Together since",
+      "saving": "Saving",
+      "save": "Save changes",
+      "saved": "Relationship updated."
+    },
+    "onboarding": {
+      "choose": {
+        "title": "Where do you want to start?",
+        "description": "DUONEAR only works once you and your partner are connected.",
+        "groupLabel": "Relationship setup"
+      },
+      "choices": {
+        "create": {
+          "title": "Create a new relationship",
+          "description": "Start a new space and invite your partner."
+        },
+        "join": {
+          "title": "Join with a code",
+          "description": "Enter the code from your partner."
+        }
+      },
+      "name": {
+        "title": "What's your relationship called?",
+        "description": "Pick a name you both like. You can change it later.",
+        "label": "Relationship name",
+        "hint": "At least {min} characters, at most {max}."
+      },
+      "date": {
+        "title": "When did your relationship start?",
+        "description": "We use this date to count your days together.",
+        "label": "Start date"
+      },
+      "join": {
+        "title": "Enter your invite code",
+        "description": "Ask your partner for the 8-character code from their DUONEAR account.",
+        "label": "Invite code"
+      },
+      "next": "Continue",
+      "submit": "Finish"
+    },
+    "delete": {
+      "title": "Delete relationship",
+      "warning": "Deleting a relationship permanently erases all of your shared data (goals, check-ins, Q&A, planner, countdown, debates, and subscription). Your partner doesn't need to approve, and this can't be undone.",
+      "open": "Delete relationship",
+      "confirmPrompt": "Type <name>{relationshipName}</name> to confirm",
+      "deleting": "Deleting...",
+      "confirm": "Delete permanently"
+    },
+    "validation": {
+      "nameRequired": "Relationship name is required",
+      "nameMin": "Relationship name must be at least {min} characters",
+      "nameMax": "Relationship name must be at most {max} characters",
+      "startedAtRequired": "Please enter the date you got together",
+      "startedAtInvalid": "Invalid date",
+      "startedAtTooOld": "Date can't be more than {years} years ago",
+      "startedAtFuture": "Date can't be in the future",
+      "inviteCodeRequired": "Invite code is required",
+      "inviteCodeInvalid": "Invalid invite code"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This relationship couldn't be found. It may have been deleted.",
+      "confirmationMismatch": "Name doesn't match.",
+      "partnerAlreadyJoined": "Your partner has already joined, so this relationship can't be cancelled from here.",
+      "network": "Connection problem. Check your internet and try again.",
+      "noRelationship": "You're not part of a relationship yet.",
+      "alreadyInRelationship": "You're already in a relationship. Refresh the page to continue.",
+      "invalidInviteCode": "That invite code isn't valid. Double-check it with your partner.",
+      "relationshipFull": "This relationship already has two members.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "activities": {
+    "page": {
+      "title": "Activities",
+      "description": "See the little moments and activities you share together.",
+      "noRelationship": "You need to connect with your partner first."
+    },
+    "feed": {
+      "someone": "Someone",
+      "emptyTitle": "No activity yet",
+      "emptyDescription": "All activities from you and your partner will appear here.",
+      "loadMore": "Load more",
+      "loadingMore": "Loading activities..."
+    },
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "daysAgo": "{count}d ago"
+    },
+    "types": {
+      "goal_created": "created a new goal “{goal}”",
+      "goal_updated": "updated the goal “{goal}”",
+      "goal_deleted": "deleted the goal “{goal}”",
+      "saving_added": "saved {amount} for “{goal}”",
+      "saving_deleted": "deleted savings of {amount} from “{goal}”",
+      "checkin_added": "completed today's mood check-in",
+      "checkin_updated": "updated their mood check-in",
+      "plan_created": "created a plan “{plan}”",
+      "plan_updated": "updated the plan “{plan}”",
+      "plan_deleted": "deleted the plan “{plan}”",
+      "checklist_completed": "completed “{item}” in the goal “{goal}”",
+      "checklist_uncompleted": "unchecked “{item}” in the goal “{goal}”",
+      "note_created": "created a note “{note}”",
+      "note_updated": "updated the note “{note}”",
+      "note_deleted": "deleted the note “{note}”"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Couldn't load activities. Please try again."
+    }
+  },
+  "debates": {
+    "page": {
+      "title": "AI Debates",
+      "subtitle": "Resolve disagreements",
+      "noRelationship": "You need to connect with your partner first."
+    },
+    "status": {
+      "active": "Active",
+      "pending_verdict": "Thinking",
+      "resolved": "Resolved",
+      "archived": "Archived"
+    },
+    "personas": {
+      "formal": {
+        "label": "Formal",
+        "description": "Neutral & structured"
+      },
+      "lembut": {
+        "label": "Lembut",
+        "description": "Calm & empathetic"
+      },
+      "kasar": {
+        "label": "Nyeletuk",
+        "description": "Casual & witty"
+      },
+      "lebay": {
+        "label": "Lebay",
+        "description": "Expressive & dramatic"
+      }
+    },
+    "list": {
+      "filters": {
+        "all": "All",
+        "today": "Today",
+        "in_progress": "In progress",
+        "resolved": "Resolved"
+      },
+      "count": "{count, plural, one {# debate} other {# debates}}",
+      "aiMediated": "AI mediated",
+      "mediatorAlt": "DUONEAR mediator",
+      "deleteAria": "Delete {title}",
+      "cancelDeleteAria": "Cancel delete",
+      "viewMode": {
+        "groupLabel": "Debate view mode",
+        "cards": "Card view",
+        "list": "List view"
+      },
+      "carousel": {
+        "goTo": "Go to debate {number}",
+        "previous": "Previous debate",
+        "next": "Next debate"
+      },
+      "pagination": {
+        "previous": "Previous page",
+        "next": "Next page"
+      },
+      "create": {
+        "button": "Create debate",
+        "limitReached": "Limit reached",
+        "tooltip": "Start a new debate",
+        "limitTitle": "Monthly limit reached ({used}/{max})"
+      },
+      "empty": {
+        "all": {
+          "title": "No debates yet.",
+          "description": "Start your first debate whenever you need a little help finding common ground."
+        },
+        "today": {
+          "title": "No debates today.",
+          "description": "Start a conversation whenever you need a little help finding common ground."
+        },
+        "in_progress": {
+          "title": "Nothing in progress.",
+          "description": "Your active debates will appear here."
+        },
+        "resolved": {
+          "title": "No resolved debates.",
+          "description": "Resolved conversations will appear here."
+        }
+      }
+    },
+    "room": {
+      "you": "You",
+      "partnerFallback": "Partner",
+      "backToList": "Back to discussions",
+      "mediator": {
+        "menuLabel": "Mediator menu",
+        "open": "Open mediator menu",
+        "close": "Close mediator menu",
+        "ask": "Ask AI",
+        "asking": "AI is replying",
+        "history": "View answers",
+        "end": "End discussion",
+        "providerLabel": "AI provider",
+        "providerAuto": "Auto",
+        "label": "{persona} mediator",
+        "tapHint": "Tap the AI avatar to open the menu",
+        "hintWaitAi": "Wait for the AI to finish replying first",
+        "hintNoAi": "No answers from the AI yet",
+        "confirmTitle": "End this discussion?",
+        "confirmBody": "The discussion will be closed and DUONEAR AI will prepare a final verdict for you both.",
+        "confirmYes": "Yes, end it"
+      },
+      "partners": {
+        "groupLabel": "Switch between partners",
+        "showLatest": "Show {name}'s latest message"
+      },
+      "bubble": {
+        "emptyYou": "You haven't sent a message yet.",
+        "emptyPartner": "{name} hasn't sent a message yet.",
+        "previous": "{count, plural, one {# earlier message} other {# earlier messages}}",
+        "tapHint": "Tap an avatar to see the conversation"
+      },
+      "pocket": {
+        "eyebrow": "Memory pocket",
+        "title": "{name}'s thoughts",
+        "close": "Close memory pocket"
+      },
+      "empty": {
+        "title": "Start with what you feel.",
+        "description": "There is no need to be right here. Just say what is on your mind."
+      },
+      "ai": {
+        "waiting": "Waiting for AI response...",
+        "requesting": "{name} is requesting AI assistance",
+        "sendFirst": "Send a message before asking the AI",
+        "sendAgain": "Send a new message before asking the AI again",
+        "failed": "AI failed to respond.",
+        "retryShort": "Retry"
+      }
+    },
+    "aiMemory": {
+      "eyebrow": "Memory pocket",
+      "title": "DUONEAR AI",
+      "count": "{count, plural, one {# saved response} other {# saved responses}}",
+      "close": "Close AI memory pocket"
+    },
+    "composer": {
+      "placeholderBusy": "Waiting for the mediator...",
+      "placeholder": "Say what's on your mind...",
+      "send": "Share thought",
+      "hintDesktop": "Enter to share · Shift + Enter for a new line",
+      "hintMobile": "Enter to share",
+      "mediatorListening": "The mediator is listening...",
+      "partnerInvited": "{name} invited the mediator",
+      "partnerFallback": "Your partner",
+      "shareAnother": "Share another thought to invite the mediator again.",
+      "preparing": "The mediator is preparing your resolution.",
+      "ended": "This discussion has ended."
+    },
+    "create": {
+      "dialogLabel": "Create debate",
+      "eyebrow": "New debate",
+      "titleStep1": "What do you want to talk about?",
+      "titleStep2": "Choose your mediator",
+      "closeAria": "Close create debate modal",
+      "swipeHint": "Swipe to change persona",
+      "placeholder": "e.g. Where should we spend New Year's Eve?",
+      "continue": "Continue",
+      "creating": "Creating...",
+      "start": "Start debate",
+      "selectPersona": "Select {name}"
+    },
+    "intro": {
+      "perspectives": "Two perspectives",
+      "topic": "Topic",
+      "yourMediator": "Your mediator",
+      "middle": "Find a place in the middle"
+    },
+    "overlay": {
+      "resolutionTag": "Resolution",
+      "closeAria": "Close AI response",
+      "eyebrow": "{persona} mediator",
+      "processingResolution": "Finding your middle ground",
+      "processingComment": "Listening to both sides",
+      "subtitleVerdict": "DUONEAR AI is preparing the final verdict.",
+      "subtitleRequester": "{name} invited DUONEAR AI into the discussion.",
+      "subtitleDefault": "DUONEAR is reading both perspectives.",
+      "doneResolution": "A calmer place to meet in the middle.",
+      "doneComment": "Here is what DUONEAR heard.",
+      "disclaimer": "● AI responses can make mistakes"
+    },
+    "message": {
+      "someone": "Someone",
+      "strongerArgument": "Stronger argument",
+      "facts": "Facts",
+      "perspectives": "Perspectives",
+      "commonGround": "Common ground"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This debate couldn't be found. It may have been deleted.",
+      "roomLimitReached": "You've reached the limit of {max} debate rooms this month. Upgrade to create more.",
+      "rateLimited": "Too many requests. Please wait a moment and try again.",
+      "aiFailed": "The AI couldn't respond. Please try again.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "qna": {
+    "notConnected": {
+      "title": "Not connected yet",
+      "description": "Connect with your partner first to start using Q&A together."
+    },
+    "menu": {
+      "title": "Q&A",
+      "subtitle": "A little closer",
+      "activeEyebrow": "Session in progress",
+      "waitingTitle": "Your partner is waiting :)",
+      "continueTitle": "Let's continue this conversation.",
+      "waitingBody": "It's your turn to answer now.",
+      "continueBody": "One of you already started a Q&A session. Let's continue.",
+      "continueCta": "Continue session",
+      "historyHint": "Conversations you've started",
+      "categoryHint": "Pick something to talk about together",
+      "tabCategories": "Categories",
+      "tabHistory": "History"
+    },
+    "session": {
+      "eyebrow": "Q&A",
+      "title": "Answer anything.",
+      "backAria": "Back to Q&A",
+      "endedEyebrow": "Session over",
+      "endedTitle": "This session has ended.",
+      "endedBody": "There's no conversation in progress. You can go back to Q&A and pick something you'd like to talk about.",
+      "backCta": "Back to Q&A",
+      "preparing": "Preparing session"
+    },
+    "categories": {
+      "love_and_us": {
+        "name": "Love & Us",
+        "description": "About the two of you"
+      },
+      "deep_talk": {
+        "name": "Deep Talk",
+        "description": "Deeper, more reflective conversations"
+      },
+      "future": {
+        "name": "Future",
+        "description": "Plans & hopes ahead"
+      },
+      "memories": {
+        "name": "Memories",
+        "description": "Memories & precious moments"
+      },
+      "fun_and_random": {
+        "name": "Fun & Random",
+        "description": "Light, random, and fun"
+      }
+    },
+    "picker": {
+      "groupLabel": "Choose a category",
+      "previous": "Previous category",
+      "next": "Next category",
+      "select": "Choose {name}",
+      "swipeHint": "Swipe to change",
+      "tapToStart": "Tap to start"
+    },
+    "card": {
+      "shuffling": "Shuffling the question",
+      "change": "Change",
+      "rerollExhausted": "No more questions in this category. You can't reroll again."
+    },
+    "answer": {
+      "mine": "Your answer",
+      "syncing": "Syncing your answers...",
+      "waitingPartner": "Waiting for your partner to answer...",
+      "privacy": "Private until you both answer",
+      "placeholder": "Write what you're thinking...",
+      "partnerAnswered": "Your partner has answered. Answer now to see their response.",
+      "submit": "Submit answer"
+    },
+    "reveal": {
+      "loading": "Loading answers",
+      "myAnswer": "Your answer",
+      "meBadge": "You",
+      "partnerAnswer": "Your partner's answer",
+      "partnerBadge": "Partner",
+      "newQuestion": "New question",
+      "close": "Close"
+    },
+    "history": {
+      "emptyTitle": "No stories yet",
+      "emptyDescription": "Answers from your conversations will be saved here.",
+      "me": "You",
+      "partner": "Partner",
+      "deleteAria": "Delete session",
+      "delete": "Delete",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "errors": {
+      "notAuthenticated": "Your session has expired. Please sign in again.",
+      "forbidden": "You don't have permission to do that.",
+      "invalidInput": "Some details look invalid. Check them and try again.",
+      "notFound": "This session couldn't be found. It may have been deleted.",
+      "exhausted": "No more questions in this category. Try another one.",
+      "network": "Connection problem. Check your internet and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "aiAssistant": {
+    "loading": "Loading DUONEAR AI...",
+    "connectTitle": "Connect with your partner first",
+    "connectDescription": "DUONEAR AI needs a connected relationship to understand your shared context.",
+    "premiumDescription": "A personal assistant to help you understand your relationship, recognize patterns, and discover new perspectives.",
+    "premiumTitle": "Available on Plus & Pro",
+    "premiumUpgrade": "Upgrade to use DUONEAR AI and get more personalized insights.",
+    "disclaimer": "DUONEAR AI can make mistakes",
+    "dailyCount": "{used}/{limit} messages today",
+    "welcome": "Tell me about your relationship.",
+    "welcomeDescription": "Ask anything about your relationship. DUONEAR AI can use context from mood check-ins, goals, the planner, Q&A, and previous conversations.",
+    "limitTomorrow": "You have reached your daily limit of {limit} messages. Try again tomorrow.",
+    "emptyMessages": "No messages yet",
+    "emptyMessagesHint": "Start a conversation using the field below.",
+    "sendError": "Failed to send the message. Please try again.",
+    "limitUpgrade": "You have reached your daily limit of {limit} messages. Try again tomorrow, or upgrade for a higher limit.",
+    "limitReached": "Daily message limit reached",
+    "tryTomorrow": "Try again tomorrow to continue the conversation.",
+    "placeholder": "Ask something...",
+    "send": "Send message",
+    "assistantLabel": "Relationship assistant",
+    "recentChat": "Recent chat",
+    "newChat": "New chat",
+    "backDashboard": "Back to dashboard",
+    "dailyUsage": "Daily usage",
+    "openSidebar": "Open sidebar",
+    "closeSidebar": "Close sidebar",
+    "noConversations": "No conversations yet",
+    "startConversation": "Start a new conversation with DUONEAR AI.",
+    "untitled": "New conversation",
+    "confirmDelete": "Confirm deletion",
+    "delete": "Delete conversation",
+    "typing": "DUONEAR AI is typing",
+    "get_mood_summary": "Mood Check-in",
+    "get_goals_summary": "Couple Goals",
+    "get_qna_history": "Q&A History",
+    "get_debate_history": "AI Debate History",
+    "get_planner_events": "Planner",
+    "copyReply": "Copy reply",
+    "copied": "Copied",
+    "copy": "Copy"
+  },
+  "featureUi": {
+    "loadingSubscription": "Loading subscription...",
+    "notConnectedYet": "Not connected yet",
+    "connectWithYourPartnerBeforeManagingYourDuonearSubscription": "Connect with your partner before managing your DUONEAR subscription.",
+    "unlimited": "Unlimited",
+    "10MessagesRoom": "10 messages / room",
+    "3MessagesRoom": "3 messages / room",
+    "unlimitedMonth": "Unlimited / month",
+    "10RoomsMonth": "10 rooms / month",
+    "3RoomsMonth": "3 rooms / month",
+    "3Countdowns": "3 countdowns",
+    "10EditsDay": "10 edits / day",
+    "3EditsDay": "3 edits / day",
+    "allCustom": "All + custom",
+    "5TemplatesCustom": "5 templates + custom",
+    "2FreeTemplates": "2 free templates",
+    "subscription": "Subscription",
+    "premiumTrial": "Premium trial",
+    "yourPremiumAccessIsActive": "Your premium access is active.",
+    "fullAccessToEverythingInDuonear": "Full access to everything in DUONEAR.",
+    "moreRoomForYourRelationship": "More room for your relationship.",
+    "theEssentialsForStayingConnected": "The essentials for staying connected.",
+    "endsToday": "Ends today",
+    "endsOn": "Ends on",
+    "currentAccess": "Current access",
+    "yourAvailableFeatures": "Your available features",
+    "freeExperience": "Free experience",
+    "trialAlreadyUsed": "Trial already used",
+    "tryDuonearForFree": "Try DUONEAR+ for free",
+    "youHaveAlreadyUsedYour3DayPremiumTrial": "You have already used your 3-day premium trial.",
+    "enjoyPlusAccessFor3DaysAtNoCost": "Enjoy Plus access for 3 days at no cost.",
+    "activating": "Activating...",
+    "startTrial": "Start trial",
+    "trialActive": "Trial active",
+    "duonearPlan": "DUONEAR plan",
+    "keepYourPremiumMomentsGoing": "Keep your premium moments going.",
+    "makeMoreSpaceForYourRelationship": "Make more space for your relationship.",
+    "moreRoomForDebatesCountdownsCheckInsAndMemoriesYouWantToKeepTogether": "More room for debates, countdowns, check-ins, and memories you want to keep together.",
+    "explorePremium": "Explore Premium",
+    "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR gives you more room for the moments that matter.",
+    "privateForTwo": "Private for two",
+    "connectWithYourPartnerBeforeCreatingASharedCountdown": "Connect with your partner before creating a shared countdown.",
+    "newMoment": "New moment",
+    "createANewCountdown": "Create a new countdown",
+    "close": "Close",
+    "countdownLimitReached": "Countdown limit reached",
+    "maximum": "Maximum",
+    "activeCountdowns": "active countdowns.",
+    "youAreNotConnectedWithAPartnerYet": "You are not connected with a partner yet.",
+    "drawGuessAndGrowYourChemistry": "Draw, guess, and grow your chemistry",
+    "backToDashboard": "Back to dashboard",
+    "back": "Back",
+    "chooseYourPlan": "Choose your plan",
+    "pickWhatFitsTheTwoOfYou": "Pick what fits the two of you.",
+    "changeAnytime": "Change anytime.",
+    "noLongTermCommitment": "No long-term commitment.",
+    "popular": "Popular",
+    "month": "/ month",
+    "introPrice": "Intro price",
+    "noPaymentRequired": "No payment required",
+    "whatSIncluded": "What's included.",
+    "activatingTrial": "Activating trial...",
+    "tryPlusFreeFor3Days": "Try Plus free for 3 days",
+    "freePlan": "Free plan",
+    "choose": "Choose",
+    "chooseAPlanToSeeItsDetailsAndPrice": "Choose a plan to see its details and price.",
+    "preparingYourWrapped": "Preparing your wrapped...",
+    "connectWithYourPartner": "Connect with your partner",
+    "connectYourRelationshipFirstToCreateYourSharedWrapped": "Connect your relationship first to create your shared wrapped.",
+    "startYourStory": "Start your story",
+    "setYourRelationshipStartDateFirstToCreateYourWrapped": "Set your relationship start date first to create your wrapped.",
+    "yourNextMoment": "Your next moment",
+    "countdownMenu": "Countdown menu",
+    "delete": "Delete",
+    "momentCompleted": "Moment completed",
+    "metUp": "Met up",
+    "anotherMomentToRemember": "Another moment to remember.",
+    "theMomentIsHere": "The moment is here",
+    "theDayYouHaveBeenWaitingForIsHere": "The day you have been waiting for is here",
+    "timeToMarkThisMoment": "Time to mark this moment.",
+    "markAsMetUp": "Mark as met up",
+    "countingDownTo": "Counting down to",
+    "together": "Together",
+    "failedToLoadCountdown": "Failed to load countdown",
+    "refreshThePageAndTryAgain": "Refresh the page and try again.",
+    "noCountdownsYet": "No countdowns yet",
+    "createACountdownForAMomentYouAreLookingForwardToTogether": "Create a countdown for a moment you are looking forward to together.",
+    "createCountdown": "Create Countdown",
+    "previousCountdown": "Previous countdown",
+    "nextCountdown": "Next countdown",
+    "createCountdown2": "Create countdown",
+    "distance": "Distance",
+    "madeWithDuonear": "made with DUONEAR",
+    "coupleCountdown": "Couple countdown",
+    "countTheDays": "Count the days.",
+    "createSomethingWorthWaitingForAndMakeTheDistanceFeelALittleCloser": "Create something worth waiting for and make the distance feel a little closer.",
+    "moment": "Moment",
+    "title": "Title",
+    "meetUpInJakarta": "Meet up in Jakarta",
+    "meetingLocation": "Meeting location",
+    "optionalWhereYouWillMeet2": "Optional · Where you will meet.",
+    "description": "Description",
+    "canTWaitToSeeYou": "Can't wait to see you...",
+    "optionalAddALittleNoteForThisMoment": "Optional · Add a little note for this moment.",
+    "when": "When",
+    "meetupDate": "Meetup date",
+    "chooseTheDateYouAreLookingForwardTo": "Choose the date you are looking forward to.",
+    "time": "Time",
+    "travelDistance": "Travel distance",
+    "optionalTheTravelDistanceBetweenYou": "Optional · The travel distance between you.",
+    "failedToSaveTheCountdownTryAgain": "Failed to save the countdown. Try again.",
+    "thisMomentWillBeSharedBetweenYouTwo": "This moment will be shared between you two.",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "shareCountdown": "Share countdown",
+    "fixed91610801920": "Fixed 9:16 · 1080 × 1920",
+    "fixed91610801920Px": "Fixed 9:16 · 1080 × 1920 px",
+    "processing": "Processing...",
+    "download": "Download",
+    "share": "Share",
+    "preparingFinalVerdict": "Preparing final verdict",
+    "aiIsAnalyzing": "AI is analyzing",
+    "correctGuesses": "Correct guesses",
+    "viewAchievementCard": "View achievement card",
+    "achievementCard": "Achievement card",
+    "correctGuesses2": "correct guesses",
+    "madeWithDuonear2": "made with duonear",
+    "shareYourChemistry": "Share your chemistry",
+    "clue": "Clue",
+    "oneMoreLetterWillBeRevealedAfter30Seconds": "One more letter will be revealed after 30 seconds.",
+    "allCluesAreRevealed": "All clues are revealed.",
+    "you": "You",
+    "isChoosingAWord": "is choosing a word...",
+    "round": "Round",
+    "draw": "Draw:",
+    "youAreDrawing": "You are drawing",
+    "finished": "Finished",
+    "timeIsUp": "Time is up",
+    "theAnswer": "The answer:",
+    "youHaveSolvedAllTheWordsStayTunedForNewOnes": "🎉 You have solved all the words! Stay tuned for new ones.",
+    "endGame": "End game",
+    "guesses": "Guesses",
+    "guessTheDrawing": "Guess the drawing...",
+    "notQuiteRightTryAgain": "Not quite right. Try again! 💪",
+    "thisRoundHasEnded": "This round has ended.",
+    "failedToSubmitYourGuessTryAgain": "Failed to submit your guess. Try again.",
+    "yourPartnerIsGuessingYourDrawing": "Your partner is guessing your drawing...",
+    "noGuessesYet": "No guesses yet.",
+    "takeTurnsDrawingAndGuessing": "Take turns drawing and guessing",
+    "eachCorrectGuessAdds": "Each correct guess adds",
+    "forBothOfYou": "for both of you.",
+    "of": "of",
+    "yourPartnerMustJoinBeforeYouCanPlay": "Your partner must join before you can play.",
+    "startGame": "Start game",
+    "failedToStartTheGameTryAgain": "Failed to start the game. Try again.",
+    "correctGuess": "Correct guess",
+    "correctGuess2": "Correct guess",
+    "gotItRight": "got it right!",
+    "theAnswerIs": "The answer is",
+    "points": "Points",
+    "viewDrawing": "View drawing",
+    "yourTurnToDraw": "Your turn to draw",
+    "chooseAWord": "Choose a word",
+    "yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose": "Your partner cannot see these choices. The 60-second timer starts when you choose.",
+    "failedToChooseAWordTryAgain": "Failed to choose a word. Try again.",
+    "paymentSuccessful": "Payment successful 🎉",
+    "isNowActiveForBothOfYou": "is now active for both of you.",
+    "paymentExpired": "Payment expired.",
+    "paymentFailed": "Payment failed.",
+    "tryAgain": "Try again",
+    "waitingForPayment": "Waiting for payment...",
+    "completeYourPaymentInTheOpenedTabThisPageWillUpdateAutomaticallyOncePaymentIsDetected": "Complete your payment in the opened tab. This page will update automatically once payment is detected.",
+    "openPaymentPage": "Open payment page",
+    "changePlan": "Change plan",
+    "youSelected": "You selected",
+    "30Days": "/ 30 days",
+    "phoneNumber": "Phone number",
+    "requiredByThePaymentProviderForYourReceiptNotStoredInDuonear": "Required by the payment provider for your receipt. Not stored in DUONEAR.",
+    "qrisVirtualAccountsAndEWalletsProcessedByMayar": "QRIS, virtual accounts, and e-wallets · processed by Mayar",
+    "screenTimeIcon": "Screen time icon",
+    "youHaveReachedTheHighestTier": "You have reached the highest tier.",
+    "shape": "Shape",
+    "theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice": "The shape has not been saved to your account. It is still updated on this device.",
+    "color": "Color",
+    "default": "Default",
+    "customColor": "Custom color",
+    "chooseACustomColor": "Choose a custom color",
+    "animation": "Animation",
+    "pulsingGlowAndTwinklingSparkles": "Pulsing glow and twinkling sparkles",
+    "iconAnimation": "Icon animation",
+    "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Your tier increases automatically with shared time. Shape, color, and animation are saved on this device.",
+    "cardAppearance": "Card appearance",
+    "chooseTheLookForYourCountdown": "Choose the look for your countdown",
+    "custom": "Custom",
+    "presets": "Presets",
+    "styles": "styles",
+    "yourOwnPalette": "Your own palette",
+    "createAGradientThatFeelsLikeYours": "Create a gradient that feels like yours.",
+    "active": "Active",
+    "preview": "Preview",
+    "nextMeetup": "Next meetup",
+    "aLittleCloser": "A little closer",
+    "saving": "Saving...",
+    "applyCustomPalette": "Apply custom palette",
+    "makeItYours": "Make it yours",
+    "unlockCustomColorsAndPremiumTemplatesWithDuonearPremium": "Unlock custom colors and premium templates with DUONEAR Premium.",
+    "yourTrialIsEndingSoon": "Your trial is ending soon",
+    "yourPremiumAccessIsEndingSoon": "Your premium access is ending soon",
+    "today": "today",
+    "days": "days",
+    "afterThatPremiumFeaturesWillBeLockedAgain": "After that, premium features will be locked again.",
+    "upgradeToPremium": "Upgrade to Premium",
+    "maybeLater": "Maybe later",
+    "proActive": "Pro active",
+    "plusActive": "Plus active",
+    "upgradeToUnlockMore": "Upgrade to unlock more",
+    "premiumTrialIsActive": "Premium trial is active! 🎉",
+    "unlimitedAiDebate": "✨ Unlimited AI Debate",
+    "unlimitedCountdown": "✨ Unlimited Countdown",
+    "customTemplateShareCard": "✨ Custom template share card",
+    "unlimitedMoodCheckIn": "✨ Unlimited mood check-in",
+    "startExploring": "Start exploring",
+    "aChapterAbout": "A chapter about",
+    "stillBecomingAStory": "still becoming a story",
+    "sharedTime": "Shared time",
+    "theFeelingYouShared": "The feeling you shared",
+    "checkIns": "check-ins",
+    "theMilesYouCrossed": "The miles you crossed",
+    "visits": "visits",
+    "kilometers": "kilometers",
+    "somethingYouAreBuilding": "Something you are building",
+    "goals": "goals",
+    "distanceBecameSmaller": "Distance became smaller",
+    "everyTimeYouShowedUp": "every time you showed up.",
+    "haveBeenTogetherFor": "have been together for",
+    "andStillCounting": "and still counting",
+    "timesMet": "times met",
+    "kmTraveled": "km traveled",
+    "mostFrequentMood": "most frequent mood",
+    "of2": "of",
+    "sharedSavings": "shared savings",
+    "coupleGoals": "couple goals",
+    "daysAcrossTheDistance": "days across the distance",
+    "stillTogether": "still, together.",
+    "somewhereBetweenHereAndThere": "Somewhere between here and there",
+    "twoPlacesOneStory": "two places · one story",
+    "daysYouStayedClose": "Days you stayed close",
+    "mostFelt": "Most felt",
+    "placesBetweenYou": "Places between you",
+    "visits2": "Visits",
+    "timesTogether": "times together",
+    "kilometersCrossed": "kilometers crossed",
+    "thingsYouReBuilding": "Things you're building",
+    "theNightMadeTheDistanceVisible": "The night made the distance visible.",
+    "loveMadeItFeelSmaller": "Love made it feel smaller.",
+    "aRecordOfTwo": "A record of two",
+    "aStoryWorthKeeping": "a story worth keeping",
+    "daysTogether": "Days together",
+    "timeShared": "Time shared",
+    "mostSharedFeeling": "Most shared feeling",
+    "acrossTheDistance": "Across the distance",
+    "memories": "memories",
+    "madeForTwo": "made for two",
+    "someDistancesAreMeasuredInMiles": "Some distances are measured in miles.",
+    "yoursWasMeasuredInMemories": "Yours was measured in memories.",
+    "aLittleStoryAbout": "A little story about",
+    "stillChoosingEachOther": "still choosing each other",
+    "togetherAcrossTheDistance": "Together across the distance",
+    "everyDayApartBecameAnother": "Every day apart became another",
+    "dayYouChoseToStayTogether": "day you chose to stay together.",
+    "theFeelingYouSharedMost": "The feeling you shared most",
+    "memoriesBetweenTheMiles": "Memories between the miles",
+    "timesTogether2": "Times together",
+    "distanceCrossed": "Distance crossed",
+    "somethingYouBuiltTogether": "Something you built together",
+    "goal": "goal",
+    "theDistanceWasNever": "The distance was never",
+    "theWholeStory": "the whole story.",
+    "preparingYourStory": "Preparing your story...",
+    "makeItYours2": "Make it yours.",
+    "chooseTheAppearanceAndMomentsToIncludeInYourWrapped": "Choose the appearance and moments to include in your wrapped.",
+    "preparing": "Preparing...",
+    "appearance": "Appearance",
+    "chooseYourTemplate": "Choose your template",
+    "previousTemplates": "Previous templates",
+    "nextTemplates": "Next templates",
+    "yourStory": "Your story",
+    "chooseWhatToDisplay": "Choose what to display",
+    "theTotalDaysOfYourRelationshipWillAlwaysAppearInYourWrapped": "The total days of your relationship will always appear in your wrapped.",
+    "screenTime": "Screen time",
+    "customizeYourIcon": "Customize your icon",
+    "customColors": "Custom colors",
+    "personalizeTheGradientColorsOnYourWrappedCard": "Personalize the gradient colors on your wrapped card",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "applyColors": "Apply colors",
+    "plusCustomization": "Plus customization",
+    "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Custom colors are available starting from the DUONEAR Plus plan.",
+    "duonearAiAssistantLocked": "DUONEAR AI Assistant (locked)",
+    "togetherFor": "Together for",
+    "days2": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "startTogether": "Start together",
+    "everythingStartsHere": "Everything starts here.",
+    "aSimpleWayToStayConnectedShareMomentsAndBuildYourRelationshipTogether": "A simple way to stay connected, share moments, and build your relationship together.",
+    "3Messages": "3 messages",
+    "limited": "Limited",
+    "1Active": "1 active",
+    "basic": "Basic",
+    "forMoreMoments": "For more moments",
+    "moreSpaceForTheTwoOfYou": "More space for the two of you.",
+    "moreRoomForSharedPlansCheckInsCountdownsAndMemories": "More room for shared plans, check-ins, countdowns, and memories.",
+    "upTo3Active": "Up to 3 active",
+    "premiumTemplates": "Premium templates",
+    "allTemplates": "All templates",
+    "everythingUnlimited": "Everything, unlimited",
+    "moreRoomForEverything": "More room for everything.",
+    "unlockTheFullDuonearExperienceWithHigherLimitsAndUnlimitedAccess": "Unlock the full DUONEAR experience with higher limits and unlimited access.",
+    "unlimitedMessages": "Unlimited messages",
+    "customTemplates": "Custom templates",
+    "debateRooms": "Debate Rooms",
+    "dailyCheckInMood": "Daily Check-in Mood",
+    "meetingCountdown": "Meeting Countdown",
+    "shareCards": "Share Cards",
+    "aiDebates": "AI Debates",
+    "debateRoom": "Debate room",
+    "activeCountdowns2": "Active countdowns",
+    "moodCheckIn": "Mood check-in",
+    "shareCard": "Share card",
+    "manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship": "Manage DUONEAR access and see what is available for your relationship.",
+    "chooseAWordDraw": "Choose a word & draw",
+    "60SecondTimer": "60-second timer",
+    "partnerGuesses": "Partner guesses",
+    "ourChemistryOnDuonear": "Our chemistry on DUONEAR",
+    "enterAValidPhoneNumberEG081234567890": "Enter a valid phone number, e.g. 081234567890",
+    "savedTogether": "Saved together",
+    "meetups": "Meetups",
+    "mostFrequentMood2": "Most frequent mood",
+    "start": "Start",
+    "middle": "Middle",
+    "end": "End",
+    "yourEmotionalRhythm": "Your emotional rhythm",
+    "meetupsDistance": "Meetups & distance",
+    "goalsSavings": "Goals & savings",
+    "yourPartner": "your partner",
+    "visitsAndDistanceTraveled": "Visits and distance traveled",
+    "thingsYouReBuildingTogether": "Things you're building together",
+    "yourDigitalTimeTogether": "Your digital time together",
+    "rememberYourMeet": "Remember your meet!",
+    "shareTheMoment": "Share the moment!",
+    "flame": "Flame",
+    "heart": "Heart",
+    "star": "Star",
+    "moon": "Moon",
+    "youLower": "you",
+    "endsInDays": "Ends in {days, plural, one {# day} other {# days}}",
+    "daysLeft": "{days, plural, one {# day} other {# days}} left",
+    "payAmount": "Pay {price}",
+    "nextRound": "Next round ({name} draws)",
+    "isDrawing": "{name} is drawing",
+    "winnerGuess": "{name} guessed correctly! +20 Chemistry",
+    "meetInDays": "{days, plural, one {# day} other {# days}} until we meet! 💕",
+    "coupleGoalsCount": "{count, plural, one {# couple goal} other {# couple goals}}",
+    "distanceTraveled": "{distance, number} km traveled",
+    "moodCount": "{count, number} of {total, number} check-ins",
+    "hoursUntilTier": "{hours} hours until {tier}. Your icon grows as you level up.",
+    "trialActiveDescription": "You have full access to all DUONEAR premium features for <strong>{days, plural, one {# day} other {# days}}</strong>.",
+    "expiryToday": "Your {plan} expires <strong>today</strong>.",
+    "expiryIn": "Your {plan} expires in <strong>{days, plural, one {# day} other {# days}}</strong>.",
+    "trialLabel": "trial",
+    "premiumLabel": "premium access",
+    "paymentError0": "Invalid plan",
+    "paymentError1": "Invalid phone number",
+    "paymentError2": "You have not connected with your partner",
+    "paymentError3": "Plan not found",
+    "paymentError4": "Your Pro plan is still active.",
+    "paymentError5": "Failed to create order",
+    "paymentError6": "Failed to create payment. Please try again shortly.",
+    "paymentError7": "Please sign in again.",
+    "paymentError8": "Something went wrong. Please try again.",
+    "paymentErrorUnknown": "Payment could not be processed. Please try again.",
+    "trialErrorUsed": "You have already used your trial.",
+    "trialErrorUnknown": "Could not activate the trial. Please try again.",
+    "yourPartnerCapital": "Your partner",
+    "partner": "Partner",
+    "wordProgress": "{remaining, number} of {total, number} words remaining",
+    "moodHappy": "Happy",
+    "moodNeutral": "Neutral",
+    "moodSad": "Sad",
+    "moodTired": "Tired",
+    "moodStressed": "Stressed",
+    "moodUnknown": "Unknown",
+    "templateSoft": "Minimal, warm, like a journal page",
+    "templateBold": "Colorful gradients, Spotify Wrapped style",
+    "templateMinimal": "Ultra-minimal, focused on one highlight",
+    "templateNoir": "Dark editorial with a refined feel",
+    "templateBloom": "Romantic, airy and softly layered",
+    "templateNight": "Cinematic dark with subtle blue glow",
+    "builtTogether": "Built together",
+    "screenTimeStreak": "Screen time & streak",
+    "drawDifficultyEasy": "Easy",
+    "drawDifficultyMedium": "Medium",
+    "drawDifficultyHard": "Hard",
+    "drawTotalChemistry": "Total Chemistry"
+  }
 }

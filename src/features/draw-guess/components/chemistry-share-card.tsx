@@ -34,7 +34,7 @@ const ChemistryShareCard = forwardRef<HTMLDivElement, Props>(
         <ChemistryIcon size={150} />
 
         <p className="mt-8 text-[9px] font-semibold uppercase tracking-[0.22em] text-description">
-          Total Chemistry
+          {featureText("drawTotalChemistry")}
         </p>
 
         <p className="mt-2 text-[96px] font-semibold leading-none tracking-[-0.08em]">

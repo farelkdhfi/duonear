@@ -1,21 +1,21 @@
 'use client'
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Loader2 } from 'lucide-react'
 import { useChooseDrawWord, useDrawChoices } from '../queries'
 import { Sparkle } from './ornaments'
 import type { DrawDifficulty } from '../types'
 
-const LABEL: Record<DrawDifficulty, { text: string; cls: string }> = {
-  easy: { text: 'Mudah', cls: 'bg-emerald-500/10 text-emerald-400' },
-  medium: { text: 'Sedang', cls: 'bg-amber-500/10 text-amber-400' },
-  hard: { text: 'Sulit', cls: 'bg-rose-500/10 text-rose-400' },
+const LABEL: Record<DrawDifficulty, { text: 'drawDifficultyEasy' | 'drawDifficultyMedium' | 'drawDifficultyHard'; cls: string }> = {
+  easy: { text: 'drawDifficultyEasy', cls: 'bg-emerald-500/10 text-emerald-400' },
+  medium: { text: 'drawDifficultyMedium', cls: 'bg-amber-500/10 text-amber-400' },
+  hard: { text: 'drawDifficultyHard', cls: 'bg-rose-500/10 text-rose-400' },
 }
 
 export default function WordPicker({ roundId }: { roundId: string }) {
   const featureText = useTranslations("featureUi");
 
-  const { data: choices, isLoading } = useDrawChoices(roundId, true)
+  const { data: choices, isLoading } = useDrawChoices(roundId, true, useLocale())
   const choose = useChooseDrawWord()
 
   if (isLoading || !choices) {
@@ -47,7 +47,7 @@ export default function WordPicker({ roundId }: { roundId: string }) {
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-xs font-semibold text-description">{i + 1}</span>
             <span className="min-w-0 flex-1 truncate text-base font-semibold capitalize text-secondary">{c.word}</span>
-            <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${LABEL[c.difficulty].cls}`}>{LABEL[c.difficulty].text}</span>
+            <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${LABEL[c.difficulty].cls}`}>{featureText(LABEL[c.difficulty].text)}</span>
           </button>
         ))}
       </div>

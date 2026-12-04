@@ -18,7 +18,7 @@ describe('draw-guess API', () => {
   it('getCurrentRound calls the expected RPC and returns its result', async () => {
     db.rpc.mockResolvedValue({data:[{round_id:'r'}],error:null})
     expect(await api.getCurrentRound()).toEqual({round_id:'r'})
-    expect(db.rpc).toHaveBeenCalledWith('get_current_draw_round')
+    expect(db.rpc).toHaveBeenCalledWith('get_current_draw_round_localized',{p_locale:'id'})
   })
   it('getCurrentRound propagates errors', async () => {
     db.rpc.mockResolvedValue({data:null,error:denied})
@@ -27,7 +27,7 @@ describe('draw-guess API', () => {
   it('getDrawChoices calls the expected RPC and returns its result', async () => {
     db.rpc.mockResolvedValue({data:[{word_id:'w'}],error:null})
     expect(await api.getDrawChoices('r')).toEqual([{word_id:'w'}])
-    expect(db.rpc).toHaveBeenCalledWith('get_draw_choices',{p_round_id:'r'})
+    expect(db.rpc).toHaveBeenCalledWith('get_draw_choices_localized',{p_round_id:'r',p_locale:'id'})
   })
   it('getDrawChoices propagates errors', async () => {
     db.rpc.mockResolvedValue({data:null,error:denied})
@@ -90,7 +90,7 @@ describe('draw-guess API', () => {
   it('getDrawClue calls the expected RPC and returns its result', async () => {
     db.rpc.mockResolvedValue({data:[{pattern:'a____'}],error:null})
     expect(await api.getDrawClue('r')).toEqual({pattern:'a____'})
-    expect(db.rpc).toHaveBeenCalledWith('get_draw_clue',{p_round_id:'r'})
+    expect(db.rpc).toHaveBeenCalledWith('get_draw_clue_localized',{p_round_id:'r',p_locale:'id'})
   })
   it('getDrawClue propagates errors', async () => {
     db.rpc.mockResolvedValue({data:null,error:denied})
@@ -129,5 +129,23 @@ describe('draw-guess API', () => {
   it('propagates guesses query error', async () => {
     db.from.mockReturnValue({select:()=>({eq:()=>({order:async()=>({data:null,error:denied})})})})
     await expect(api.getRoundGuesses('r')).rejects.toThrow('denied')
+  })
+})
+
+ describe('localized game reads', () => {
+  it('passes English to the round RPC', async () => {
+    db.rpc.mockResolvedValue({data:[{secret_word:'Cat'}],error:null})
+    expect(await api.getCurrentRound('en')).toEqual({secret_word:'Cat'})
+    expect(db.rpc).toHaveBeenCalledWith('get_current_draw_round_localized',{p_locale:'en'})
+  })
+  it('passes English to the choices RPC without changing IDs', async () => {
+    db.rpc.mockResolvedValue({data:[{word_id:'w',word:'Cat'}],error:null})
+    expect(await api.getDrawChoices('r','en')).toEqual([{word_id:'w',word:'Cat'}])
+    expect(db.rpc).toHaveBeenCalledWith('get_draw_choices_localized',{p_round_id:'r',p_locale:'en'})
+  })
+  it('passes English to the clue RPC', async () => {
+    db.rpc.mockResolvedValue({data:[{pattern:'c__'}],error:null})
+    expect(await api.getDrawClue('r','en')).toEqual({pattern:'c__'})
+    expect(db.rpc).toHaveBeenCalledWith('get_draw_clue_localized',{p_round_id:'r',p_locale:'en'})
   })
 })

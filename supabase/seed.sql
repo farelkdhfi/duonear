@@ -1,4 +1,4 @@
-﻿-- DUONEAR local integration testing seed
+-- DUONEAR local integration testing seed
 -- TESTING ONLY - DO NOT APPLY TO PRODUCTION
 
 INSERT INTO public.subscription_plans (
@@ -18,42 +18,42 @@ VALUES
 ON CONFLICT (plan_type) DO NOTHING;
 
 
-INSERT INTO public.draw_words (word, difficulty, is_active)
+INSERT INTO public.draw_words (word, difficulty, is_active, word_en)
 VALUES
     -- Easy
-    ('Kucing', 'easy', true),
-    ('Pisang', 'easy', true),
-    ('Mobil', 'easy', true),
-    ('Rumah', 'easy', true),
-    ('Bunga', 'easy', true),
-    ('Bulan', 'easy', true),
-    ('Sepatu', 'easy', true),
-    ('Payung', 'easy', true),
-    ('Gelas', 'easy', true),
-    ('Pohon', 'easy', true),
+    ('Kucing', 'easy', true, 'Cat'),
+    ('Pisang', 'easy', true, 'Banana'),
+    ('Mobil', 'easy', true, 'Car'),
+    ('Rumah', 'easy', true, 'House'),
+    ('Bunga', 'easy', true, 'Flower'),
+    ('Bulan', 'easy', true, 'Moon'),
+    ('Sepatu', 'easy', true, 'Shoes'),
+    ('Payung', 'easy', true, 'Umbrella'),
+    ('Gelas', 'easy', true, 'Drinking glass'),
+    ('Pohon', 'easy', true, 'Tree'),
 
     -- Medium
-    ('Kupu-kupu', 'medium', true),
-    ('Pesawat', 'medium', true),
-    ('Kamera', 'medium', true),
-    ('Gunung', 'medium', true),
-    ('Kereta', 'medium', true),
-    ('Pelangi', 'medium', true),
-    ('Kelinci', 'medium', true),
-    ('Gitar', 'medium', true),
-    ('Jembatan', 'medium', true),
-    ('Komputer', 'medium', true),
+    ('Kupu-kupu', 'medium', true, 'Butterfly'),
+    ('Pesawat', 'medium', true, 'Airplane'),
+    ('Kamera', 'medium', true, 'Camera'),
+    ('Gunung', 'medium', true, 'Mountain'),
+    ('Kereta', 'medium', true, 'Train'),
+    ('Pelangi', 'medium', true, 'Rainbow'),
+    ('Kelinci', 'medium', true, 'Rabbit'),
+    ('Gitar', 'medium', true, 'Guitar'),
+    ('Jembatan', 'medium', true, 'Bridge'),
+    ('Komputer', 'medium', true, 'Computer'),
 
     -- Hard
-    ('Astronaut', 'hard', true),
-    ('Dinosaurus', 'hard', true),
-    ('Helikopter', 'hard', true),
-    ('Mikroskop', 'hard', true),
-    ('Teleskop', 'hard', true),
-    ('Kapal selam', 'hard', true),
-    ('Mercusuar', 'hard', true),
-    ('Kompas', 'hard', true),
-    ('Parasut', 'hard', true),
-    ('Kincir angin', 'hard', true)
+    ('Astronaut', 'hard', true, 'Astronaut'),
+    ('Dinosaurus', 'hard', true, 'Dinosaur'),
+    ('Helikopter', 'hard', true, 'Helicopter'),
+    ('Mikroskop', 'hard', true, 'Microscope'),
+    ('Teleskop', 'hard', true, 'Telescope'),
+    ('Kapal selam', 'hard', true, 'Submarine'),
+    ('Mercusuar', 'hard', true, 'Lighthouse'),
+    ('Kompas', 'hard', true, 'Compass'),
+    ('Parasut', 'hard', true, 'Parachute'),
+    ('Kincir angin', 'hard', true, 'Windmill')
 
 ON CONFLICT DO NOTHING;

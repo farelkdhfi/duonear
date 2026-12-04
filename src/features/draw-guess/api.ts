@@ -15,17 +15,18 @@ export async function startDrawSession(): Promise<string> {
   return data?.[0]?.session_id
 }
 
-export async function getCurrentRound(): Promise<DrawRound | null> {
+export async function getCurrentRound(locale: string = 'id'): Promise<DrawRound | null> {
   const supabase = createClient()
-  const { data, error } = await supabase.rpc('get_current_draw_round')
+  const { data, error } = await supabase.rpc('get_current_draw_round_localized', { p_locale: locale })
   if (error) throw new Error(error.message)
   return data?.[0] ?? null
 }
 
-export async function getDrawChoices(roundId: string): Promise<DrawChoice[]> {
+export async function getDrawChoices(roundId: string, locale: string = 'id'): Promise<DrawChoice[]> {
   const supabase = createClient()
-  const { data, error } = await supabase.rpc('get_draw_choices', {
+  const { data, error } = await supabase.rpc('get_draw_choices_localized', {
     p_round_id: roundId,
+    p_locale: locale,
   })
   if (error) throw new Error(error.message)
   return data ?? []
@@ -94,9 +95,9 @@ export async function getRoundGuesses(roundId: string): Promise<DrawGuess[]> {
   return (data ?? []) as DrawGuess[]
 }
 
-export async function getDrawClue(roundId: string): Promise<DrawClue | null> {
+export async function getDrawClue(roundId: string, locale: string = 'id'): Promise<DrawClue | null> {
   const supabase = createClient()
-  const { data, error } = await supabase.rpc('get_draw_clue', { p_round_id: roundId })
+  const { data, error } = await supabase.rpc('get_draw_clue_localized', { p_round_id: roundId, p_locale: locale })
   if (error) throw new Error(error.message)
   return data?.[0] ?? null
 }

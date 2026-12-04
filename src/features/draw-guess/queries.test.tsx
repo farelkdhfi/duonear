@@ -21,12 +21,8 @@ describe('draw-guess query behavior', () => {
     const { client, wrapper } = setup()
     const { result, unmount } = renderHook(() => hooks.useCurrentRound(), { wrapper })
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(api.getCurrentRound).toHaveBeenCalledWith(
-      expect.objectContaining({
-        queryKey: hooks.drawKeys.round(),
-      }),
-    )
-    expect(client.getQueryData(hooks.drawKeys.round())).toEqual(null)
+    expect(api.getCurrentRound).toHaveBeenCalledWith('id')
+    expect(client.getQueryData(hooks.drawKeys.round('id'))).toEqual(null)
     unmount()
   })
   it('useDrawChoices loads the expected cache key', async () => {
@@ -34,8 +30,8 @@ describe('draw-guess query behavior', () => {
     const { client, wrapper } = setup()
     const { result, unmount } = renderHook(() => hooks.useDrawChoices('r', true), { wrapper })
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(api.getDrawChoices).toHaveBeenCalledWith('r')
-    expect(client.getQueryData(hooks.drawKeys.choices('r'))).toEqual([])
+    expect(api.getDrawChoices).toHaveBeenCalledWith('r','id')
+    expect(client.getQueryData(hooks.drawKeys.choices('r','id'))).toEqual([])
     unmount()
   })
   it('useRoundGuesses loads the expected cache key', async () => {
@@ -65,8 +61,8 @@ describe('draw-guess query behavior', () => {
     const { client, wrapper } = setup()
     const { result, unmount } = renderHook(() => hooks.useDrawClue('r', true), { wrapper })
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(api.getDrawClue).toHaveBeenCalledWith('r')
-    expect(client.getQueryData(hooks.drawKeys.clue('r'))).toEqual(null)
+    expect(api.getDrawClue).toHaveBeenCalledWith('r','id')
+    expect(client.getQueryData(hooks.drawKeys.clue('r','id'))).toEqual(null)
     unmount()
   })
   it('useDrawChoices skips disabled query (1)', () => {
@@ -228,6 +224,30 @@ describe('draw-guess query behavior', () => {
     const { result, unmount } = renderHook(() => hooks.useEndDrawSession(), { wrapper })
     await act(async () => { await expect(result.current.mutateAsync()).rejects.toThrow('denied') })
     expect(invalidate).not.toHaveBeenCalled()
+    unmount()
+  })
+})
+
+describe('locale-specific draw caches', () => {
+  it('refetches word choices when locale changes even with infinite stale time', async () => {
+    vi.mocked(api.getDrawChoices).mockImplementation(async (_, locale) => [{word_id:'w',word:locale === 'en' ? 'Cat' : 'Kucing',difficulty:'easy'}])
+    const {client, wrapper} = setup()
+    const {result, rerender, unmount} = renderHook(({locale}) => hooks.useDrawChoices('r', true, locale), {wrapper,initialProps:{locale:'id'}})
+    await waitFor(() => expect(result.current.data?.[0].word).toBe('Kucing'))
+    rerender({locale:'en'})
+    await waitFor(() => expect(result.current.data?.[0].word).toBe('Cat'))
+    expect(client.getQueryData(hooks.drawKeys.choices('r','id'))).toEqual([{word_id:'w',word:'Kucing',difficulty:'easy'}])
+    unmount()
+  })
+  it('refetches the round and clue in English without mixing language caches', async () => {
+    vi.mocked(api.getCurrentRound).mockResolvedValue(null)
+    vi.mocked(api.getDrawClue).mockImplementation(async (_, locale) => ({pattern:locale === 'en' ? 'c__' : 'k_____',hint_level:1,next_hint_in_ms:null}))
+    const {wrapper} = setup()
+    const {result, rerender, unmount} = renderHook(({locale}) => ({round:hooks.useCurrentRound(locale),clue:hooks.useDrawClue('r',true,locale)}),{wrapper,initialProps:{locale:'id'}})
+    await waitFor(() => expect(result.current.clue.data?.pattern).toBe('k_____'))
+    rerender({locale:'en'})
+    await waitFor(() => expect(result.current.clue.data?.pattern).toBe('c__'))
+    await waitFor(() => expect(api.getCurrentRound).toHaveBeenCalledWith('en'))
     unmount()
   })
 })
