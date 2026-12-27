@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import { ChevronDown } from 'lucide-react'
 import { distanceAt, STORY } from '../story-timeline'
 import { FluffyPair, useFluffySlot } from './fluffy-stage'
 import { StartLink } from './start-link'
@@ -86,8 +87,33 @@ export function StorySection() {
           <Bubble who="pink" opacity={messages}>{t('messages.first')}</Bubble>
           <Bubble who="blue" opacity={reply}>{t('messages.second')}</Bubble>
         </FluffyPair>
+
+        <ScrollHint progress={scrollYProgress}>{t('hero.scroll')}</ScrollHint>
       </div>
     </section>
+  )
+}
+
+/** Tells first-time visitors that there is more below. Gone after a short scroll. */
+function ScrollHint({ progress, children }: { progress: MotionValue<number>; children: ReactNode }) {
+  const opacity = useTransform(progress, [0, 0.03], [1, 0])
+  const [active, setActive] = useState(true)
+  useMotionValueEvent(opacity, 'change', (value) => setActive(value > 0.5))
+  return (
+    <motion.a
+      href="#features"
+      style={{ opacity }}
+      inert={!active}
+      onClick={(event) => {
+        event.preventDefault()
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        document.getElementById('features')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+      }}
+      className="absolute bottom-[max(6px,env(safe-area-inset-bottom))] left-1/2 z-10 flex min-h-11 w-max max-w-[90vw] -translate-x-1/2 items-center gap-1.5 rounded-full px-4 text-[14px] text-[#c9c5cd] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#f6b0d0]"
+    >
+      {children}
+      <ChevronDown size={16} aria-hidden className="motion-safe:animate-[hint_1.8s_ease-in-out_infinite]" />
+    </motion.a>
   )
 }
 

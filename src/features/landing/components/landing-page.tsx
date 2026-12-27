@@ -24,7 +24,7 @@ export function LandingPage() {
         <main className={`${inter.className} overflow-x-clip bg-primary text-white antialiased`}>
           <StorySection />
 
-          <section className="mx-auto max-w-[1240px] px-5 pb-10 pt-24 sm:px-8 lg:pt-36">
+          <section id="features" className="mx-auto max-w-[1240px] px-5 pb-10 pt-24 sm:px-8 lg:pt-36">
             <Reveal>
               <h2 className="max-w-[15ch] text-balance text-[clamp(36px,5vw,64px)] font-semibold leading-[1.03] tracking-[-0.04em]">
                 {t('features.title')}
