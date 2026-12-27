@@ -66,6 +66,13 @@ describe('landing page', () => {
     expect(screen.getAllByRole('link', { name: en.landing.closing.cta })).toHaveLength(2)
   })
 
+  it.each(['id', 'en'] as const)('points to the features below in %s', (locale) => {
+    const { container } = renderPage(locale)
+    const hint = screen.getByRole('link', { name: messages[locale].landing.story.hero.scroll })
+    expect(hint).toHaveAttribute('href', '#features')
+    expect(container.querySelector('#features')).not.toBeNull()
+  })
+
   it('keeps headlines that are not on screen out of the tab order', () => {
     renderPage('en')
     const { far, close, hero } = en.landing.story
