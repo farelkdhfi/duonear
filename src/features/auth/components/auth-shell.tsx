@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import logo from '@/assets/logo-white.png'
+import { Brand } from '@/components/layout/brand'
 import { LanguageSwitcher } from '@/components/language-switcher'
-import { FluffyProvider } from '@/features/landing/components/fluffy-stage'
+import { FluffyProvider } from '@/components/fluffy/fluffy-stage'
 import { inter } from '@/lib/inter'
 import { AuthCompanions, WatchedForm } from './auth-companions'
 
-const accents = { login: 'text-[#f6b0d0]', register: 'text-[#b4d8fc]' }
+const accents = { login: 'text-blush', register: 'text-mist' }
 
 const legalLink = 'text-[#d2cdd5] underline-offset-4 hover:underline'
 
@@ -26,10 +25,7 @@ export function AuthShell({ page, children }: { page: 'login' | 'register'; chil
     <FluffyProvider>
       <main className={`${inter.className} flex min-h-svh flex-col overflow-x-clip bg-primary text-white antialiased`}>
         <header className="mx-auto flex h-[76px] w-full max-w-[1240px] shrink-0 items-center justify-between px-5 sm:px-8">
-          <Link href="/" aria-label={tl('homeLabel')} className="flex items-center gap-1">
-            <Image src={logo} alt="" width={26} height={26} priority className="h-6 w-6 object-contain" />
-            <span className="text-[16px] font-semibold tracking-wide">DUONEAR</span>
-          </Link>
+          <Brand href="/" label={tl('homeLabel')} />
           <LanguageSwitcher />
         </header>
 
@@ -42,18 +38,18 @@ export function AuthShell({ page, children }: { page: 'login' | 'register'; chil
                   accent: (chunks) => <span className={accents[page]}>{chunks}</span>,
                 })}
               </p>
-              <p className="mx-auto mt-4 max-w-[44ch] text-balance text-[16px] leading-[1.55] text-[#aaa6ae]">{t('subtitle')}</p>
+              <p className="mx-auto mt-4 max-w-[44ch] text-balance text-[16px] leading-[1.55] text-soft">{t('subtitle')}</p>
             </div>
             <AuthCompanions className="h-[clamp(140px,25svh,260px)] lg:-mx-6 lg:h-auto lg:min-h-[300px] lg:flex-1" />
           </section>
 
           <section className="flex flex-col justify-center lg:py-6">
-            <div className="mx-auto w-full max-w-[460px] lg:rounded-[32px] lg:bg-[#1b1a1d] lg:p-10">
+            <div className="mx-auto w-full max-w-[460px] lg:rounded-[32px] lg:bg-surface lg:p-10">
               <h1 className="mb-6 text-center text-[32px] font-semibold leading-tight tracking-[-0.04em] lg:text-left">
                 {t('title')}
               </h1>
               <WatchedForm>{children}</WatchedForm>
-              <p className="mt-6 text-center text-[13px] leading-[1.6] text-[#9d99a2]">
+              <p className="mt-6 text-center text-[13px] leading-[1.6] text-faint">
                 {page === 'login'
                   ? t.rich('legal', { terms: link('/terms'), privacy: link('/policy'), signup: link('/register', switchPage) })
                   : t.rich('legal', { terms: link('/terms'), privacy: link('/policy'), signin: link('/login', switchPage) })}

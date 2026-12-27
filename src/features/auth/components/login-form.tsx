@@ -12,7 +12,9 @@ import { createLoginSchema, type LoginFormValues } from '../schemas'
 import { login } from '../api'
 import { useTranslations } from 'next-intl'
 import { getAuthErrorKey } from '../errors'
-import { AuthButton, AuthField, AuthNotice, GoogleButton, OrDivider, PasswordField } from './auth-ui'
+import { Button } from '@/components/ui/button'
+import { Notice } from '@/components/ui/notice'
+import { AuthField, GoogleButton, OrDivider, PasswordField } from './auth-ui'
 
 export default function LoginForm() {
 
@@ -96,13 +98,13 @@ export default function LoginForm() {
         />
 
         {loginMutation.error && (
-          <AuthNotice tone="error">{te(getAuthErrorKey(loginMutation.error))}</AuthNotice>
+          <Notice tone="error">{te(getAuthErrorKey(loginMutation.error))}</Notice>
         )}
 
-        <AuthButton type="submit" disabled={isSubmitting} className="w-full">
+        <Button size="lg" type="submit" disabled={isSubmitting} className="w-full">
           {isSubmitting && <Loader2 size={17} className="animate-spin" />}
           {isSubmitting ? t('signingIn') : t('signIn')}
-        </AuthButton>
+        </Button>
       </form>
 
       <OrDivider />

@@ -2,7 +2,7 @@
 // render loop that lowers its own quality before it drops frames.
 import * as THREE from 'three'
 import { Fluffy, NEAR } from './character'
-import { APART, DUETS, POKES, REUNION, type Cue, type FaceName } from './faces'
+import { APART, DUETS, POKES, REUNION, type Cue, type FaceName, type Feelings } from './faces'
 import { clamp, FLOOR } from './math'
 import { makeGlow, makeReflection } from './parts'
 
@@ -21,8 +21,8 @@ export interface FluffyScene {
   setApart(value: number): void
   /** Makes both look at this position for a moment. */
   movePointer(clientX: number, clientY: number): void
-  /** Holds one face on both characters. Null lets them follow their own mood. */
-  setMood(mood: FaceName | null): void
+  /** Limits which faces each one shows. Null lets them follow their own mood. */
+  setFeelings(feelings: Feelings | null): void
   /** Pokes the character at this position. Returns false when there is none. */
   poke(clientX: number, clientY: number): boolean
   isOver(clientX: number, clientY: number): boolean
@@ -130,7 +130,7 @@ export async function createFluffyScene(
   let glance: 'viewer' | 'partner' | 'around' = 'viewer'
   let pointerAt = -99
   let missedEachOther = false
-  let mood: FaceName | null = null
+  let feelings: Feelings | null = null
 
   function play(cues: Cue[], a: Fluffy) {
     script = cues.map(([who, face, at]) => ({ who: who === 'a' ? a : partnerOf(a), face, at: now + at }))
@@ -141,12 +141,13 @@ export async function createFluffyScene(
 
   // They play a small scene together, or each one follows its own mood.
   function direct() {
-    if (mood) return
     for (const cue of script) if (now >= cue.at) cue.who.show(cue.face, now)
     script = script.filter((cue) => cue.at > now)
 
     if (apart > 0.5) missedEachOther = true
-    if (missedEachOther && apart < 0.05 && blue!.x - pink!.x < NEAR * 2 + 0.2) {
+    if (feelings) {
+      // Somebody who feels sad does not start a playful scene.
+    } else if (missedEachOther && apart < 0.05 && blue!.x - pink!.x < NEAR * 2 + 0.2) {
       missedEachOther = false
       play(REUNION, pickOne(pair))
     } else if (script.length === 0 && now > nextScript) {
@@ -159,7 +160,8 @@ export async function createFluffyScene(
     for (const f of pair) {
       const waiting = script.some((cue) => cue.who === f)
       if (now < f.faceUntil + (waiting ? 0.8 : 0)) continue
-      if (f.faceName !== 'calm') f.show('calm', now)
+      if (feelings) f.improvise(now, feelings[f.colorName])
+      else if (f.faceName !== 'calm') f.show('calm', now)
       else if (!waiting) f.improvise(now, apart > 0.4 ? APART : undefined)
     }
   }
@@ -195,8 +197,9 @@ export async function createFluffyScene(
     look()
     zoom += (apart - zoom) * Math.min(1, dt * 3.5)
     for (const f of pair) f.targetX = f.side * (NEAR + (farX() - NEAR) * apart)
-    if (now > nextIdleHop && apart === 0 && !mood) {
-      pickOne(pair).hop(1.9 + Math.random() * 0.8)
+    const lively = feelings ? pair.filter((f) => feelings![f.colorName].includes('happy')) : pair
+    if (now > nextIdleHop && apart === 0 && lively.length > 0) {
+      pickOne(lively).hop(1.9 + Math.random() * 0.8)
       nextIdleHop = now + 4.5 + Math.random() * 4
     }
     // Small steps keep the springs stable after a slow frame.
@@ -348,18 +351,24 @@ export async function createFluffyScene(
       pointer.set(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2)
       pointerAt = now
     },
-    setMood(next) {
-      if (next === mood) return
-      mood = next
-      script = []
-      nextScript = now + 2
-      pair.forEach((f) => f.show(next ?? 'soft', now, next ? Infinity : undefined))
+    setFeelings(next) {
+      const previous = feelings
+      feelings = next
+      for (const f of pair) {
+        const faces = next?.[f.colorName] ?? ['soft']
+        if (String(faces) === String(previous?.[f.colorName] ?? ['soft'])) continue
+        script = script.filter((cue) => cue.who !== f)
+        nextScript = now + 2
+        f.improvise(now, faces)
+        if (reducedMotion) f.settle()
+      }
+      if (reducedMotion) standStill()
     },
     isOver: (clientX, clientY) => find(clientX, clientY) !== null,
     poke(clientX, clientY) {
       const f = find(clientX, clientY)
       if (!f) return false
-      if (reducedMotion || mood) return true
+      if (reducedMotion) return true
       // A different reaction each time, and the partner always notices.
       const reaction = pickOne(POKES.filter((p) => p !== f.lastPoke))
       f.lastPoke = reaction

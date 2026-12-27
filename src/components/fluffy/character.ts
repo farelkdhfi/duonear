@@ -184,6 +184,8 @@ export class Fluffy {
     this.recent.push(name); if (this.recent.length > Math.min(6, moods.length - 2)) this.recent.shift()
     this.show(name, now)
   }
+  /** Takes on the current face at once, for people who prefer less motion. */
+  settle() { for (const k of PARTS) { this.now[k] = this.face[k] ?? REST[k]; this.speed[k] = 0 } }
   startBlink(now: number) { this.blinkAt = now; this.blinkTime = 0.16 + Math.random() * 0.1 }
 
   update(dt: number, now: number, onLand: (who: Fluffy) => void) {
