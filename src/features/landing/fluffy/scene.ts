@@ -19,7 +19,10 @@ export interface FluffyScene {
   stop(): void
   /** 0 puts them side by side, 1 as far apart as the screen allows. */
   setApart(value: number): void
+  /** Makes both look at this position for a moment. */
   movePointer(clientX: number, clientY: number): void
+  /** Holds one face on both characters. Null lets them follow their own mood. */
+  setMood(mood: FaceName | null): void
   /** Pokes the character at this position. Returns false when there is none. */
   poke(clientX: number, clientY: number): boolean
   isOver(clientX: number, clientY: number): boolean
@@ -127,6 +130,7 @@ export async function createFluffyScene(
   let glance: 'viewer' | 'partner' | 'around' = 'viewer'
   let pointerAt = -99
   let missedEachOther = false
+  let mood: FaceName | null = null
 
   function play(cues: Cue[], a: Fluffy) {
     script = cues.map(([who, face, at]) => ({ who: who === 'a' ? a : partnerOf(a), face, at: now + at }))
@@ -137,6 +141,7 @@ export async function createFluffyScene(
 
   // They play a small scene together, or each one follows its own mood.
   function direct() {
+    if (mood) return
     for (const cue of script) if (now >= cue.at) cue.who.show(cue.face, now)
     script = script.filter((cue) => cue.at > now)
 
@@ -190,7 +195,7 @@ export async function createFluffyScene(
     look()
     zoom += (apart - zoom) * Math.min(1, dt * 3.5)
     for (const f of pair) f.targetX = f.side * (NEAR + (farX() - NEAR) * apart)
-    if (now > nextIdleHop && apart === 0) {
+    if (now > nextIdleHop && apart === 0 && !mood) {
       pickOne(pair).hop(1.9 + Math.random() * 0.8)
       nextIdleHop = now + 4.5 + Math.random() * 4
     }
@@ -343,11 +348,18 @@ export async function createFluffyScene(
       pointer.set(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2)
       pointerAt = now
     },
+    setMood(next) {
+      if (next === mood) return
+      mood = next
+      script = []
+      nextScript = now + 2
+      pair.forEach((f) => f.show(next ?? 'soft', now, next ? Infinity : undefined))
+    },
     isOver: (clientX, clientY) => find(clientX, clientY) !== null,
     poke(clientX, clientY) {
       const f = find(clientX, clientY)
       if (!f) return false
-      if (reducedMotion) return true
+      if (reducedMotion || mood) return true
       // A different reaction each time, and the partner always notices.
       const reaction = pickOne(POKES.filter((p) => p !== f.lastPoke))
       f.lastPoke = reaction

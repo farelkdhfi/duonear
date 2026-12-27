@@ -3,12 +3,13 @@
    so any expression can blend into any other.
    lid / lidL / lidR: 0 open, 1 closed   squint: lower lid pushed up by a smile
    raise: brows up or down               worry: inner ends up (1) or down (-1)
-   cock: one brow higher                 wave / cheek: where the free hand goes */
+   cock: one brow higher                 wave / cheek: where the free hand goes
+   cover: both hands over the eyes, with the phone put away */
 export interface Pose {
   lid: number; lidL: number; lidR: number; squint: number; wide: number; iris: number
   lookX: number; lookY: number; raise: number; worry: number; cock: number
   smile: number; open: number; width: number; round: number; cat: number; skew: number; tongue: number
-  blush: number; tilt: number; lean: number; wave: number; cheek: number
+  blush: number; tilt: number; lean: number; wave: number; cheek: number; cover: number
 }
 
 /** What a face adds to a resting pose, and how long it lasts in seconds. */
@@ -19,7 +20,7 @@ export interface Face extends Partial<Pose> {
 
 export const REST: Pose = {
   lid: 0, lidL: 0, lidR: 0, squint: 0, wide: 0, iris: 1, lookX: 0, lookY: 0, raise: 0, worry: 0.1, cock: 0,
-  smile: 0.85, open: 0.1, width: 0.62, round: 0, cat: 0, skew: 0, tongue: 0, blush: 1, tilt: 0, lean: 0, wave: 0, cheek: 0,
+  smile: 0.85, open: 0.1, width: 0.62, round: 0, cat: 0, skew: 0, tongue: 0, blush: 1, tilt: 0, lean: 0, wave: 0, cheek: 0, cover: 0,
 }
 export const FACES = {
   calm: { time: [1, 2.2] },
@@ -40,6 +41,8 @@ export const FACES = {
   chat: { raise: 0.25, open: 0.25, smile: 0.8, width: 0.6, talk: 1, time: [2, 3] },
   listen: { raise: 0.3, squint: 0.15, open: 0.04, smile: 1, width: 0.55, nod: 1, tilt: 0.07, time: [2, 3] },
   hello: { squint: 0.25, raise: 0.6, open: 0.5, smile: 1, width: 0.75, blush: 1.4, wave: 1, tilt: 0.1, time: [1.6, 2.2] },
+  hide: { lid: 1, squint: 0.6, raise: 0.5, smile: 1, open: 0.03, width: 0.55, blush: 1.5, cover: 1, tilt: 0.05, time: [2, 3] },
+  peek: { wide: 0.3, raise: 0.9, smile: 1, open: 0.12, width: 0.5, blush: 1.7, cover: 0.5, tilt: 0.05, time: [2, 3] },
 } satisfies Record<string, Face>
 
 export type FaceName = keyof typeof FACES

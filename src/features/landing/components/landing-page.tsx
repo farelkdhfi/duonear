@@ -1,5 +1,5 @@
-import localFont from 'next/font/local'
 import { useTranslations } from 'next-intl'
+import { inter } from '@/lib/inter'
 import { AssistantSection } from './assistant-section'
 import { ClosingSection } from './closing-section'
 import { CountdownCard, DrawCard, MoodCard, PlannerCard, QnaCard, SavingsCard } from './feature-cards'
@@ -8,12 +8,6 @@ import { LandingHeader } from './landing-header'
 import { LandingMotion } from './landing-motion'
 import { Reveal } from './reveal'
 import { StorySection } from './story-section'
-
-const inter = localFont({
-  src: '../../../assets/fonts/inter-latin-wght-normal.woff2',
-  weight: '100 900',
-  display: 'swap',
-})
 
 export function LandingPage() {
   const t = useTranslations('landing')

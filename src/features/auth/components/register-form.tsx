@@ -5,26 +5,14 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Eye,
-  EyeOff,
-  Loader2,
-  LockKeyhole,
-  Mail,
-  User,
-  UserRound,
-} from 'lucide-react'
+import { ArrowLeft, Loader2, LockKeyhole, Mail, User, UserRound } from 'lucide-react'
 import { useMemo, useState, useTransition } from 'react'
 import { useTranslations } from 'next-intl'
 import { createRegisterSchema, type RegisterFormValues } from '../schemas'
 
 import { register as registerUser } from '../api'
 import { getAuthErrorKey } from '../errors'
-
-const inputClass =
-  'mt-2 h-12 w-full rounded-full bg-neutral-800 px-4 pl-11 text-[14px] border border-white/10 text-white placeholder:text-neutral-400 outline-none'
+import { AuthButton, AuthField, AuthNotice, GoogleButton, OrDivider, PasswordField } from './auth-ui'
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6
 
@@ -44,12 +32,6 @@ export default function RegisterForm() {
   const [needsEmailConfirmation, setNeedsEmailConfirmation] = useState(false)
 
   const [step, setStep] = useState<Step>(1)
-
-  const [showPassword, setShowPassword] =
-    useState(false)
-
-  const [showConfirmPassword, setShowConfirmPassword] =
-    useState(false)
 
   const [isGoogleLoading, setIsGoogleLoading] =
     useState(false)
@@ -156,463 +138,142 @@ export default function RegisterForm() {
   } as const
 
   return (
-    <div className="space-y-6">
-
-      {/* ===================================================== */}
-      {/* PROGRESS */}
-      {/* ===================================================== */}
-
+    <div>
       {step > 1 && (
-        <div className="flex items-center gap-2">
-
-          {Array.from({ length: 5 }).map((_, index) => {
-            const current = index + 2
-
-            return (
-              <div
-                key={current}
-                className={`h-1 flex-1 rounded-full transition-all duration-300 ${step >= current
-                  ? 'bg-gradient-to-r from-pink-300 to-blue-300'
-                  : 'bg-neutral-700'
-                  }`}
+        <div className="mb-7 flex items-center gap-2">
+          <div aria-hidden className="flex flex-1 gap-1.5">
+            {Array.from({ length: totalSteps - 1 }, (_, index) => (
+              <span
+                key={index}
+                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${step >= index + 2 ? 'bg-[#f6b0d0]' : 'bg-white/10'}`}
               />
-            )
-          })}
-
+            ))}
+          </div>
+          <span className="ml-2 text-[14px] tabular-nums text-[#aaa6ae]">{step - 1} / {totalSteps - 1}</span>
         </div>
       )}
 
-      {/* ===================================================== */}
-      {/* HEADER */}
-      {/* ===================================================== */}
-
-      <div className='mt-30'>
-        <h3 className="mt-2 text-sm font-semibold leading-[1] tracking-[-0.055em] text-white md:text-[28px]">
-          {t(`steps.${stepKeys[step]}.title`)}
-        </h3>
-
-        <p className="mt-3 max-w-sm text-[13px] leading-5 text-neutral-400">
-          {t(`steps.${stepKeys[step]}.description`)}
-        </p>
-      </div>
-
-      {/* ===================================================== */}
-      {/* STEP 1 — METHOD */}
-      {/* ===================================================== */}
+      <h2 id="step-title" className="text-[22px] font-semibold leading-snug tracking-[-0.02em]">
+        {t(`steps.${stepKeys[step]}.title`)}
+      </h2>
+      <p className="mt-1.5 text-[15px] leading-[1.55] text-[#aaa6ae]">{t(`steps.${stepKeys[step]}.description`)}</p>
 
       {step === 1 && (
-        <div className="space-y-3">
-
-          {/* GOOGLE */}
-
-          <button
-            type="button"
-            onClick={handleGoogleSignUp}
-            disabled={isGoogleLoading}
-            className="flex h-12 w-full items-center justify-center gap-3 rounded-full bg-black text-sm font-medium text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
-          >
-
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 48 48"
-              aria-hidden="true"
-            >
-
-              <path
-                fill="#FFC107"
-                d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"
-              />
-
-              <path
-                fill="#FF3D00"
-                d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"
-              />
-
-              <path
-                fill="#4CAF50"
-                d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"
-              />
-
-              <path
-                fill="#1976D2"
-                d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 01-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"
-              />
-
-            </svg>
-
-            <span>
-              {isGoogleLoading
-                ? tc('connecting')
-                : tc('continueWithGoogle')
-              }
-            </span>
-
-          </button>
-
-          {/* DIVIDER */}
-
-          <div className="flex items-center gap-3 py-1">
-
-            <div className="h-px flex-1 bg-neutral-600" />
-
-            <span className="text-[12px] font-medium text-neutral-400">
-              {tc('or')}
-            </span>
-
-            <div className="h-px flex-1 bg-neutral-600" />
-
-          </div>
-
-          {/* MANUAL */}
-
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={isGoogleLoading}
-            className="flex h-12 w-full items-center justify-center gap-x-2 overflow-hidden rounded-full border border-white/5 bg-subprimary text-sm font-semibold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <span>
-              {t('signUpWithEmail')}
-            </span>
-
-            <ArrowRight size={14} />
-
-          </button>
-
+        <div className="mt-6 space-y-5">
+          <GoogleButton loading={isGoogleLoading} onClick={handleGoogleSignUp} />
+          <OrDivider />
+          <AuthButton onClick={handleNext} disabled={isGoogleLoading} className="w-full">
+            {t('signUpWithEmail')}
+          </AuthButton>
         </div>
       )}
-
-      {/* ===================================================== */}
-      {/* FORM */}
-      {/* ===================================================== */}
 
       {step > 1 && (
         <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-5"
+          onSubmit={(event) => {
+            if (step === totalSteps) return handleSubmit(onSubmit)(event)
+            // Enter moves on to the next step.
+            event.preventDefault()
+            return handleNext()
+          }}
+          className="mt-6 space-y-5"
         >
-
-          {/* ================================================= */}
-          {/* USERNAME */}
-          {/* ================================================= */}
-
           {step === 2 && (
-            <div>
-
-              <div className="relative">
-
-                <User
-                  size={16}
-                  className="pointer-events-none absolute left-4 top-1/2 mt-[4px] -translate-y-1/2 text-neutral-400"
-                />
-
-                <input
-                  id="username"
-                  autoFocus
-                  {...register('username')}
-                  type="text"
-                  placeholder="farel"
-                  className={inputClass}
-                />
-
-              </div>
-
-              {errors.username && (
-                <p className="mt-1.5 text-[13px] font-medium text-rose-500">
-                  {errors.username.message}
-                </p>
-              )}
-
-            </div>
+            <AuthField
+              id="username"
+              icon={User}
+              error={errors.username?.message}
+              aria-labelledby="step-title"
+              autoFocus
+              type="text"
+              autoComplete="username"
+              placeholder="farel"
+              {...register('username')}
+            />
           )}
-
-          {/* ================================================= */}
-          {/* DISPLAY NAME */}
-          {/* ================================================= */}
-
           {step === 3 && (
-            <div>
-
-              <div className="relative">
-
-                <UserRound
-                  size={16}
-                  className="pointer-events-none absolute left-4 top-1/2 mt-[4px] -translate-y-1/2 text-neutral-400"
-                />
-
-                <input
-                  id="displayName"
-                  autoFocus
-                  {...register('displayName')}
-                  type="text"
-                  placeholder="Farel Kadhafi"
-                  className={inputClass}
-                />
-
-              </div>
-
-              {errors.displayName && (
-                <p className="mt-1.5 text-[13px] font-medium text-rose-500">
-                  {errors.displayName.message}
-                </p>
-              )}
-
-            </div>
+            <AuthField
+              id="displayName"
+              icon={UserRound}
+              error={errors.displayName?.message}
+              aria-labelledby="step-title"
+              autoFocus
+              type="text"
+              autoComplete="name"
+              placeholder="Farel Kadhafi"
+              {...register('displayName')}
+            />
           )}
-
-          {/* ================================================= */}
-          {/* EMAIL */}
-          {/* ================================================= */}
-
           {step === 4 && (
-            <div>
-
-              <div className="relative">
-
-                <Mail
-                  size={16}
-                  className="pointer-events-none absolute left-4 top-1/2 mt-[4px] -translate-y-1/2 text-neutral-400"
-                />
-
-                <input
-                  id="email"
-                  autoFocus
-                  {...register('email')}
-                  type="email"
-                  placeholder="you@example.com"
-                  className={inputClass}
-                />
-
-              </div>
-
-              {errors.email && (
-                <p className="mt-1.5 text-[13px] font-medium text-rose-500">
-                  {errors.email.message}
-                </p>
-              )}
-
-            </div>
+            <AuthField
+              id="email"
+              icon={Mail}
+              error={errors.email?.message}
+              aria-labelledby="step-title"
+              autoFocus
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              {...register('email')}
+            />
           )}
-
-          {/* ================================================= */}
-          {/* PASSWORD */}
-          {/* ================================================= */}
-
           {step === 5 && (
-            <div>
-
-              <div className="relative">
-
-                <LockKeyhole
-                  size={16}
-                  className="pointer-events-none absolute left-4 top-1/2 mt-[4px] -translate-y-1/2 text-neutral-400"
-                />
-
-                <input
-                  id="password"
-                  autoFocus
-                  {...register('password')}
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="••••••••"
-                  className={`${inputClass} pr-11`}
-                />
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setShowPassword((value) => !value)
-                  }
-                  className="absolute right-3 top-1/2 mt-[4px] flex size-8 -translate-y-1/2 items-center justify-center rounded-xl text-neutral-400 transition hover:bg-white/10 hover:text-white"
-                  aria-label={
-                    showPassword
-                      ? tc('hidePassword')
-                      : tc('showPassword')
-                  }
-                >
-
-                  {showPassword ? (
-                    <EyeOff size={16} />
-                  ) : (
-                    <Eye size={16} />
-                  )}
-
-                </button>
-
-              </div>
-
-              {errors.password && (
-                <p className="mt-1.5 text-[13px] font-medium text-rose-500">
-                  {errors.password.message}
-                </p>
-              )}
-
-            </div>
+            <PasswordField
+              key="password"
+              id="password"
+              icon={LockKeyhole}
+              error={errors.password?.message}
+              aria-labelledby="step-title"
+              autoFocus
+              autoComplete="new-password"
+              showLabel={tc('showPassword')}
+              hideLabel={tc('hidePassword')}
+              {...register('password')}
+            />
           )}
-
-          {/* ================================================= */}
-          {/* CONFIRM PASSWORD */}
-          {/* ================================================= */}
-
           {step === 6 && (
-            <div>
-
-              <div className="relative">
-
-                <LockKeyhole
-                  size={16}
-                  className="pointer-events-none absolute left-4 top-1/2 mt-[4px] -translate-y-1/2 text-neutral-400"
-                />
-
-                <input
-                  id="confirmPassword"
-                  autoFocus
-                  {...register('confirmPassword')}
-                  type={
-                    showConfirmPassword
-                      ? 'text'
-                      : 'password'
-                  }
-                  placeholder="••••••••"
-                  className={`${inputClass} pr-11`}
-                />
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(
-                      (value) => !value,
-                    )
-                  }
-                  className="absolute right-3 top-1/2 mt-[4px] flex size-8 -translate-y-1/2 items-center justify-center rounded-xl text-neutral-400 transition hover:bg-white/10 hover:text-white"
-                  aria-label={
-                    showConfirmPassword
-                      ? t('hideConfirmPassword')
-                      : t('showConfirmPassword')
-                  }
-                >
-
-                  {showConfirmPassword ? (
-                    <EyeOff size={16} />
-                  ) : (
-                    <Eye size={16} />
-                  )}
-
-                </button>
-
-              </div>
-
-              {errors.confirmPassword && (
-                <p className="mt-1.5 text-[13px] font-medium text-rose-500">
-                  {errors.confirmPassword.message}
-                </p>
-              )}
-
-            </div>
+            <PasswordField
+              key="confirmPassword"
+              id="confirmPassword"
+              icon={LockKeyhole}
+              error={errors.confirmPassword?.message}
+              aria-labelledby="step-title"
+              autoFocus
+              autoComplete="new-password"
+              showLabel={t('showConfirmPassword')}
+              hideLabel={t('hideConfirmPassword')}
+              {...register('confirmPassword')}
+            />
           )}
-
-          {/* ================================================= */}
-          {/* SERVER ERROR */}
-          {/* ================================================= */}
 
           {registerMutation.error && (
-            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3">
-
-              <p className="text-[13px] font-medium leading-5 text-rose-400">
-                {te(getAuthErrorKey(registerMutation.error))}
-              </p>
-
-            </div>
+            <AuthNotice tone="error">{te(getAuthErrorKey(registerMutation.error))}</AuthNotice>
           )}
+          {needsEmailConfirmation && <AuthNotice tone="info">{t('emailConfirmation')}</AuthNotice>}
 
-          {needsEmailConfirmation && (
-            <div className="rounded-2xl border border-blue-400/20 bg-blue-400/10 px-4 py-3">
-              <p className="text-[13px] font-medium leading-5 text-blue-300">
-                {t('emailConfirmation')}
-              </p>
-            </div>
-          )}
-
-          {/* ================================================= */}
-          {/* ACTIONS */}
-          {/* ================================================= */}
-
-          <div className="flex items-center gap-3">
-
-            {/* BACK */}
-
-            <button
-              type="button"
+          <div className="flex gap-3">
+            <AuthButton
+              variant="quiet"
               onClick={handleBack}
               disabled={registerMutation.isPending}
-              className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-neutral-800 text-neutral-400 shadow-lg transition hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={t('goBack')}
+              className="w-13 shrink-0"
             >
-
-              <ArrowLeft size={16} />
-
-            </button>
-
-            {/* CONTINUE */}
-
+              <ArrowLeft size={18} />
+            </AuthButton>
             {step < totalSteps ? (
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={registerMutation.isPending}
-                className="flex h-12 flex-1 items-center justify-center gap-x-2 overflow-hidden rounded-full border border-white/5 bg-black text-sm font-semibold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
-              >
-
-                <span>
-                 {t('continue')}
-                </span>
-
-                <ArrowRight size={14} />
-
-              </button>
+              <AuthButton key="next" onClick={handleNext} disabled={registerMutation.isPending} className="flex-1">
+                {t('continue')}
+              </AuthButton>
             ) : (
-
-              /* CREATE ACCOUNT */
-
-              <button
-                type="submit"
-                disabled={isSubmitting || needsEmailConfirmation}
-                className="flex h-12 flex-1 items-center justify-center gap-x-2 overflow-hidden rounded-full border border-white/5 bg-black text-sm font-semibold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-70"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 size={15} className="animate-spin" />
-                    <span>	{t('creatingAccount')}</span>
-                  </>
-                ) : (
-                  <>
-                    <span>	{t('createAccount')}</span>
-                    <ArrowRight size={14} />
-                  </>
-                )}
-              </button>
-
+              <AuthButton key="submit" type="submit" disabled={isSubmitting || needsEmailConfirmation} className="flex-1">
+                {isSubmitting && <Loader2 size={17} className="animate-spin" />}
+                {isSubmitting ? t('creatingAccount') : t('createAccount')}
+              </AuthButton>
             )}
-
           </div>
-
         </form>
       )}
-
-      {/* ===================================================== */}
-      {/* STEP INDICATOR */}
-      {/* ===================================================== */}
-
-      {step > 1 && (
-        <div className="flex items-center justify-center gap-2">
-
-          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-400">
-            {step - 1} / 5
-          </span>
-
-        </div>
-      )}
-
     </div>
   )
 }

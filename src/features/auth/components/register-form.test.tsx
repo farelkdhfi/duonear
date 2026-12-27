@@ -21,6 +21,7 @@ async function fill(confirmation='secret123'){
 describe('RegisterForm',()=>{
   beforeEach(()=>{vi.resetAllMocks()})
   it('blocks invalid username step',async()=>{const user=await start();await user.type(screen.getByPlaceholderText('farel'),'ab');await user.click(screen.getByRole('button',{name:'continue'}));expect(await screen.findByText('usernameMin')).toBeInTheDocument();expect(mocks.register).not.toHaveBeenCalled()})
+  it('moves to the next step with Enter',async()=>{const user=await start();await user.type(screen.getByPlaceholderText('farel'),'test_user{Enter}');expect(await screen.findByPlaceholderText('Farel Kadhafi')).toBeInTheDocument();expect(mocks.register).not.toHaveBeenCalled()})
   it('returns to method selection',async()=>{const user=await start();await user.click(screen.getByRole('button',{name:'goBack'}));expect(screen.getByRole('button',{name:'signUpWithEmail'})).toBeInTheDocument()})
   it('blocks mismatched password',async()=>{await fill('different123');expect(await screen.findByText('passwordMismatch')).toBeInTheDocument();expect(mocks.register).not.toHaveBeenCalled()})
   it('submits complete registration and redirects with session',async()=>{mocks.register.mockResolvedValue({session:{}});await fill();await waitFor(()=>expect(mocks.replace).toHaveBeenCalledWith('/dashboard'));expect(mocks.register.mock.calls[0][0]).toEqual({username:'test_user',displayName:'Test User',email:'user@example.test',password:'secret123',confirmPassword:'secret123'})})

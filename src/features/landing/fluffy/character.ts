@@ -23,6 +23,7 @@ export class Fluffy {
   private readonly body = new THREE.Group() // Squash and tilt, with the pivot at the floor.
   private readonly head = new THREE.Group()
   private readonly hands = new THREE.Group()
+  private readonly phone = makePhone()
   private readonly mouth = makeMouth()
   private readonly furs: Fur[] = []
   private readonly paws: THREE.Group[] = []
@@ -127,8 +128,7 @@ export class Fluffy {
     this.head.add(this.mouth)
 
     this.head.add(this.hands)
-    const phone = makePhone()
-    phone.position.set(-0.02 * side, -0.52, 1.10)
+    const { phone } = this
     phone.rotation.set(-0.34, 0.12 * side, -0.1 * side)
     phone.scale.setScalar(0.92)
     this.hands.add(phone)
@@ -246,10 +246,15 @@ export class Fluffy {
     this.head.rotation.set(this.pitch, this.yaw, 0, 'YXZ')
     this.hands.position.y = Math.sin(now * 1.9 + this.phase + 0.6) * 0.008 + this.squash * 0.1
 
+    // The phone goes behind the fur while both hands are busy.
+    this.phone.position.set(-0.02 * this.side, -0.52, 1.10 - clamp(v.cover * 2, 0, 1) * 0.5)
     // The free hand waves or touches the cheek, the other one keeps the phone.
     this.paws.forEach((paw, i) => {
-      const s = i ? 1 : -1
+      const s = i ? 1 : -1, cover = clamp(v.cover, 0, 1.1)
       paw.position.set(s * 0.215, -0.68, 0.84)
+      TMP.copy(dirFrom(s * 0.35, 0)).multiplyScalar(1.2)
+      paw.position.lerp(TMP, cover)
+      paw.position.z += Math.sin(Math.PI * clamp(cover, 0, 1)) * 0.18 // Around the face, not through it.
       if (s !== this.side) return
       const wave = clamp(v.wave, 0, 1.1), cheek = clamp(v.cheek, 0, 1.1)
       TMP.copy(dirFrom(s * (0.86 + Math.sin(now * 11) * 0.07 * wave), 0.02)).multiplyScalar(1.16)

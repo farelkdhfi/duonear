@@ -133,17 +133,17 @@
   },
   "auth": {
     "common": {
-      "tagline": "one for two",
       "or": "or",
       "email": "Email",
       "password": "Password",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "continueWithGoogle": "Continue with Google",
-      "connecting": "Connecting…"
+      "connecting": "Connecting…",
+      "companions": "A pink and a blue fluffy ball keep you company while you fill in the form"
     },
     "login": {
-      "title": "welcome back",
+      "title": "Welcome back",
       "headline": "<line>Keep the</line><line><accent>distance close.</accent></line>",
       "subtitle": "A private space for two people to stay connected, share little moments, and make distance feel closer.",
       "legal": "By continuing, you agree to DUONEAR <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. Don't have an account? <signup>Sign up</signup>.",
@@ -151,7 +151,7 @@
       "signingIn": "Signing in"
     },
     "register": {
-      "title": "create your space.",
+      "title": "Create your space",
       "headline": "<line>Make the</line><line><accent>distance</accent></line><line><accent>feel closer.</accent></line>",
       "subtitle": "Create your private space for two people to stay connected, share little moments, and make distance feel closer.",
       "legal": "By continuing, you agree to DUONEAR <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. Already have an account? <signin>Sign in</signin>.",
