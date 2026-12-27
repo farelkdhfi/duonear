@@ -43,9 +43,17 @@ export const FACES = {
   hello: { squint: 0.25, raise: 0.6, open: 0.5, smile: 1, width: 0.75, blush: 1.4, wave: 1, tilt: 0.1, time: [1.6, 2.2] },
   hide: { lid: 1, squint: 0.6, raise: 0.5, smile: 1, open: 0.03, width: 0.55, blush: 1.5, cover: 1, tilt: 0.05, time: [2, 3] },
   peek: { wide: 0.3, raise: 0.9, smile: 1, open: 0.12, width: 0.5, blush: 1.7, cover: 0.5, tilt: 0.05, time: [2, 3] },
+  down: { lid: 0.12, raise: 0.25, worry: 1.7, smile: -0.7, open: 0, width: 0.4, lookY: -0.55, blush: 0.9, tilt: 0.1, slow: 1, time: [2.6, 4] },
+  sigh: { lid: 0.24, raise: 0.35, worry: 1.9, smile: -0.35, open: 0.2, round: 0.7, width: 0.26, lookX: -0.5, lookY: -0.6, blush: 0.9, tilt: 0.14, slow: 1, time: [1.8, 2.6] },
+  tense: { wide: 0.45, iris: 0.8, raise: 0.35, worry: 1.4, smile: -0.5, open: 0.3, width: 0.66, blush: 1.2, shake: 0.35, time: [1.8, 2.8] },
+  fret: { lid: 1, squint: 0.75, raise: -0.3, worry: 1, smile: -0.45, open: 0.16, width: 0.56, blush: 1.4, cheek: 1, shake: 0.3, tilt: 0.06, time: [1.5, 2.3] },
+  doze: { lid: 1, raise: -0.05, worry: 0.3, smile: 0.25, open: 0.14, round: 1, width: 0.18, tilt: 0.16, slow: 1, time: [4, 7] },
 } satisfies Record<string, Face>
 
 export type FaceName = keyof typeof FACES
+
+/** The faces each character may show while it has a certain feeling. */
+export interface Feelings { pink: FaceName[]; blue: FaceName[] }
 
 export const ALONE: FaceName[] = ['soft', 'happy', 'giggle', 'wow', 'curious', 'wink', 'cheeky', 'pout', 'sleepy', 'hello', 'plead', 'shy']
 /** Moods for when the two are far apart. */

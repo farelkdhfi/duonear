@@ -12,7 +12,9 @@ import { createRegisterSchema, type RegisterFormValues } from '../schemas'
 
 import { register as registerUser } from '../api'
 import { getAuthErrorKey } from '../errors'
-import { AuthButton, AuthField, AuthNotice, GoogleButton, OrDivider, PasswordField } from './auth-ui'
+import { Button } from '@/components/ui/button'
+import { Notice } from '@/components/ui/notice'
+import { AuthField, GoogleButton, OrDivider, PasswordField } from './auth-ui'
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6
 
@@ -145,26 +147,26 @@ export default function RegisterForm() {
             {Array.from({ length: totalSteps - 1 }, (_, index) => (
               <span
                 key={index}
-                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${step >= index + 2 ? 'bg-[#f6b0d0]' : 'bg-white/10'}`}
+                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${step >= index + 2 ? 'bg-blush' : 'bg-white/10'}`}
               />
             ))}
           </div>
-          <span className="ml-2 text-[14px] tabular-nums text-[#aaa6ae]">{step - 1} / {totalSteps - 1}</span>
+          <span className="ml-2 text-[14px] tabular-nums text-soft">{step - 1} / {totalSteps - 1}</span>
         </div>
       )}
 
       <h2 id="step-title" className="text-[22px] font-semibold leading-snug tracking-[-0.02em]">
         {t(`steps.${stepKeys[step]}.title`)}
       </h2>
-      <p className="mt-1.5 text-[15px] leading-[1.55] text-[#aaa6ae]">{t(`steps.${stepKeys[step]}.description`)}</p>
+      <p className="mt-1.5 text-[15px] leading-[1.55] text-soft">{t(`steps.${stepKeys[step]}.description`)}</p>
 
       {step === 1 && (
         <div className="mt-6 space-y-5">
           <GoogleButton loading={isGoogleLoading} onClick={handleGoogleSignUp} />
           <OrDivider />
-          <AuthButton onClick={handleNext} disabled={isGoogleLoading} className="w-full">
+          <Button size="lg" onClick={handleNext} disabled={isGoogleLoading} className="w-full">
             {t('signUpWithEmail')}
-          </AuthButton>
+          </Button>
         </div>
       )}
 
@@ -247,29 +249,29 @@ export default function RegisterForm() {
           )}
 
           {registerMutation.error && (
-            <AuthNotice tone="error">{te(getAuthErrorKey(registerMutation.error))}</AuthNotice>
+            <Notice tone="error">{te(getAuthErrorKey(registerMutation.error))}</Notice>
           )}
-          {needsEmailConfirmation && <AuthNotice tone="info">{t('emailConfirmation')}</AuthNotice>}
+          {needsEmailConfirmation && <Notice tone="info">{t('emailConfirmation')}</Notice>}
 
           <div className="flex gap-3">
-            <AuthButton
+            <Button
+              size="iconLg"
               variant="quiet"
               onClick={handleBack}
               disabled={registerMutation.isPending}
               aria-label={t('goBack')}
-              className="w-13 shrink-0"
             >
               <ArrowLeft size={18} />
-            </AuthButton>
+            </Button>
             {step < totalSteps ? (
-              <AuthButton key="next" onClick={handleNext} disabled={registerMutation.isPending} className="flex-1">
+              <Button size="lg" key="next" onClick={handleNext} disabled={registerMutation.isPending} className="flex-1">
                 {t('continue')}
-              </AuthButton>
+              </Button>
             ) : (
-              <AuthButton key="submit" type="submit" disabled={isSubmitting || needsEmailConfirmation} className="flex-1">
+              <Button size="lg" key="submit" type="submit" disabled={isSubmitting || needsEmailConfirmation} className="flex-1">
                 {isSubmitting && <Loader2 size={17} className="animate-spin" />}
                 {isSubmitting ? t('creatingAccount') : t('createAccount')}
-              </AuthButton>
+              </Button>
             )}
           </div>
         </form>

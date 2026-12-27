@@ -11,8 +11,8 @@ import {
 } from 'react'
 import Image from 'next/image'
 import poster from '@/assets/landingpage/fluffy-pair.webp'
-import type { FaceName } from '../fluffy/faces'
-import type { FluffyScene, Heads } from '../fluffy/scene'
+import type { FaceName, Feelings } from './faces'
+import type { FluffyScene, Heads } from './scene'
 
 /**
  * One canvas serves the whole page and moves to whichever slot is on screen.
@@ -25,7 +25,7 @@ class FluffyDirector {
   private readonly visible = new Set<HTMLElement>()
   private readonly distances = new Map<HTMLElement, number>()
   private currentLoad = 0
-  private mood: FaceName | null = null
+  private feelings: Feelings | null = null
 
   async load() {
     // Each load has a number, so one that was abandoned can tell and stop.
@@ -36,7 +36,7 @@ class FluffyDirector {
     const canvas = document.createElement('canvas')
     canvas.className = 'absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700'
     try {
-      const { createFluffyScene } = await import('../fluffy/scene')
+      const { createFluffyScene } = await import('./scene')
       if (isCancelled()) return
       const scene = await createFluffyScene(
         canvas,
@@ -46,7 +46,7 @@ class FluffyDirector {
       if (!scene) return
       this.canvas = canvas
       this.scene = scene
-      scene.setMood(this.mood)
+      scene.setFeelings(this.feelings)
       this.update()
     } catch {
       // No WebGL: the poster image simply stays.
@@ -88,10 +88,15 @@ class FluffyDirector {
     this.scene?.movePointer(x, y)
   }
 
-  /** Holds one face, for example while somebody types a password. */
-  setMood(mood: FaceName | null) {
-    this.mood = mood
-    this.scene?.setMood(mood)
+  /** Limits which faces each character shows. Null lets them play freely. */
+  setFeelings(feelings: Feelings | null) {
+    this.feelings = feelings
+    this.scene?.setFeelings(feelings)
+  }
+
+  /** Holds one face on both, for example while somebody types a password. */
+  holdFace(face: FaceName | null) {
+    this.setFeelings(face && { pink: [face], blue: [face] })
   }
 
   poke(x: number, y: number) {

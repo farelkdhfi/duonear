@@ -9,26 +9,22 @@ import neutral from '@/assets/emoticon/neutral-fluffy.webp'
 import sad from '@/assets/emoticon/sad-fluffy.webp'
 import stressed from '@/assets/emoticon/stressed-fluffy.webp'
 import tired from '@/assets/emoticon/tired-fluffy.webp'
+import { cardClass, type Surface } from '@/components/ui/card'
+import { EventRow } from '@/components/ui/event-row'
 import { Reveal } from './reveal'
 
-const surfaces = {
-  pink: 'bg-[#2e1c26]',
-  blue: 'bg-[#172534]',
-  plain: 'bg-[#1b1a1d]',
-}
-
-function Card({ name, surface = 'plain', className = '', children }: {
+function Card({ name, surface, className = '', children }: {
   name: string
-  surface?: keyof typeof surfaces
+  surface?: Surface
   className?: string
   children: ReactNode
 }) {
   const t = useTranslations(`landing.features.${name}` as 'landing.features.countdown')
   return (
-    <Reveal className={`flex min-w-0 flex-col justify-between gap-8 rounded-[32px] p-6 sm:p-8 ${surfaces[surface]} ${className}`}>
+    <Reveal className={cardClass(surface, `flex flex-col justify-between gap-8 p-6 sm:p-8 ${className}`)}>
       <div>
         <h3 className="text-[22px] font-semibold tracking-[-0.02em] sm:text-[24px]">{t('title')}</h3>
-        <p className="mt-2 max-w-[42ch] text-[15px] leading-[1.55] text-[#b3aeb7] sm:text-[16px]">{t('body')}</p>
+        <p className="mt-2 max-w-[42ch] text-[15px] leading-[1.55] text-soft sm:text-[16px]">{t('body')}</p>
       </div>
       {children}
     </Reveal>
@@ -55,7 +51,7 @@ export function CountdownCard({ className }: { className?: string }) {
   return (
     <Card name="countdown" surface="pink" className={className}>
       <div>
-        <p className="text-[15px] font-medium text-[#f6b0d0] sm:text-[16px]">{t('event')}</p>
+        <p className="text-[15px] font-medium text-blush sm:text-[16px]">{t('event')}</p>
         {/* Reading every tick aloud would be noise, so assistive tech skips it. */}
         <div aria-hidden className="mt-3 grid max-w-[620px] grid-cols-4 gap-2 sm:gap-6">
           {units.map(([unit, value]) => (
@@ -63,7 +59,7 @@ export function CountdownCard({ className }: { className?: string }) {
               <p className="text-[clamp(38px,7vw,88px)] font-semibold leading-none tracking-[-0.05em] tabular-nums">
                 {String(value).padStart(2, '0')}
               </p>
-              <p className="mt-2 text-[13px] text-[#b3aeb7] sm:text-[15px]">{t(unit)}</p>
+              <p className="mt-2 text-[13px] text-soft sm:text-[15px]">{t(unit)}</p>
             </div>
           ))}
         </div>
@@ -79,7 +75,7 @@ export function QnaCard({ className }: { className?: string }) {
     <Card name="qna" surface="blue" className={className}>
       <div>
         <p className="text-[19px] font-medium leading-snug tracking-[-0.01em]">{t('question')}</p>
-        <div className="mt-4 rounded-[20px] rounded-bl-md bg-[#b4d8fc] px-4 py-3 text-[15px] leading-snug text-[#131c26]">
+        <div className="mt-4 rounded-[20px] rounded-bl-md bg-mist px-4 py-3 text-[15px] leading-snug text-[#131c26]">
           <span aria-hidden={!answered} className={`block transition duration-500 ${answered ? '' : 'select-none blur-[7px]'}`}>
             {t('answer')}
           </span>
@@ -88,7 +84,7 @@ export function QnaCard({ className }: { className?: string }) {
         <button
           type="button"
           onClick={() => setAnswered(!answered)}
-          className="mt-3 h-11 rounded-full bg-white/10 px-5 text-[14px] font-medium transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b4d8fc]"
+          className="mt-3 h-11 rounded-full bg-white/10 px-5 text-[14px] font-medium transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
         >
           {answered ? t('hide') : t('reveal')}
         </button>
@@ -112,7 +108,7 @@ export function MoodCard({ className }: { className?: string }) {
   return (
     <Card name="mood" className={className}>
       <div>
-        <p aria-live="polite" className="text-[15px] text-[#b3aeb7] sm:text-[16px]">
+        <p aria-live="polite" className="text-[15px] text-soft sm:text-[16px]">
           {t.rich('today', { mood: tm(mood), strong: (chunks) => <span className="font-semibold text-white">{chunks}</span> })}
         </p>
         <div role="group" aria-label={t('title')} className="mt-4 flex items-end gap-1.5 sm:gap-4">
@@ -123,7 +119,7 @@ export function MoodCard({ className }: { className?: string }) {
               aria-label={tm(name)}
               aria-pressed={mood === name}
               onClick={() => setMood(name)}
-              className="min-w-0 flex-1 rounded-full transition duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6b0d0] aria-[pressed=false]:scale-[0.78] aria-[pressed=false]:opacity-55 aria-[pressed=false]:hover:opacity-90"
+              className="min-w-0 flex-1 rounded-full transition duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blush aria-[pressed=false]:scale-[0.78] aria-[pressed=false]:opacity-55 aria-[pressed=false]:hover:opacity-90"
             >
               <Image src={image} alt="" sizes="(min-width: 1024px) 130px, 18vw" className="h-auto w-full" />
             </button>
@@ -139,16 +135,16 @@ export function SavingsCard({ className }: { className?: string }) {
   return (
     <Card name="savings" surface="pink" className={className}>
       <div>
-        <p className="text-[15px] font-medium text-[#f6b0d0]">{t('goal')}</p>
+        <p className="text-[15px] font-medium text-blush">{t('goal')}</p>
         <p className="mt-1 text-[32px] font-semibold leading-tight tracking-[-0.03em] tabular-nums">{t('saved')}</p>
-        <p className="text-[14px] text-[#b3aeb7]">{t('target')}</p>
+        <p className="text-[14px] text-soft">{t('target')}</p>
         {/* 700,000 and 550,000 out of 2,000,000. */}
         <div aria-hidden className="mt-4 flex h-3.5 gap-[3px] overflow-hidden rounded-full bg-white/10">
-          <motion.span className="rounded-full bg-[#f6b0d0]" initial={{ width: 0 }} whileInView={{ width: '35%' }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 }} />
+          <motion.span className="rounded-full bg-blush" initial={{ width: 0 }} whileInView={{ width: '35%' }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 }} />
           <motion.span className="rounded-full bg-[#9ccbfb]" initial={{ width: 0 }} whileInView={{ width: '27.5%' }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.5 }} />
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-[#d2cdd5]">
-          <li className="flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#f6b0d0]" />{t('you')}</li>
+          <li className="flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-blush" />{t('you')}</li>
           <li className="flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#9ccbfb]" />{t('partner')}</li>
         </ul>
       </div>
@@ -164,16 +160,14 @@ export function PlannerCard({ className }: { className?: string }) {
     <Card name="planner" className={className}>
       <ul className="space-y-2.5">
         {plans.map((plan, i) => (
-          <li key={plan} className="flex items-center gap-4 rounded-[20px] bg-white/[0.06] p-3">
-            <span className={`grid h-13 w-13 shrink-0 place-content-center rounded-[14px] text-center text-[#1d1519] ${i === 2 ? 'bg-[#f6b0d0]' : 'bg-[#e9e4ea]'}`}>
-              <span className="text-[12px] font-medium leading-none">{t(`${plan}.day`)}</span>
-              <span className="mt-1 text-[20px] font-semibold leading-none">{t(`${plan}.date`)}</span>
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[16px] font-medium leading-snug">{t(`${plan}.title`)}</span>
-              <span className="text-[14px] text-[#b3aeb7]">{t(`${plan}.time`)}</span>
-            </span>
-          </li>
+          <EventRow
+            key={plan}
+            top={t(`${plan}.day`)}
+            day={t(`${plan}.date`)}
+            title={t(`${plan}.title`)}
+            detail={t(`${plan}.time`)}
+            highlighted={i === 2}
+          />
         ))}
       </ul>
     </Card>
@@ -221,7 +215,7 @@ export function DrawCard({ className }: { className?: string }) {
         </motion.svg>
         <div>
           <p aria-hidden className="text-[24px] font-semibold tracking-[0.12em]">{t('clue')}</p>
-          <p className="mt-2 inline-block rounded-[18px] rounded-bl-md bg-[#f6b0d0] px-4 py-2 text-[15px] font-medium text-[#1d1519]">{t('guess')}</p>
+          <p className="mt-2 inline-block rounded-[18px] rounded-bl-md bg-blush px-4 py-2 text-[15px] font-medium text-ink">{t('guess')}</p>
         </div>
       </div>
     </Card>

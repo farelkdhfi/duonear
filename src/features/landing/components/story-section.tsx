@@ -5,7 +5,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { useTranslations } from 'next-intl'
 import { ChevronDown } from 'lucide-react'
 import { distanceAt, STORY } from '../story-timeline'
-import { FluffyPair, useFluffySlot } from './fluffy-stage'
+import { FluffyPair, useFluffySlot } from '@/components/fluffy/fluffy-stage'
 import { StartLink } from './start-link'
 
 type Range = readonly [number, number]
@@ -40,7 +40,7 @@ function Scene({ progress, fadeIn, fadeOut, children }: {
 }
 
 const headline = 'text-balance text-[clamp(42px,6.4vw,84px)] font-semibold leading-[1] tracking-[-0.045em]'
-const lead = 'mt-4 max-w-[46ch] text-balance text-[16px] leading-[1.55] text-[#aaa6ae] sm:text-[18px]'
+const lead = 'mt-4 max-w-[46ch] text-balance text-[16px] leading-[1.55] text-soft sm:text-[18px]'
 
 export function StorySection() {
   const t = useTranslations('landing.story')
@@ -64,7 +64,7 @@ export function StorySection() {
       <div className="sticky top-0 h-svh min-h-[540px] overflow-hidden">
         <Scene progress={scrollYProgress} fadeOut={STORY.hero.out}>
           <h1 className={headline}>
-            {t.rich('hero.title', { accent: (chunks) => <span className="text-[#f6b0d0]">{chunks}</span> })}
+            {t.rich('hero.title', { accent: (chunks) => <span className="text-blush">{chunks}</span> })}
           </h1>
           <p className={lead}>{t('hero.body')}</p>
           <div className="mt-7">
@@ -109,7 +109,7 @@ function ScrollHint({ progress, children }: { progress: MotionValue<number>; chi
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         document.getElementById('features')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
       }}
-      className="absolute bottom-[max(6px,env(safe-area-inset-bottom))] left-1/2 z-10 flex min-h-11 w-max max-w-[90vw] -translate-x-1/2 items-center gap-1.5 rounded-full px-4 text-[14px] text-[#c9c5cd] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#f6b0d0]"
+      className="absolute bottom-[max(6px,env(safe-area-inset-bottom))] left-1/2 z-10 flex min-h-11 w-max max-w-[90vw] -translate-x-1/2 items-center gap-1.5 rounded-full px-4 text-[14px] text-[#c9c5cd] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-blush"
     >
       {children}
       <ChevronDown size={16} aria-hidden className="motion-safe:animate-[hint_1.8s_ease-in-out_infinite]" />
@@ -119,12 +119,12 @@ function ScrollHint({ progress, children }: { progress: MotionValue<number>; chi
 
 function Bubble({ who, opacity, children }: { who: 'pink' | 'blue'; opacity: MotionValue<number>; children: ReactNode }) {
   const place = who === 'pink'
-    ? 'left-[var(--pink-x,22%)] max-sm:left-[clamp(23vw,var(--pink-x,22vw),77vw)] top-[var(--pink-y,30%)] rounded-bl-md bg-[#f6b0d0]'
-    : 'left-[var(--blue-x,78%)] max-sm:left-[clamp(23vw,var(--blue-x,78vw),76vw)] top-[var(--blue-y,30%)] rounded-br-md bg-[#b4d8fc]'
+    ? 'left-[var(--pink-x,22%)] max-sm:left-[clamp(23vw,var(--pink-x,22vw),77vw)] top-[var(--pink-y,30%)] rounded-bl-md bg-blush'
+    : 'left-[var(--blue-x,78%)] max-sm:left-[clamp(23vw,var(--blue-x,78vw),76vw)] top-[var(--blue-y,30%)] rounded-br-md bg-mist'
   return (
     <motion.p
       style={{ opacity, x: '-50%', y: 'calc(-100% - 10px)' }}
-      className={`pointer-events-none absolute z-10 w-max max-w-[44vw] rounded-[22px] px-4 py-2.5 text-[14px] font-medium leading-snug text-[#1d1519] sm:text-[16px] ${place}`}
+      className={`pointer-events-none absolute z-10 w-max max-w-[44vw] rounded-[22px] px-4 py-2.5 text-[14px] font-medium leading-snug text-ink sm:text-[16px] ${place}`}
     >
       {children}
     </motion.p>

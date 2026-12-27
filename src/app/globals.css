@@ -8,6 +8,16 @@
   --color-secondary: #ffffff;
   --color-subprimary: #262626;
 
+  /* Pink and blue stand for the two people, on dark surfaces. */
+  --color-blush: #f6b0d0;
+  --color-mist: #b4d8fc;
+  --color-ink: #1d1519;
+  --color-soft: #b3aeb7;
+  --color-faint: #98949d;
+  --color-surface: #1b1a1d;
+  --color-surface-pink: #2e1c26;
+  --color-surface-blue: #172534;
+
 
    --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 10s ease-in-out infinite;
@@ -28,6 +38,11 @@
   @keyframes hint {
     0%, 100% { transform: translateY(-2px); }
     50% { transform: translateY(3px); }
+  }
+  @keyframes snooze {
+    0% { opacity: 0; transform: translate(0, 6px) scale(0.7); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); }
   }
   @keyframes twinkle {
     0%, 100% { opacity: 0.25; transform: scale(0.7); }
