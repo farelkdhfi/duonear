@@ -219,31 +219,31 @@
       "debates": "Debates",
       "goals": "Goals",
       "planner": "Planner",
-      "checkin": "Daily Check-in",
+      "checkin": "Check-in",
       "notes": "Notes",
       "wrapped": "Wrapped",
       "countdown": "Countdown",
       "profile": "Profile",
       "activities": "Activities",
-      "qna": "Q&A",
-      "draw&guess": "Draw & Guess"
+      "qna": "Questions",
+      "draw&guess": "Draw & Guess",
+      "assistant": "AI Assistant"
     },
-    "brandTagline": "Grow together.",
-    "workspace": "Workspace",
-    "subscription": "Subscription",
-    "locked": "Locked",
-    "managePlan": "Manage plan",
-    "waitingForPartner": "Waiting for partner",
     "lockedHint": "Your space unlocks once your partner joins with the invite code.",
-    "yourRelationship": "Your relationship",
-    "relationshipQuote": "Every little moment you share becomes part of your story.",
-    "growingTogether": "Growing together",
-    "youInitial": "Y",
-    "partnerInitial": "P",
     "closeMenu": "Close menu",
     "logout": "Log out",
     "loggingOut": "Logging out...",
-    "footer": "Grow together with DUONEAR"
+    "home": "Go to the main page",
+    "menu": "Menu",
+    "shortcuts": "Shortcuts",
+    "more": "More",
+    "language": "Language",
+    "assistantShort": "AI",
+    "groups": {
+      "together": "Together",
+      "play": "Play and talk",
+      "you": "Memories and account"
+    }
   },
   "checkins": {
     "moods": {
@@ -373,18 +373,6 @@
       "you": "You",
       "partner": "Partner"
     },
-    "page": {
-      "checkinTitle": "How are you two?",
-      "openCheckin": "Open check-in",
-      "planningTitle": "Your planning",
-      "workspaceTitle": "Your Workspace"
-    },
-    "header": {
-      "notifications": "Notifications",
-      "notificationsUnread": "Notifications, {count} unread",
-      "daysTogether": "{count, plural, one {day together} other {days together}}",
-      "since": "Since {date}"
-    },
     "waiting": {
       "imageAlt": "A couple waiting for each other",
       "instruction": "Share this invite code with your partner to start building your shared space on DUONEAR.",
@@ -393,66 +381,64 @@
       "wrongPick": "Picked the wrong one? Delete this relationship to join with your partner's code.",
       "deleteRelationship": "Delete this relationship",
       "confirmDelete": "Delete \"{name}\" and its invite code? Afterwards you can create a new one or join with your partner's code.",
-      "partnerAlreadyJoined": "Your partner has already joined, so this relationship can't be cancelled from here.",
-      "deleteFailed": "Couldn't delete the relationship. Please try again.",
       "deleting": "Deleting...",
       "confirmYes": "Yes, delete"
     },
     "checkin": {
-      "now": "Now",
-      "stats": {
-        "energy": "energy",
-        "stress": "stressed"
-      },
-      "moodAlt": "{mood} mood",
-      "checkInCta": "Check in",
-      "noCheckin": "No check-in",
-      "notYet": "Not yet",
-      "sliderLabel": "Check-in history, last 7 days"
+      "energy": "Energy",
+      "stress": "Stress",
+      "start": "Check in now",
+      "open": "Open check-in",
+      "none": "No check-in",
+      "notYet": "No check-in yet",
+      "week": "Check-ins from the last seven days"
     },
     "planner": {
-      "plansLabel": "Plans",
-      "tabLabel": "Plan {number}: {title}",
-      "tabEmptyLabel": "Plan {number}: none yet",
-      "noPlan": "No plan yet",
-      "past": "Past",
-      "pastPlans": "Past plans",
-      "noHistory": "No past plans yet",
-      "allDay": "All day",
+      "title": "Your plans",
       "open": "Open planner",
-      "emptyUpcomingTitle": "No upcoming plans",
-      "emptyTitle": "Your planner is empty",
-      "emptyUpcomingDescription": "Check your past plans or create a new one.",
-      "emptyDescription": "Add a date night or a trip first.",
-      "addPlan": "Plan"
+      "loadError": "Couldn't load your plans",
+      "past": "Past",
+      "allDay": "all day",
+      "emptyTitle": "No plans yet",
+      "emptyDescription": "Start with a date night or your next video call.",
+      "emptyAction": "Add a plan"
     },
     "goals": {
-      "title": "Building goals",
+      "title": "Your goals",
       "open": "Open goals",
-      "loadError": "Couldn't load goals",
-      "emptyTitle": "Nothing here yet.",
-      "emptyDescription": "Create your first shared goal.",
-      "totalSavings": "Total savings",
-      "acrossGoals": "across {count, plural, one {# goal} other {# goals}}"
+      "loadError": "Couldn't load your goals",
+      "emptyTitle": "No goals yet",
+      "emptyDescription": "Save up together for the next visit.",
+      "emptyAction": "Create a goal",
+      "saved": "saved across {count, plural, one {# goal} other {# goals}}"
     },
     "debates": {
       "title": "Latest debate",
       "open": "Open debates",
       "loadError": "Couldn't load debates",
-      "emptyTitle": "No debates yet.",
-      "emptyDescription": "Start your first AI debate.",
+      "emptyTitle": "No debates yet",
+      "emptyDescription": "Disagree on something? Let AI be the referee.",
       "status": {
         "active": "Ongoing",
         "pending_verdict": "Awaiting verdict",
-        "resolved": "Resolved"
-      }
+        "resolved": "Resolved",
+        "archived": "Archived"
+      },
+      "emptyAction": "Start a debate"
     },
     "qna": {
       "title": "Latest question",
-      "open": "Open Q&A",
-      "loadError": "Couldn't load Q&A",
-      "emptyTitle": "No questions yet.",
-      "emptyDescription": "Answer your first question together."
+      "open": "Open questions",
+      "loadError": "Couldn't load questions",
+      "emptyTitle": "No questions yet",
+      "emptyDescription": "Answer one question, then reveal it together.",
+      "emptyAction": "Answer a question"
+    },
+    "couple": {
+      "names": "{partner} & {you}",
+      "days": "<accent>{days}</accent> {count, plural, one {day} other {days}} together",
+      "since": "Since {date}",
+      "alt": "Two fluffy balls that show how you both feel. Pink is your partner, blue is you."
     }
   },
   "planner": {
@@ -1598,8 +1584,6 @@
     "applyColors": "Apply colors",
     "plusCustomization": "Plus customization",
     "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Custom colors are available starting from the DUONEAR Plus plan.",
-    "duonearAiAssistantLocked": "DUONEAR AI Assistant (locked)",
-    "togetherFor": "Together for",
     "days2": "Days",
     "hours": "Hours",
     "minutes": "Minutes",

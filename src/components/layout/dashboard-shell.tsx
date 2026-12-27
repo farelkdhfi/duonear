@@ -1,38 +1,27 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
+import { inter } from '@/lib/inter'
+import { AppMenu } from './app-menu'
+import { BottomNav } from './bottom-nav'
+import { Brand } from './brand'
+import { MenuSheet } from './menu-sheet'
 
-import SidebarDesktop from './sidebar-desktop'
-import MobileBottomNav from './mobile-bottom-nav'
-import MobileMoreSheet from './mobile-more-sheet'
-
-interface DashboardShellProps {
-  children: React.ReactNode
-}
-
-export default function DashboardShell({ children }: DashboardShellProps) {
-  const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
-
+export default function DashboardShell({ children }: { children: ReactNode }) {
+  const t = useTranslations('nav')
+  const [menuOpen, setMenuOpen] = useState(false)
   return (
-    <div className="min-h-screen bg-primary text-white">
-      <div className="flex min-h-screen flex-col md:flex-row">
-        {/* DESKTOP SIDEBAR */}
-        <SidebarDesktop />
-
-        {/* MAIN CONTENT */}
-        <main className="relative min-w-0 bg-primary flex-1 bg-neutral-50 pb-24 md:pb-0">
-          {children}
-        </main>
-
-        {/* MOBILE BOTTOM NAV */}
-        <MobileBottomNav onMore={() => setMobileMoreOpen(true)} />
-
-        {/* MOBILE MORE SHEET */}
-        <MobileMoreSheet
-          open={mobileMoreOpen}
-          onClose={() => setMobileMoreOpen(false)}
-        />
-      </div>
+    <div className={`${inter.className} flex min-h-svh bg-primary text-white antialiased`}>
+      <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col gap-5 overflow-y-auto px-3 pt-6 [scrollbar-width:none] md:flex">
+        <div className="px-4">
+          <Brand href="/dashboard" label={t('home')} />
+        </div>
+        <AppMenu />
+      </aside>
+      <main className="min-w-0 flex-1 pb-28 md:pb-0">{children}</main>
+      <BottomNav onMore={() => setMenuOpen(true)} />
+      <MenuSheet open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
   )
 }

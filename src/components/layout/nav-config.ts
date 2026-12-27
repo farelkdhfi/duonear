@@ -1,61 +1,33 @@
 import {
-  CalendarDays,
-  ChartBarDecreasing,
-  Clock,
-  File,
-  Goal,
-  Home,
-  Logs,
-  NotebookPen,
-  Palette,
-  Smile,
-  User2,
-  type LucideIcon,
+  BookHeart, CalendarDays, HeartHandshake, Home, Hourglass, ListChecks, MessagesSquare,
+  NotebookPen, Palette, Scale, Sparkles, Target, User2, type LucideIcon,
 } from 'lucide-react'
 
-export type NavItemKey =
-  | 'overview'
-  | 'debates'
-  | 'goals'
-  | 'planner'
-  | 'checkin'
-  | 'notes'
-  | 'wrapped'
-  | 'countdown'
-  | 'profile'
-  | 'activities'
-  | 'qna'
-  | 'draw&guess'
+/** Every page in the menu. The desktop and phone menus both read this list. */
+export const navItems = {
+  overview: { href: '/dashboard', icon: Home },
+  assistant: { href: '/ai-assistant', icon: Sparkles },
+  checkin: { href: '/check-in', icon: HeartHandshake },
+  planner: { href: '/planner', icon: CalendarDays },
+  goals: { href: '/goals', icon: Target },
+  countdown: { href: '/countdown', icon: Hourglass },
+  notes: { href: '/notes', icon: NotebookPen },
+  qna: { href: '/qna', icon: MessagesSquare },
+  debates: { href: '/debates', icon: Scale },
+  'draw&guess': { href: '/draw-guess', icon: Palette },
+  wrapped: { href: '/wrapped', icon: BookHeart },
+  activities: { href: '/activities', icon: ListChecks },
+  profile: { href: '/profile', icon: User2 },
+} satisfies Record<string, { href: string; icon: LucideIcon }>
 
-export const sidebarNavigation: {
-  key: NavItemKey
-  href: string
-  icon: LucideIcon
-}[] = [
-  { key: 'overview', href: '/dashboard', icon: Home },
-  { key: 'debates', href: '/debates', icon: ChartBarDecreasing },
-  { key: 'goals', href: '/goals', icon: Goal },
-  { key: 'planner', href: '/planner', icon: CalendarDays },
-  { key: 'checkin', href: '/check-in', icon: Smile },
-  { key: 'notes', href: '/notes', icon: NotebookPen },
-  { key: 'wrapped', href: '/wrapped', icon: File },
-  { key: 'countdown', href: '/countdown', icon: Clock },
-  { key: 'draw&guess', href: '/draw-guess', icon: Palette },
-  { key: 'profile', href: '/profile', icon: User2 },
-  { key: 'activities', href: '/activities', icon: Logs },
+export type NavItemKey = keyof typeof navItems
+
+export const navGroups: { title?: 'together' | 'play' | 'you'; items: NavItemKey[] }[] = [
+  { items: ['overview', 'assistant'] },
+  { title: 'together', items: ['checkin', 'planner', 'goals', 'countdown', 'notes'] },
+  { title: 'play', items: ['qna', 'debates', 'draw&guess'] },
+  { title: 'you', items: ['wrapped', 'activities', 'profile'] },
 ]
 
-export const moreNavigation: {
-  key: NavItemKey
-  href: string
-}[] = [
-  { key: 'notes', href: '/notes' },
-  { key: 'checkin', href: '/check-in' },
-  { key: 'debates', href: '/debates' },
-  { key: 'qna', href: '/qna' },
-  { key: 'draw&guess', href: '/draw-guess' },
-  { key: 'countdown', href: '/countdown' },
-  { key: 'wrapped', href: '/wrapped' },
-  { key: 'activities', href: '/activities' },
-  { key: 'profile', href: '/profile' },
-]
+export const isActivePath = (pathname: string | null, href: string) =>
+  pathname === href || !!pathname?.startsWith(`${href}/`)

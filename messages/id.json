@@ -219,31 +219,31 @@
       "debates": "Debat",
       "goals": "Tujuan",
       "planner": "Planner",
-      "checkin": "Check-in Harian",
+      "checkin": "Check-in",
       "notes": "Catatan",
       "wrapped": "Wrapped",
       "countdown": "Hitung Mundur",
       "profile": "Profil",
       "activities": "Aktivitas",
-      "qna": "Q&A",
-      "draw&guess": "Gambar dan Tebak"
+      "qna": "Pertanyaan",
+      "draw&guess": "Gambar dan Tebak",
+      "assistant": "Asisten AI"
     },
-    "brandTagline": "Tumbuh bersama.",
-    "workspace": "Ruang Kerja",
-    "subscription": "Langganan",
-    "locked": "Terkunci",
-    "managePlan": "Kelola paket",
-    "waitingForPartner": "Menunggu pasangan",
     "lockedHint": "Ruang kalian akan terbuka setelah pasangan bergabung menggunakan kode undangan.",
-    "yourRelationship": "Hubungan kalian",
-    "relationshipQuote": "Setiap momen kecil yang kalian bagi jadi bagian dari cerita kalian.",
-    "growingTogether": "Tumbuh bersama",
-    "youInitial": "K",
-    "partnerInitial": "P",
     "closeMenu": "Tutup menu",
     "logout": "Keluar",
     "loggingOut": "Sedang keluar...",
-    "footer": "Tumbuh bersama DUONEAR"
+    "home": "Ke halaman utama",
+    "menu": "Menu",
+    "shortcuts": "Menu cepat",
+    "more": "Lainnya",
+    "language": "Bahasa",
+    "assistantShort": "AI",
+    "groups": {
+      "together": "Berdua",
+      "play": "Main dan ngobrol",
+      "you": "Kenangan dan akun"
+    }
   },
   "checkins": {
     "moods": {
@@ -373,18 +373,6 @@
       "you": "Kamu",
       "partner": "Pasangan"
     },
-    "page": {
-      "checkinTitle": "Gimana kabar kalian berdua?",
-      "openCheckin": "Buka check-in",
-      "planningTitle": "Rencana kalian",
-      "workspaceTitle": "Ruang kerja kalian"
-    },
-    "header": {
-      "notifications": "Notifikasi",
-      "notificationsUnread": "Notifikasi, {count} belum dibaca",
-      "daysTogether": "hari bersama",
-      "since": "Sejak {date}"
-    },
     "waiting": {
       "imageAlt": "Sepasang kekasih yang saling menunggu",
       "instruction": "Bagikan kode undangan ini ke pasanganmu untuk mulai membangun ruang bersama di DUONEAR.",
@@ -393,66 +381,64 @@
       "wrongPick": "Salah pilih? Hapus relationship ini untuk bergabung dengan kode pasanganmu.",
       "deleteRelationship": "Hapus relationship ini",
       "confirmDelete": "Hapus \"{name}\" beserta kode undangannya? Setelah ini kamu bisa membuat yang baru atau bergabung dengan kode pasanganmu.",
-      "partnerAlreadyJoined": "Pasanganmu sudah bergabung, relationship tidak bisa dibatalkan dari sini.",
-      "deleteFailed": "Gagal menghapus relationship. Coba lagi.",
       "deleting": "Menghapus...",
       "confirmYes": "Ya, hapus"
     },
     "checkin": {
-      "now": "Sekarang",
-      "stats": {
-        "energy": "energi",
-        "stress": "stres"
-      },
-      "moodAlt": "Mood {mood}",
-      "checkInCta": "Check-in",
-      "noCheckin": "Tidak ada",
-      "notYet": "Belum",
-      "sliderLabel": "Riwayat check-in, 7 hari terakhir"
+      "energy": "Energi",
+      "stress": "Stres",
+      "start": "Check-in sekarang",
+      "open": "Buka check-in",
+      "none": "Tidak check-in",
+      "notYet": "Belum check-in",
+      "week": "Check-in tujuh hari terakhir"
     },
     "planner": {
-      "plansLabel": "Daftar plan",
-      "tabLabel": "Plan {number}: {title}",
-      "tabEmptyLabel": "Plan {number}: belum ada",
-      "noPlan": "Belum ada plan",
-      "past": "Riwayat",
-      "pastPlans": "Riwayat plan",
-      "noHistory": "Belum ada riwayat",
-      "allDay": "Seharian",
+      "title": "Rencana kalian",
       "open": "Buka planner",
-      "emptyUpcomingTitle": "Belum ada plan mendatang",
-      "emptyTitle": "Planner masih kosong",
-      "emptyUpcomingDescription": "Lihat riwayat atau buat plan baru.",
-      "emptyDescription": "Tambah date night atau trip dulu.",
-      "addPlan": "Plan"
+      "loadError": "Rencana gagal dimuat",
+      "past": "Riwayat",
+      "allDay": "seharian",
+      "emptyTitle": "Belum ada rencana",
+      "emptyDescription": "Mulai dari date night atau video call berikutnya.",
+      "emptyAction": "Tambah rencana"
     },
     "goals": {
       "title": "Tujuan kalian",
       "open": "Buka tujuan",
-      "loadError": "Gagal memuat tujuan",
-      "emptyTitle": "Belum ada apa-apa.",
-      "emptyDescription": "Buat tujuan bersama pertama kalian.",
-      "totalSavings": "Total tabungan",
-      "acrossGoals": "dari {count} tujuan"
+      "loadError": "Tujuan gagal dimuat",
+      "emptyTitle": "Belum ada tujuan",
+      "emptyDescription": "Nabung bareng buat ketemu, yuk.",
+      "emptyAction": "Buat tujuan",
+      "saved": "terkumpul dari {count} tujuan"
     },
     "debates": {
       "title": "Debat terbaru",
       "open": "Buka debat",
-      "loadError": "Gagal memuat debat",
-      "emptyTitle": "Belum ada debat.",
-      "emptyDescription": "Mulai AI Debate pertama kalian.",
+      "loadError": "Debat gagal dimuat",
+      "emptyTitle": "Belum ada debat",
+      "emptyDescription": "Beda pendapat? Biar AI yang jadi penengah.",
       "status": {
         "active": "Berlangsung",
         "pending_verdict": "Menunggu putusan",
-        "resolved": "Selesai"
-      }
+        "resolved": "Selesai",
+        "archived": "Diarsipkan"
+      },
+      "emptyAction": "Mulai debat"
     },
     "qna": {
       "title": "Pertanyaan terbaru",
-      "open": "Buka Q&A",
-      "loadError": "Gagal memuat Q&A",
-      "emptyTitle": "Belum ada pertanyaan.",
-      "emptyDescription": "Jawab pertanyaan pertama kalian bersama."
+      "open": "Buka pertanyaan",
+      "loadError": "Pertanyaan gagal dimuat",
+      "emptyTitle": "Belum ada pertanyaan",
+      "emptyDescription": "Jawab satu pertanyaan, lalu buka bareng.",
+      "emptyAction": "Jawab pertanyaan"
+    },
+    "couple": {
+      "names": "{partner} & {you}",
+      "days": "<accent>{days}</accent> hari bersama",
+      "since": "Sejak {date}",
+      "alt": "Dua bola bulu yang menunjukkan perasaan kalian. Pink untuk pasanganmu, biru untuk kamu."
     }
   },
   "planner": {
@@ -1598,8 +1584,6 @@
     "applyColors": "Terapkan warna",
     "plusCustomization": "Personalisasi Plus",
     "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Warna kustom tersedia mulai dari paket DUONEAR Plus.",
-    "duonearAiAssistantLocked": "DUONEAR AI Assistant (terkunci)",
-    "togetherFor": "Bersama selama",
     "days2": "Hari",
     "hours": "Jam",
     "minutes": "Menit",
