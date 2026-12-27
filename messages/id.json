@@ -29,23 +29,105 @@
   },
   "landing": {
     "homeLabel": "Beranda DUONEAR",
-    "cta": "Mulai LDR kamu",
-    "slideOf": "{current} dari {total}",
-    "pageOf": "Halaman {current} dari {total}",
-    "goToPage": "Ke halaman {page}",
-    "slides": {
-      "loveLivesHere": {
-        "alt": "Dua karakter kucing berbulu yang tetap terhubung lewat DUONEAR",
-        "line1": "Love",
-        "line2": "lives <accent>here.</accent>",
-        "description": "Tempat nyaman untuk tetap dekat dan saling terhubung, meski terpisah jarak."
+    "signIn": "Masuk",
+    "story": {
+      "hero": {
+        "title": "Love lives <accent>here.</accent>",
+        "body": "Tempat nyaman untuk tetap dekat dan saling terhubung, meski terpisah jarak.",
+        "cta": "Mulai LDR kamu",
+        "alt": "Dua bola bulu, yang pink memakai pita dan yang biru, duduk berdempetan sambil memegang HP"
       },
-      "assistant": {
-        "alt": "Asisten AI DUONEAR membantu pasangan dalam hubungan mereka",
-        "line1": "Assistant",
-        "line2": "your <accent>relationship</accent>",
-        "description": "Tanya apa pun tentang hubungan kalian, DUONEAR AI memahami konteksnya."
+      "far": {
+        "title": "Kadang rasanya sejauh ini.",
+        "body": "Beda kota, beda jam tidur, beda sibuknya."
+      },
+      "close": {
+        "title": "Pelan-pelan, dekat lagi.",
+        "body": "Lewat kabar kecil, rencana bareng, dan hal receh setiap hari."
+      },
+      "messages": {
+        "first": "Udah makan belum?",
+        "second": "Udah. Kamu jangan begadang, ya."
       }
+    },
+    "features": {
+      "title": "Semua tentang kalian, di satu tempat.",
+      "body": "Ruang bersama yang memang dibuat khusus buat berdua.",
+      "more": "Ada juga catatan bareng, tujuan bersama, AI Debate, dan Wrapped. Isi kartu di atas cuma contoh.",
+      "countdown": {
+        "title": "Hitung mundur ketemuan",
+        "body": "Biar nunggunya ada ujungnya.",
+        "event": "Ketemu di Bandung",
+        "days": "hari",
+        "hours": "jam",
+        "minutes": "menit",
+        "seconds": "detik"
+      },
+      "qna": {
+        "title": "Q&A berdua",
+        "body": "Jawabannya baru kebuka setelah kalian berdua menjawab.",
+        "question": "Hal kecil apa dari aku yang paling kamu suka?",
+        "answer": "Kamu selalu nanya udah sampai rumah apa belum.",
+        "locked": "Jawaban pasanganmu masih terkunci.",
+        "reveal": "Kirim jawabanku",
+        "hide": "Kunci lagi"
+      },
+      "mood": {
+        "title": "Cek kabar tiap hari",
+        "body": "Bilang kamu lagi gimana, tanpa harus cari kata-katanya dulu.",
+        "today": "Hari ini aku: <strong>{mood}</strong>"
+      },
+      "savings": {
+        "title": "Nabung bareng",
+        "body": "Kelihatan siapa nyumbang berapa.",
+        "goal": "Tiket ke Bandung",
+        "saved": "Rp 1.250.000",
+        "target": "dari Rp 2.000.000",
+        "you": "Kamu Rp 700.000",
+        "partner": "Pasangan Rp 550.000"
+      },
+      "planner": {
+        "title": "Rencana berdua",
+        "body": "Dari nonton bareng sampai jadwal berangkat.",
+        "first": {
+          "day": "Sab",
+          "date": "14",
+          "title": "Nonton bareng",
+          "time": "20.00"
+        },
+        "second": {
+          "day": "Min",
+          "date": "15",
+          "title": "Telepon sambil masak",
+          "time": "11.00"
+        },
+        "third": {
+          "day": "Jum",
+          "date": "20",
+          "title": "Berangkat ke Bandung",
+          "time": "17.30"
+        }
+      },
+      "draw": {
+        "title": "Gambar dan tebak",
+        "body": "Satu menggambar, satu menebak. Yang jelek biasanya lebih lucu.",
+        "clue": "K _ C _ N G",
+        "guess": "Kucing?"
+      }
+    },
+    "assistant": {
+      "title": "Tanya apa pun tentang kalian.",
+      "body": "DUONEAR AI memahami konteks dari mood, tujuan, rencana, dan Q&A kalian, jadi jawabannya nggak umum-umum banget.",
+      "plans": "Tersedia di paket Plus dan Pro.",
+      "question": "Sabtu ini enaknya ngapain, ya?",
+      "answer": "Kalian udah janjian nonton jam 20.00, tapi dia lagi capek minggu ini. Coba pilih film yang pendek, terus lanjut ngobrol santai."
+    },
+    "closing": {
+      "title": "Deketan lagi, yuk.",
+      "body": "Ajak pasanganmu pakai kode undangan, lalu mulai dari satu kabar kecil.",
+      "cta": "Mulai LDR kamu",
+      "alt": "Bola bulu pink dan biru duduk berdempetan",
+      "footer": "DUONEAR, ruang digital untuk pasangan."
     }
   },
   "auth": {

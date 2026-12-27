@@ -134,6 +134,7 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 |---|---|
 | Frontend | Next.js 16, React 19, TypeScript |
 | Styling | Tailwind CSS, Framer Motion, Lucide Icons |
+| 3D | Three.js (landing page characters) |
 | State & Server Data | TanStack Query |
 | Forms & Validation | React Hook Form, Zod |
 | Backend | Supabase, PostgreSQL |

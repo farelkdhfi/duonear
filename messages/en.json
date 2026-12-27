@@ -29,23 +29,105 @@
   },
   "landing": {
     "homeLabel": "DUONEAR home",
-    "cta": "Start your LDR",
-    "slideOf": "{current} of {total}",
-    "pageOf": "Page {current} of {total}",
-    "goToPage": "Go to page {page}",
-    "slides": {
-      "loveLivesHere": {
-        "alt": "Two fluffy cat characters staying connected through DUONEAR",
-        "line1": "Love",
-        "line2": "lives <accent>here.</accent>",
-        "description": "A cozy place to stay close and connected, even when you're apart."
+    "signIn": "Sign in",
+    "story": {
+      "hero": {
+        "title": "Love lives <accent>here.</accent>",
+        "body": "A cozy place to stay close and connected, even when you're apart.",
+        "cta": "Start your LDR",
+        "alt": "Two fluffy balls, a pink one with a bow and a blue one, sitting close together and holding phones"
       },
-      "assistant": {
-        "alt": "DUONEAR AI assistant helping a couple with their relationship",
-        "line1": "Assistant",
-        "line2": "your <accent>relationship</accent>",
-        "description": "Ask anything about your relationship, DUONEAR AI understands the context."
+      "far": {
+        "title": "Some days it feels this far.",
+        "body": "Different cities, different bedtimes, different kinds of busy."
+      },
+      "close": {
+        "title": "Little by little, close again.",
+        "body": "Through small updates, shared plans, and the silly stuff in between."
+      },
+      "messages": {
+        "first": "Have you eaten yet?",
+        "second": "I have. Don't stay up late, okay?"
       }
+    },
+    "features": {
+      "title": "Everything about you two, in one place.",
+      "body": "A shared space made for just the two of you.",
+      "more": "There are also shared notes, shared goals, AI Debate, and Wrapped. The cards above show sample content.",
+      "countdown": {
+        "title": "Count down to the next hug",
+        "body": "So the waiting has an end.",
+        "event": "Meeting in Bandung",
+        "days": "days",
+        "hours": "hours",
+        "minutes": "minutes",
+        "seconds": "seconds"
+      },
+      "qna": {
+        "title": "Q&A for two",
+        "body": "Answers open only after you have both replied.",
+        "question": "What little thing about me do you like most?",
+        "answer": "You always ask if I got home safe.",
+        "locked": "Your partner's answer is still locked.",
+        "reveal": "Send my answer",
+        "hide": "Lock again"
+      },
+      "mood": {
+        "title": "Check in every day",
+        "body": "Say how you are without having to find the words first.",
+        "today": "Today I feel: <strong>{mood}</strong>"
+      },
+      "savings": {
+        "title": "Save together",
+        "body": "See who put in how much.",
+        "goal": "Tickets to Bandung",
+        "saved": "Rp 1,250,000",
+        "target": "of Rp 2,000,000",
+        "you": "You Rp 700,000",
+        "partner": "Partner Rp 550,000"
+      },
+      "planner": {
+        "title": "Plans for two",
+        "body": "From movie nights to travel days.",
+        "first": {
+          "day": "Sat",
+          "date": "14",
+          "title": "Movie night",
+          "time": "8:00 PM"
+        },
+        "second": {
+          "day": "Sun",
+          "date": "15",
+          "title": "Call while cooking",
+          "time": "11:00 AM"
+        },
+        "third": {
+          "day": "Fri",
+          "date": "20",
+          "title": "Leave for Bandung",
+          "time": "5:30 PM"
+        }
+      },
+      "draw": {
+        "title": "Draw and guess",
+        "body": "One draws, one guesses. The bad drawings are usually funnier.",
+        "clue": "C _ T",
+        "guess": "A cat?"
+      }
+    },
+    "assistant": {
+      "title": "Ask anything about the two of you.",
+      "body": "DUONEAR AI understands the context of your moods, goals, plans, and Q&A, so its answers aren't generic.",
+      "plans": "Available on Plus and Pro.",
+      "question": "What should we do this Saturday?",
+      "answer": "You already planned a movie at 8 PM, but your partner has had a tiring week. Pick a short one, then take your time talking."
+    },
+    "closing": {
+      "title": "Come a little closer.",
+      "body": "Invite your partner with a code, then start with one small update.",
+      "cta": "Start your LDR",
+      "alt": "A pink and a blue fluffy ball sitting close together",
+      "footer": "DUONEAR, a digital space for couples."
     }
   },
   "auth": {
