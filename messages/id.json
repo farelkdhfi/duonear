@@ -133,17 +133,17 @@
   },
   "auth": {
     "common": {
-      "tagline": "satu untuk berdua",
       "or": "atau",
       "email": "Email",
       "password": "Password",
       "showPassword": "Tampilkan password",
       "hidePassword": "Sembunyikan password",
       "continueWithGoogle": "Lanjutkan dengan Google",
-      "connecting": "Menghubungkan…"
+      "connecting": "Menghubungkan…",
+      "companions": "Dua bola bulu, pink dan biru, menemani kamu mengisi form"
     },
     "login": {
-      "title": "selamat datang kembali",
+      "title": "Selamat datang kembali",
       "headline": "<line>Biar jarak</line><line><accent>tetap dekat.</accent></line>",
       "subtitle": "Ruang privat untuk dua orang agar tetap terhubung, berbagi momen kecil, dan membuat jarak terasa lebih dekat.",
       "legal": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> DUONEAR. Belum punya akun? <signup>Daftar</signup>.",
@@ -151,7 +151,7 @@
       "signingIn": "Sedang masuk"
     },
     "register": {
-      "title": "buat ruangmu.",
+      "title": "Buat ruangmu",
       "headline": "<line>Bikin</line><line><accent>jarak</accent></line><line><accent>terasa lebih dekat.</accent></line>",
       "subtitle": "Buat ruang privat untuk kalian berdua agar tetap terhubung, berbagi momen kecil, dan membuat jarak terasa lebih dekat.",
       "legal": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> DUONEAR. Sudah punya akun? <signin>Masuk</signin>.",

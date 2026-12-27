@@ -11,6 +11,7 @@ import {
 } from 'react'
 import Image from 'next/image'
 import poster from '@/assets/landingpage/fluffy-pair.webp'
+import type { FaceName } from '../fluffy/faces'
 import type { FluffyScene, Heads } from '../fluffy/scene'
 
 /**
@@ -24,6 +25,7 @@ class FluffyDirector {
   private readonly visible = new Set<HTMLElement>()
   private readonly distances = new Map<HTMLElement, number>()
   private currentLoad = 0
+  private mood: FaceName | null = null
 
   async load() {
     // Each load has a number, so one that was abandoned can tell and stop.
@@ -44,6 +46,7 @@ class FluffyDirector {
       if (!scene) return
       this.canvas = canvas
       this.scene = scene
+      scene.setMood(this.mood)
       this.update()
     } catch {
       // No WebGL: the poster image simply stays.
@@ -79,6 +82,16 @@ class FluffyDirector {
     if (!this.slot || !this.scene) return
     this.scene.movePointer(x, y)
     this.slot.style.cursor = this.scene.isOver(x, y) ? 'pointer' : ''
+  }
+
+  lookAt(x: number, y: number) {
+    this.scene?.movePointer(x, y)
+  }
+
+  /** Holds one face, for example while somebody types a password. */
+  setMood(mood: FaceName | null) {
+    this.mood = mood
+    this.scene?.setMood(mood)
   }
 
   poke(x: number, y: number) {
@@ -156,6 +169,8 @@ export function FluffyProvider({ children }: { children: ReactNode }) {
 
   return <DirectorContext value={director}>{children}</DirectorContext>
 }
+
+export const useFluffyDirector = () => useContext(DirectorContext)
 
 /** Returns a slot ref and a function that sets how far apart the pair is. */
 export function useFluffySlot() {
