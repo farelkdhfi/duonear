@@ -117,6 +117,7 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 - Integrated checkout through Mayar.
 - Server-side payment verification and subscription activation.
 - Idempotent payment settlement.
+- Optional payment backend in Go and PostgreSQL ([PayRecon](https://github.com/farelkdhfi/payrecon)), switched off by default.
 - Subscription expiration handling and database-level premium entitlement enforcement.
 
 ### Localization & Responsive Design
@@ -144,6 +145,7 @@ An AI-assisted discussion space designed to help couples navigate disagreements 
 | Real-time Communication | Supabase Realtime |
 | AI Integration | OpenRouter, Groq |
 | Payment Gateway | Mayar |
+| Payment Service (optional) | [PayRecon](https://github.com/farelkdhfi/payrecon): Go, PostgreSQL |
 | Internationalization | next-intl |
 | Unit & Component Testing | Vitest, React Testing Library |
 | Integration Testing | Vitest, Local Supabase |
@@ -178,6 +180,9 @@ flowchart TD
     EF --> DB
 
     API --> PAY[Mayar Payment Gateway]
+    API -.->|optional| PR[PayRecon, Go service]
+    PR -.-> PAY
+    PR -.->|signed events| SET
     PAY --> WH[Payment Webhook]
     WH --> SET[Server-side Payment Settlement]
     SET --> DB
@@ -227,6 +232,8 @@ Payment creation, status verification, webhook handling, and subscription settle
 
 Payment settlement includes invoice and amount verification, idempotency safeguards, and restricted subscription activation.
 
+New orders can also go through [PayRecon](https://github.com/farelkdhfi/payrecon), a separate Go service that recovers from timeouts, lost webhooks and late payments. CI tests this path end to end with a real PayRecon process and a fake Mayar server. It is off by default and does not handle live payments yet. [docs/payments.md](docs/payments.md) explains both paths.
+
 ### Subscription Entitlement Enforcement
 
 Premium features are protected through both application-level checks and database-level policies.
@@ -247,6 +254,7 @@ Browser Web Locks provide multi-tab coordination where supported, reducing dupli
 duonear/
 ├── .github/
 │   └── workflows/           # Continuous integration
+├── docs/                    # Payment guide and development history
 ├── e2e/                     # Playwright browser tests
 ├── messages/                # Localization resources
 ├── public/                  # Static assets

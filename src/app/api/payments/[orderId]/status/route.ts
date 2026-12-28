@@ -12,17 +12,19 @@ export async function GET(
   const supabase = await createClient()
 
   // RLS memastikan hanya pemilik / member relationship yang bisa membaca
-  const { data: payment } = await supabase
+  const { data } = await supabase
     .from('payments')
-    .select('id, order_id, status, plan_type, paid_at, payment_url, expires_at')
+    .select('id, order_id, status, plan_type, paid_at, payment_url, expires_at, provider')
     .eq('order_id', orderId)
     .maybeSingle()
 
-  if (!payment) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  if (!data) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
+  const { provider, ...payment } = data
   let status = payment.status as string
 
-  if (status === 'pending') {
+  // PayRecon reports changes by itself through /api/webhooks/payrecon.
+  if (status === 'pending' && provider !== 'payrecon') {
     try {
       status = await settlePayment(payment.id)
     } catch (error) {

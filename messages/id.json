@@ -1394,6 +1394,10 @@
     "expired": "Pembayaran kedaluwarsa.",
     "failed": "Pembayaran gagal.",
     "tryAgain": "Coba lagi",
+    "preparing": {
+      "title": "Menyiapkan pembayaran",
+      "description": "Ini sedikit lebih lama dari biasanya. Link pembayarannya muncul sendiri di sini."
+    },
     "waiting": {
       "title": "Menunggu pembayaran",
       "description": "Selesaikan pembayaran di tab yang terbuka. Halaman ini berubah sendiri begitu pembayarannya masuk.",
@@ -1403,7 +1407,7 @@
     "perPeriod": "{price} untuk 30 hari",
     "phone": {
       "label": "Nomor HP",
-      "hint": "Untuk bukti pembayaran dari Mayar. Tidak disimpan di DUONEAR.",
+      "hint": "Untuk bukti pembayaran dari Mayar.",
       "error": "Masukkan nomor HP yang valid, misalnya 081234567890."
     },
     "pay": "Bayar {price}",

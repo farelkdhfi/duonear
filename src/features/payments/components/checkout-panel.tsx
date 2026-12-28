@@ -45,7 +45,7 @@ export default function CheckoutPanel({ plan, onBack, onClose }: Props) {
   const queryClient = useQueryClient()
   const [phone, setPhone] = useState('')
   const [isPhoneWrong, setIsPhoneWrong] = useState(false)
-  const [order, setOrder] = useState<{ id: string; url: string } | null>(null)
+  const [order, setOrder] = useState<{ id: string; url: string | null } | null>(null)
   const create = useCreatePayment()
   const { data: status } = usePaymentStatus(order?.id ?? null)
   const price = rupiah(PRICES[plan].now)
@@ -62,11 +62,14 @@ export default function CheckoutPanel({ plan, onBack, onClose }: Props) {
     event.preventDefault()
     const isValid = PHONE.test(phone.replace(/[\s-]/g, ''))
     setIsPhoneWrong(!isValid)
-    if (!isValid) return
+    if (isValid) createOrder()
+  }
+
+  function createOrder() {
     create.mutate({ plan, phone }, {
       onSuccess: (result) => {
         setOrder({ id: result.order_id, url: result.payment_url })
-        window.open(result.payment_url, '_blank', 'noopener,noreferrer')
+        if (result.payment_url) window.open(result.payment_url, '_blank', 'noopener,noreferrer')
       },
     })
   }
@@ -90,13 +93,27 @@ export default function CheckoutPanel({ plan, onBack, onClose }: Props) {
     )
   }
 
-  if (order) {
+  const paymentUrl = order?.url ?? status?.payment_url
+
+  if (order && !paymentUrl) {
+    return (
+      <div role="status" className="pb-3 text-center">
+        <ObjectImage name="hourglass" className="mx-auto w-32" />
+        <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.03em]">{t('preparing.title')}</h3>
+        <p className="mt-1.5 text-[16px] leading-[1.5] text-soft">{t('preparing.description')}</p>
+        {create.error && <Notice tone="error">{t(`errors.${getErrorKey(create.error.message)}`)}</Notice>}
+        <Button className="mt-6" onClick={createOrder} disabled={create.isPending} aria-busy={create.isPending}>{t('tryAgain')}</Button>
+      </div>
+    )
+  }
+
+  if (order && paymentUrl) {
     return (
       <div role="status" className="pb-3 text-center">
         <ObjectImage name="hourglass" className="mx-auto w-32" />
         <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.03em]">{t('waiting.title')}</h3>
         <p className="mt-1.5 text-[16px] leading-[1.5] text-soft">{t('waiting.description')}</p>
-        <a href={order.url} target="_blank" rel="noopener noreferrer" className={buttonClass({ className: 'mt-6' })}>{t('waiting.open')}<ExternalLink size={16} aria-hidden /></a>
+        <a href={paymentUrl} target="_blank" rel="noopener noreferrer" className={buttonClass({ className: 'mt-6' })}>{t('waiting.open')}<ExternalLink size={16} aria-hidden /></a>
       </div>
     )
   }

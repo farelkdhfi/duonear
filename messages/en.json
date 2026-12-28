@@ -1394,6 +1394,10 @@
     "expired": "Payment expired.",
     "failed": "Payment failed.",
     "tryAgain": "Try again",
+    "preparing": {
+      "title": "Preparing your payment",
+      "description": "This takes a little longer than usual. The payment link appears here by itself."
+    },
     "waiting": {
       "title": "Waiting for payment",
       "description": "Finish the payment in the tab that opened. This page changes by itself once it comes in.",
@@ -1403,7 +1407,7 @@
     "perPeriod": "{price} for 30 days",
     "phone": {
       "label": "Phone number",
-      "hint": "For the receipt from Mayar. Not stored in DUONEAR.",
+      "hint": "For the receipt from Mayar.",
       "error": "Enter a valid phone number, such as 081234567890."
     },
     "pay": "Pay {price}",

@@ -176,5 +176,33 @@ describe('CheckoutPanel', () => {
 
       expect(await screen.findByText(/pembayaran gagal/i)).toBeInTheDocument()
     })
+
+    it('waits when the link is not ready, then shows it without opening a tab', async () => {
+      vi.mocked(createPayment).mockResolvedValue({ ...created, payment_url: null })
+      vi.mocked(getPaymentStatus).mockResolvedValue({ ...statusOf('pending'), payment_url: null })
+      const client = createTestQueryClient()
+      renderPanel({}, client)
+      await userEvent.type(screen.getByLabelText(/nomor hp/i), '081234567890')
+      await userEvent.click(screen.getByRole('button', { name: /bayar/i }))
+
+      expect(await screen.findByText(/menyiapkan pembayaran/i)).toBeInTheDocument()
+      expect(window.open).not.toHaveBeenCalled()
+
+      vi.mocked(getPaymentStatus).mockResolvedValue(statusOf('pending'))
+      await client.invalidateQueries({ queryKey: ['payments', 'status', 'DNR-1'] })
+      expect(await screen.findByRole('link', { name: /buka halaman pembayaran/i })).toHaveAttribute('href', created.payment_url)
+    })
+
+    it('can ask for the missing link again with the same details', async () => {
+      vi.mocked(createPayment).mockResolvedValueOnce({ ...created, payment_url: null }).mockResolvedValueOnce(created)
+      vi.mocked(getPaymentStatus).mockResolvedValue({ ...statusOf('pending'), payment_url: null })
+      renderPanel()
+      await userEvent.type(screen.getByLabelText(/nomor hp/i), '081234567890')
+      await userEvent.click(screen.getByRole('button', { name: /bayar/i }))
+      await userEvent.click(await screen.findByRole('button', { name: /coba lagi/i }))
+
+      expect(await screen.findByRole('link', { name: /buka halaman pembayaran/i })).toBeInTheDocument()
+      expect(vi.mocked(createPayment).mock.calls[1][0]).toEqual({ plan: 'plus', phone: '081234567890' })
+    })
   })
 })

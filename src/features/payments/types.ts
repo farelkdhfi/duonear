@@ -3,7 +3,8 @@ export type PaymentStatus = 'pending' | 'paid' | 'expired' | 'failed'
 
 export interface CreatePaymentResult {
   order_id: string
-  payment_url: string
+  /** Null while the invoice is still being prepared. */
+  payment_url: string | null
   expires_at: string
   amount: number
   plan_type: PaidPlan
