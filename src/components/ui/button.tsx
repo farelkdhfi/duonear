@@ -4,6 +4,7 @@ import Link from 'next/link'
 const variants = {
   primary: 'bg-white text-[#141214] hover:bg-[#fbd9e8]',
   quiet: 'bg-white/10 text-white hover:bg-white/[0.16]',
+  danger: 'bg-[#ff9db2] text-[#3a0d18] hover:bg-[#ffb5c5]',
 }
 
 const sizes = {

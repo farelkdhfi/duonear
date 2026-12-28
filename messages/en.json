@@ -25,6 +25,37 @@
       "yesterday": "Yesterday",
       "inDays": "In {count} days",
       "daysAgo": "{count} days ago"
+    },
+    "people": {
+      "you": "You",
+      "partner": "Partner"
+    },
+    "units": {
+      "days": "days",
+      "hours": "hours",
+      "minutes": "minutes",
+      "seconds": "seconds"
+    },
+    "calendar": {
+      "today": "Today",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "share": {
+      "download": "Download",
+      "share": "Share",
+      "processing": "Processing...",
+      "failed": "The picture could not be made. Try again."
+    },
+    "template": {
+      "presets": "Pick a colour",
+      "custom": "Your own colours",
+      "customLocked": "Custom colours and more templates come with Plus and Pro.",
+      "seePlans": "See plans",
+      "from": "Start",
+      "via": "Middle",
+      "to": "End",
+      "applyCustom": "Use these colours"
     }
   },
   "landing": {
@@ -271,30 +302,15 @@
       "network": "Connection problem. Check your internet and try again.",
       "unknown": "Something went wrong. Please try again."
     },
-    "page": {
-      "noRelationshipTitle": "Connect with your partner",
-      "noRelationshipDescription": "Connect your relationship first to start checking in with each other."
-    },
     "form": {
-      "eyebrow": "Daily check-in",
       "title": "How do you feel today?",
-      "updated": "Updated",
       "backToDashboard": "Back to dashboard",
       "unlimited": "Unlimited mood changes today",
-      "limitReached": "Daily mood limit reached",
+      "limitReached": "You have used all mood changes for today. You can check in again tomorrow.",
       "editCount": "{used}/{max} mood changes today",
       "saving": "Saving...",
-      "submitLimit": "Daily limit reached",
-      "update": "Update check-in",
-      "save": "Save check-in",
-      "actions": {
-        "history": "View history",
-        "wellbeing": "How are you doing?",
-        "reflection": "Reflection"
-      },
+      "save": "Save",
       "wellbeing": {
-        "title": "How are you doing?",
-        "description": "Take a moment to check in with your energy and stress.",
         "energy": "Energy",
         "energyMin": "Exhausted",
         "energyMax": "Energetic",
@@ -303,8 +319,6 @@
         "stressMax": "Very stressed"
       },
       "reflection": {
-        "title": "A little reflection",
-        "description": "A few thoughts can help you and your partner understand each other better.",
         "liked": "What did you like today?",
         "likedPlaceholder": "Something your partner did, something that made you smile...",
         "disliked": "What didn't you like today?",
@@ -313,66 +327,39 @@
         "needsPlaceholder": "Maybe you need space, attention, encouragement...",
         "note": "Anything else?",
         "notePlaceholder": "Write anything else that's on your mind..."
-      }
-    },
-    "selector": {
-      "groupLabel": "Mood selector",
-      "swipeHint": "Swipe to change",
-      "select": "Select {mood}"
-    },
-    "slider": {
-      "hint": "Rate from {min} to {max}"
+      },
+      "steps": {
+        "mood": "Pick the closest one",
+        "body": "How are you holding up?",
+        "thoughts": "Want to share a little?"
+      },
+      "companions": "Two fluffy balls. Blue shows the mood you pick, pink shows how your partner feels",
+      "partnerMood": "{name} today: {mood}",
+      "partnerWaiting": "{name} has not checked in today",
+      "savedTitle": "Check-in saved",
+      "savedBody": "{name} can now see how you feel today.",
+      "change": "Change",
+      "next": "Next",
+      "previous": "Previous step"
     },
     "history": {
       "backToCheckin": "Back to check-in",
       "title": "Check-in history",
-      "description": "A quiet look at how you and your partner have been feeling.",
-      "noRelationship": "Connect with your partner first.",
-      "filters": {
-        "all": "All",
-        "you": "You",
-        "partner": "Partner"
-      },
-      "fallbackYou": "You",
-      "fallbackPartner": "Your partner",
-      "loading": "Loading history...",
-      "emptyTitle": "No check-ins yet.",
-      "emptyCta": "Create your first check-in",
-      "emptyFilter": {
-        "you": "You haven't checked in yet.",
-        "partner": "Your partner hasn't checked in yet."
-      }
+      "description": "Pick a day to see how you both felt.",
+      "loadError": "Couldn't load check-ins",
+      "noCheckin": "No check-in on this day."
     },
-    "card": {
-      "expand": "Show more",
-      "collapse": "Show less",
-      "reflection": "Reflection",
-      "entries": "{count, plural, one {# entry} other {# entries}}",
+    "scores": {
       "energy": "Energy",
-      "stress": "Stress",
-      "viewHistory": "View history ({count}x)"
+      "stress": "Stress"
     },
-    "historyModal": {
-      "eyebrow": "Check-in history",
-      "title": "{name}'s mood journey",
-      "subtitle": "See the check-in changes saved today.",
-      "changes": "{count, plural, one {# change} other {# changes}}",
-      "today": "Today",
-      "loading": "Loading history...",
-      "emptyTitle": "No history yet",
-      "emptyDescription": "Changes to this check-in will show up here.",
-      "latest": "Latest",
-      "energy": "Energy {value}/{max}",
-      "stress": "Stress {value}/{max}",
-      "noExtraNotes": "No additional notes",
-      "footer": "Today's check-in change history"
+    "changes": {
+      "open": "See {count} changes",
+      "title": "{name}'s mood through the day",
+      "description": "Every change on this day, newest first."
     }
   },
   "dashboard": {
-    "people": {
-      "you": "You",
-      "partner": "Partner"
-    },
     "waiting": {
       "imageAlt": "A couple waiting for each other",
       "instruction": "Share this invite code with your partner to start building your shared space on DUONEAR.",
@@ -385,8 +372,6 @@
       "confirmYes": "Yes, delete"
     },
     "checkin": {
-      "energy": "Energy",
-      "stress": "Stress",
       "start": "Check in now",
       "open": "Open check-in",
       "none": "No check-in",
@@ -398,7 +383,6 @@
       "open": "Open planner",
       "loadError": "Couldn't load your plans",
       "past": "Past",
-      "allDay": "all day",
       "emptyTitle": "No plans yet",
       "emptyDescription": "Start with a date night or your next video call.",
       "emptyAction": "Add a plan"
@@ -443,39 +427,22 @@
   },
   "planner": {
     "page": {
-      "title": "planner",
+      "title": "Planner",
       "description": "Plan the moments you want to remember.",
-      "createEvent": "Create event",
-      "noRelationshipTitle": "Connect with your partner",
-      "noRelationshipDescription": "Connect your relationship first to start planning meaningful moments together."
-    },
-    "people": {
-      "you": "You",
-      "partner": "Partner"
+      "createEvent": "Add a plan"
     },
     "calendar": {
-      "toggleMonthView": "Toggle month view",
-      "today": "Today",
-      "previousMonth": "Previous month",
-      "nextMonth": "Next month",
-      "previousWeek": "Previous week",
-      "nextWeek": "Next week",
-      "dayLabel": "{date}",
-      "dayLabelWithPlans": "{date}, has plans"
+      "plans": "{count, plural, one {# plan} other {# plans}}"
     },
     "list": {
-      "errorLabel": "Error",
       "errorTitle": "Couldn't load your plans",
-      "emptyLabel": "Nothing planned yet",
-      "emptyTitle": "Give yourselves something to look forward to.",
-      "nextPlan": "Go to next plan · {date}"
+      "emptyTitle": "Start with one small thing to look forward to.",
+      "next": "Coming up",
+      "addHere": "Add one on this day"
     },
     "timeline": {
-      "ariaLabel": "Plans for {date}",
-      "count": "{count, plural, one {# plan} other {# plans}}",
-      "allDay": "All day",
-      "emptyDayTitle": "No plans on this day",
-      "emptyDayDescription": "Pick another date or add a new plan."
+      "emptyDayTitle": "Nothing planned on this day",
+      "emptyDayDescription": "Pick another day, or fill this one together."
     },
     "card": {
       "status": {
@@ -483,13 +450,11 @@
         "upcoming": "Upcoming",
         "done": "Done"
       },
-      "allDay": "All day",
-      "options": "Event options",
-      "deleteTitle": "Delete this event?",
-      "deleteWarning": "This action cannot be undone.",
+      "deleteTitle": "Delete this plan?",
+      "deleteWarning": "{title} will disappear from both your calendars. This cannot be undone.",
       "deleting": "Deleting...",
       "confirmYes": "Yes, delete",
-      "noDescription": "No description."
+      "delete": "Delete {title}"
     },
     "categories": {
       "relationship": "Relationship",
@@ -502,19 +467,13 @@
       "other": "Other"
     },
     "form": {
-      "eyebrow": "Couple planner",
-      "title": "Create a moment.",
-      "description": "Add something worth remembering to your shared calendar.",
-      "sections": {
-        "details": "Details",
-        "when": "When"
-      },
+      "title": "New plan",
+      "description": "It shows up in both your calendars.",
       "fields": {
-        "title": "Event name",
+        "title": "Name",
         "category": "Category",
         "description": "Description",
         "date": "Date",
-        "schedule": "Schedule",
         "allDay": "All day",
         "allDayHint": "No specific time",
         "startTime": "Start time",
@@ -524,9 +483,8 @@
         "title": "Anniversary dinner",
         "description": "Dinner at our favorite restaurant..."
       },
-      "footerNote": "Make memories together.",
-      "submit": "Create moment",
-      "submitting": "Creating..."
+      "submit": "Save plan",
+      "submitting": "Saving..."
     },
     "validation": {
       "titleMin": "Event name must be at least {min} characters",
@@ -542,6 +500,9 @@
       "notFound": "This plan couldn't be found. It may have been deleted.",
       "network": "Connection problem. Check your internet and try again.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "time": {
+      "allDay": "all day"
     }
   },
   "goals": {
@@ -1327,13 +1288,7 @@
     "explorePremium": "Explore Premium",
     "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR gives you more room for the moments that matter.",
     "privateForTwo": "Private for two",
-    "connectWithYourPartnerBeforeCreatingASharedCountdown": "Connect with your partner before creating a shared countdown.",
-    "newMoment": "New moment",
-    "createANewCountdown": "Create a new countdown",
     "close": "Close",
-    "countdownLimitReached": "Countdown limit reached",
-    "maximum": "Maximum",
-    "activeCountdowns": "active countdowns.",
     "youAreNotConnectedWithAPartnerYet": "You are not connected with a partner yet.",
     "drawGuessAndGrowYourChemistry": "Draw, guess, and grow your chemistry",
     "backToDashboard": "Back to dashboard",
@@ -1357,52 +1312,15 @@
     "connectYourRelationshipFirstToCreateYourSharedWrapped": "Connect your relationship first to create your shared wrapped.",
     "startYourStory": "Start your story",
     "setYourRelationshipStartDateFirstToCreateYourWrapped": "Set your relationship start date first to create your wrapped.",
-    "yourNextMoment": "Your next moment",
-    "countdownMenu": "Countdown menu",
     "delete": "Delete",
-    "momentCompleted": "Moment completed",
-    "metUp": "Met up",
-    "anotherMomentToRemember": "Another moment to remember.",
-    "theMomentIsHere": "The moment is here",
-    "theDayYouHaveBeenWaitingForIsHere": "The day you have been waiting for is here",
-    "timeToMarkThisMoment": "Time to mark this moment.",
-    "markAsMetUp": "Mark as met up",
-    "countingDownTo": "Counting down to",
     "together": "Together",
-    "failedToLoadCountdown": "Failed to load countdown",
-    "refreshThePageAndTryAgain": "Refresh the page and try again.",
-    "noCountdownsYet": "No countdowns yet",
-    "createACountdownForAMomentYouAreLookingForwardToTogether": "Create a countdown for a moment you are looking forward to together.",
-    "createCountdown": "Create Countdown",
-    "previousCountdown": "Previous countdown",
-    "nextCountdown": "Next countdown",
-    "createCountdown2": "Create countdown",
     "distance": "Distance",
     "madeWithDuonear": "made with DUONEAR",
-    "coupleCountdown": "Couple countdown",
-    "countTheDays": "Count the days.",
-    "createSomethingWorthWaitingForAndMakeTheDistanceFeelALittleCloser": "Create something worth waiting for and make the distance feel a little closer.",
-    "moment": "Moment",
     "title": "Title",
-    "meetUpInJakarta": "Meet up in Jakarta",
-    "meetingLocation": "Meeting location",
-    "optionalWhereYouWillMeet2": "Optional · Where you will meet.",
     "description": "Description",
-    "canTWaitToSeeYou": "Can't wait to see you...",
-    "optionalAddALittleNoteForThisMoment": "Optional · Add a little note for this moment.",
-    "when": "When",
-    "meetupDate": "Meetup date",
-    "chooseTheDateYouAreLookingForwardTo": "Choose the date you are looking forward to.",
     "time": "Time",
-    "travelDistance": "Travel distance",
-    "optionalTheTravelDistanceBetweenYou": "Optional · The travel distance between you.",
-    "failedToSaveTheCountdownTryAgain": "Failed to save the countdown. Try again.",
-    "thisMomentWillBeSharedBetweenYouTwo": "This moment will be shared between you two.",
     "cancel": "Cancel",
     "creating": "Creating...",
-    "shareCountdown": "Share countdown",
-    "fixed91610801920": "Fixed 9:16 · 1080 × 1920",
-    "fixed91610801920Px": "Fixed 9:16 · 1080 × 1920 px",
     "processing": "Processing...",
     "download": "Download",
     "share": "Share",
@@ -1477,21 +1395,10 @@
     "pulsingGlowAndTwinklingSparkles": "Pulsing glow and twinkling sparkles",
     "iconAnimation": "Icon animation",
     "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Your tier increases automatically with shared time. Shape, color, and animation are saved on this device.",
-    "cardAppearance": "Card appearance",
-    "chooseTheLookForYourCountdown": "Choose the look for your countdown",
     "custom": "Custom",
     "presets": "Presets",
-    "styles": "styles",
-    "yourOwnPalette": "Your own palette",
-    "createAGradientThatFeelsLikeYours": "Create a gradient that feels like yours.",
     "active": "Active",
-    "preview": "Preview",
-    "nextMeetup": "Next meetup",
-    "aLittleCloser": "A little closer",
     "saving": "Saving...",
-    "applyCustomPalette": "Apply custom palette",
-    "makeItYours": "Make it yours",
-    "unlockCustomColorsAndPremiumTemplatesWithDuonearPremium": "Unlock custom colors and premium templates with DUONEAR Premium.",
     "yourTrialIsEndingSoon": "Your trial is ending soon",
     "yourPremiumAccessIsEndingSoon": "Your premium access is ending soon",
     "today": "today",
@@ -1584,7 +1491,6 @@
     "applyColors": "Apply colors",
     "plusCustomization": "Plus customization",
     "customColorsAreAvailableStartingFromTheDuonearPlusPlan": "Custom colors are available starting from the DUONEAR Plus plan.",
-    "days2": "Days",
     "hours": "Hours",
     "minutes": "Minutes",
     "seconds": "Seconds",
@@ -1634,7 +1540,6 @@
     "visitsAndDistanceTraveled": "Visits and distance traveled",
     "thingsYouReBuildingTogether": "Things you're building together",
     "yourDigitalTimeTogether": "Your digital time together",
-    "rememberYourMeet": "Remember your meet!",
     "shareTheMoment": "Share the moment!",
     "flame": "Flame",
     "heart": "Heart",
@@ -1647,7 +1552,6 @@
     "nextRound": "Next round ({name} draws)",
     "isDrawing": "{name} is drawing",
     "winnerGuess": "{name} guessed correctly! +20 Chemistry",
-    "meetInDays": "{days, plural, one {# day} other {# days}} until we meet! 💕",
     "coupleGoalsCount": "{count, plural, one {# couple goal} other {# couple goals}}",
     "distanceTraveled": "{distance, number} km traveled",
     "moodCount": "{count, number} of {total, number} check-ins",
@@ -1690,5 +1594,54 @@
     "drawDifficultyMedium": "Medium",
     "drawDifficultyHard": "Hard",
     "drawTotalChemistry": "Total Chemistry"
+  },
+  "countdown": {
+    "title": "Countdown",
+    "description": "The closer the day, the closer these two get.",
+    "create": "New countdown",
+    "choose": "Choose a countdown",
+    "loadError": "Couldn't load your countdowns",
+    "emptyTitle": "When do you meet again?",
+    "emptyDescription": "Set the date, so the waiting has an end.",
+    "met": "Already met",
+    "arrived": "The day is here!",
+    "markMet": "We met",
+    "distance": "{km} km",
+    "alt": "Two fluffy balls. They move closer together as the day comes closer",
+    "limitTitle": "You have no countdowns left",
+    "limitDescription": "Your plan allows {max} active {max, plural, one {countdown} other {countdowns}}. Finish one first, or choose a larger plan.",
+    "delete": {
+      "open": "Delete",
+      "title": "Delete this countdown?",
+      "description": "{title} will disappear for both of you. This cannot be undone.",
+      "confirm": "Yes, delete",
+      "pending": "Deleting...",
+      "failed": "Couldn't delete it. Try again."
+    },
+    "share": {
+      "open": "Share",
+      "title": "Share your countdown",
+      "description": "Sized for Stories, 1080 × 1920.",
+      "text": "{days} days until we meet!",
+      "daysLeft": "days to go",
+      "rest": "{hours} {hoursLabel} {minutes} {minutesLabel}"
+    },
+    "form": {
+      "title": "New countdown",
+      "description": "You will both see it.",
+      "name": "What are you waiting for?",
+      "namePlaceholder": "Meeting in Jakarta",
+      "date": "Date",
+      "time": "Time",
+      "location": "Where you meet",
+      "note": "Note",
+      "notePlaceholder": "Can't wait to see you...",
+      "more": "Add your cities and the distance",
+      "placeOf": "{name}'s city",
+      "distance": "Distance (km)",
+      "submit": "Start the countdown",
+      "saving": "Saving...",
+      "failed": "The countdown could not be saved. Try again."
+    }
   }
 }

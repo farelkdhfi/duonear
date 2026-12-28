@@ -8,10 +8,17 @@ import {
   getCheckinEditCountToday,
   getCheckinHistory,
   getCheckinHistoryEntries,
+  getCheckinsBetween,
   getTodayCheckin,
   upsertCheckin,
 } from './api'
 import { getPartnerName } from '../relationship/api'
+import { addDays, calendarDate, parseDateOnly, toDateKey } from '@/lib/date'
+
+const startOfNextMonth = (month: string) => {
+  const date = parseDateOnly(month)
+  return calendarDate(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)
+}
 
 export const checkinKeys = {
   all: ['checkins'] as const,
@@ -78,6 +85,14 @@ export function useCheckinHistory(
 
     enabled:
       Boolean(relationshipId),
+  })
+}
+
+/** The check-ins of one month, given as YYYY-MM-01. */
+export function useCheckinMonth(relationshipId: string, month: string) {
+  return useQuery({
+    queryKey: [...checkinKeys.history(relationshipId), month],
+    queryFn: () => getCheckinsBetween(relationshipId, month, toDateKey(addDays(startOfNextMonth(month), -1))),
   })
 }
 
