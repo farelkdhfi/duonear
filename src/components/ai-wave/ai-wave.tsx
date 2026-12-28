@@ -6,6 +6,8 @@ import { createWave, type WaveLook } from './shader'
 
 const MAX_PIXELS = 900
 const CALM = 0.35
+const SHARP = 320 // A wave of this many pixels is never the reason for slow frames.
+const SLOW_MS = 42 // Some browsers stay at 30 frames per second to save power. That is not slow.
 const SMALL = 130 // Below this many pixels, thinner threads would blur into each other.
 
 /**
@@ -48,8 +50,8 @@ export function AiWave({ look = 'duonear', energy = CALM, className = '' }: {
       request = requestAnimationFrame(loop)
       const passed = last ? now - last : 16
       last = now
-      slow = slow * 0.95 + (passed > 24 ? 0.05 : 0)
-      if (slow > 0.6 && quality > 0.6) {
+      slow = slow * 0.95 + (passed > SLOW_MS ? 0.05 : 0)
+      if (slow > 0.6 && canvas.width > SHARP) {
         quality *= 0.75
         slow = 0
         resize()

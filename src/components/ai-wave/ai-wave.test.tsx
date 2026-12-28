@@ -50,6 +50,25 @@ describe('AiWave', () => {
     expect(mocks.draw).toHaveBeenCalledTimes(2)
   })
 
+  it('gets less sharp when frames are slow, but not at a steady 30 frames per second', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800)
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(private callback: () => void) {}
+      observe() { this.callback() }
+      disconnect() {}
+    })
+    const { container } = render(<AiWave />)
+    const canvas = container.querySelector('canvas')!
+    see(true)
+    let now = 0
+    for (let frame = 0; frame < 200; frame++) playFrame((now += 33))
+    expect(canvas.width).toBe(800)
+    for (let frame = 0; frame < 200; frame++) playFrame((now += 80))
+    expect(canvas.width).toBeLessThan(800)
+    expect(canvas.width).toBeGreaterThan(200)
+    vi.restoreAllMocks()
+  })
+
   it('stays still for people who prefer less motion', () => {
     isStill = true
     render(<AiWave />)
