@@ -1,6 +1,6 @@
 'use client'
 
-import { useFormatter, useTimeZone, useTranslations } from 'next-intl'
+import { useFormatter, useTranslations } from 'next-intl'
 import { CalendarDays, CheckCircle2, HeartHandshake, NotebookPen, PiggyBank, Target, type LucideIcon } from 'lucide-react'
 import hello from '@/assets/fluffy/pink-hello.webp'
 import { Page } from '@/components/layout/page'
@@ -11,8 +11,8 @@ import { Card } from '@/components/ui/card'
 import { EmptyState } from '@/components/ui/empty-state'
 import { ErrorState } from '@/components/ui/error-state'
 import { useSpace } from '@/features/relationship/space'
-import { addDays, parseDateOnly, toDateKey, UTC, zonedNow } from '@/lib/date'
 import { groupBy } from '@/lib/group-by'
+import { useDays } from '@/lib/use-days'
 import { useRupiah } from '@/lib/use-rupiah'
 import { getActivityErrorKey } from '../errors'
 import { useRelationshipActivities } from '../queries'
@@ -31,13 +31,12 @@ const icons: Record<string, LucideIcon> = {
 export function ActivitiesScreen() {
   const t = useTranslations('activities')
   const { relationship } = useSpace()
-  const timeZone = useTimeZone()
-  const dayTitle = useDayTitle(zonedNow(timeZone).dateKey)
+  const { dayOf, dayTitle } = useDays()
   const { data, isLoading, error, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useRelationshipActivities(relationship.id)
   if (isLoading) return <PageLoader />
 
   const activities = data?.pages.flat() ?? []
-  const days = groupBy(activities, (activity) => zonedNow(timeZone, new Date(activity.created_at)).dateKey)
+  const days = groupBy(activities, (activity) => dayOf(activity.created_at))
   return (
     <Page title={t('page.title')} description={t('page.description')} width="narrow">
       {error ? <ErrorState title={t(`errors.${getActivityErrorKey(error)}`)} onRetry={refetch} />
@@ -63,16 +62,6 @@ export function ActivitiesScreen() {
         )}
     </Page>
   )
-}
-
-function useDayTitle(todayKey: string) {
-  const t = useTranslations('common.relative')
-  const format = useFormatter()
-  return (day: string) => {
-    if (day === todayKey) return t('today')
-    if (day === toDateKey(addDays(parseDateOnly(todayKey), -1))) return t('yesterday')
-    return format.dateTime(parseDateOnly(day), { weekday: 'long', day: 'numeric', month: 'long', ...UTC })
-  }
 }
 
 function ActivityRow({ activity }: { activity: Activity }) {

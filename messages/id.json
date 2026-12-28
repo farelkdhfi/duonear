@@ -842,32 +842,31 @@
   },
   "debates": {
     "page": {
-      "title": "AI Debate",
-      "subtitle": "Selesaikan beda pendapat",
-      "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
+      "title": "Debat",
+      "subtitle": "Bahas beda pendapat dengan AI sebagai penengah."
     },
     "status": {
       "active": "Berlangsung",
-      "pending_verdict": "Menimbang",
+      "pending_verdict": "Menunggu putusan",
       "resolved": "Selesai",
       "archived": "Diarsipkan"
     },
     "personas": {
       "formal": {
         "label": "Formal",
-        "description": "Netral & terstruktur"
+        "description": "Netral dan terstruktur"
       },
       "lembut": {
         "label": "Lembut",
-        "description": "Tenang & empatik"
+        "description": "Tenang dan penuh empati"
       },
       "kasar": {
         "label": "Nyeletuk",
-        "description": "Santai & nyeletuk"
+        "description": "Santai dan ceplas-ceplos"
       },
       "lebay": {
         "label": "Lebay",
-        "description": "Ekspresif & dramatis"
+        "description": "Ekspresif dan dramatis"
       }
     },
     "list": {
@@ -877,157 +876,68 @@
         "in_progress": "Berlangsung",
         "resolved": "Selesai"
       },
-      "count": "{count} debat",
-      "aiMediated": "Dimediasi AI",
-      "mediatorAlt": "Mediator DUONEAR",
       "deleteAria": "Hapus {title}",
-      "cancelDeleteAria": "Batal hapus",
-      "viewMode": {
-        "groupLabel": "Mode tampilan debat",
-        "cards": "Tampilan kartu",
-        "list": "Tampilan daftar"
-      },
-      "carousel": {
-        "goTo": "Ke debat {number}",
-        "previous": "Debat sebelumnya",
-        "next": "Debat berikutnya"
-      },
-      "pagination": {
-        "previous": "Halaman sebelumnya",
-        "next": "Halaman berikutnya"
-      },
-      "create": {
-        "button": "Buat debat",
-        "limitReached": "Batas tercapai",
-        "tooltip": "Mulai debat baru",
-        "limitTitle": "Batas bulanan tercapai ({used}/{max})"
-      },
+      "create": "Buat debat",
       "empty": {
         "all": {
-          "title": "Belum ada debat.",
-          "description": "Mulai debat pertama kalian kapan pun butuh bantuan menemukan titik temu."
+          "title": "Belum ada debat",
+          "description": "Mulai kalau kalian beda pendapat dan butuh bantuan mencari titik temu."
         },
         "today": {
-          "title": "Tidak ada debat hari ini.",
-          "description": "Mulai percakapan kapan pun kalian butuh bantuan menemukan titik temu."
+          "title": "Tidak ada debat hari ini."
         },
         "in_progress": {
-          "title": "Tidak ada yang berlangsung.",
-          "description": "Debat yang sedang berlangsung akan muncul di sini."
+          "title": "Tidak ada debat yang berlangsung."
         },
         "resolved": {
-          "title": "Belum ada debat yang selesai.",
-          "description": "Percakapan yang sudah selesai akan muncul di sini."
+          "title": "Belum ada debat yang selesai."
         }
-      }
+      },
+      "usage": "{used} dari {max} debat bulan ini terpakai.",
+      "filterLabel": "Saring debat",
+      "more": "Tampilkan lebih banyak",
+      "limitTitle": "Jatah debat bulan ini habis",
+      "deleteTitle": "Hapus debat ini?",
+      "deleteBody": "Semua pesan di \"{title}\" ikut terhapus dan tidak bisa dikembalikan.",
+      "deleteConfirm": "Hapus"
     },
     "room": {
-      "you": "Kamu",
-      "partnerFallback": "Pasangan",
-      "backToList": "Kembali ke daftar diskusi",
-      "mediator": {
-        "menuLabel": "Menu mediator",
-        "open": "Buka menu mediator",
-        "close": "Tutup menu mediator",
-        "ask": "Tanya AI",
-        "asking": "AI menjawab",
-        "history": "Lihat jawaban",
-        "end": "Akhiri diskusi",
-        "providerLabel": "Penyedia AI",
-        "providerAuto": "Otomatis",
-        "label": "Mediator {persona}",
-        "tapHint": "Ketuk avatar AI untuk membuka menu",
-        "hintWaitAi": "Tunggu AI selesai menjawab dulu",
-        "hintNoAi": "Belum ada jawaban dari AI",
-        "confirmTitle": "Akhiri diskusi ini?",
-        "confirmBody": "Diskusi akan ditutup dan DUONEAR AI akan menyiapkan putusan akhir untuk kalian berdua.",
-        "confirmYes": "Ya, akhiri"
-      },
-      "partners": {
-        "groupLabel": "Pindah antar pasangan",
-        "showLatest": "Lihat pesan terakhir {name}"
-      },
-      "bubble": {
-        "emptyYou": "Kamu belum mengirim pesan.",
-        "emptyPartner": "{name} belum mengirim pesan.",
-        "previous": "{count} pesan sebelumnya",
-        "tapHint": "Ketuk avatar untuk melihat obrolan"
-      },
-      "pocket": {
-        "eyebrow": "Memory pocket",
-        "title": "Pikiran {name}",
-        "close": "Tutup memory pocket"
-      },
-      "empty": {
-        "title": "Mulai dari apa yang kamu rasakan.",
-        "description": "Tidak perlu merasa paling benar di sini. Ceritakan saja apa yang ada di pikiranmu."
-      },
-      "ai": {
-        "waiting": "Menunggu jawaban AI...",
-        "requesting": "{name} sedang meminta bantuan AI",
-        "sendFirst": "Kirim pesan dulu sebelum tanya AI",
-        "sendAgain": "Kirim pesan baru sebelum tanya AI lagi",
-        "failed": "AI gagal merespons.",
-        "retryShort": "Ulangi"
-      }
-    },
-    "aiMemory": {
-      "eyebrow": "Memory pocket",
-      "title": "DUONEAR AI",
-      "count": "{count} jawaban tersimpan",
-      "close": "Tutup AI memory pocket"
+      "backToList": "Kembali ke daftar debat",
+      "mediator": "Ditengahi AI {persona}",
+      "empty": "Tulis dulu pendapatmu. Kalian berdua bisa memanggil AI kapan saja.",
+      "end": "Akhiri",
+      "confirmTitle": "Akhiri debat ini?",
+      "confirmBody": "Kalian tidak bisa menulis lagi. AI membaca semuanya lalu memberi putusan akhir.",
+      "confirmYes": "Akhiri debat"
     },
     "composer": {
-      "placeholderBusy": "Menunggu mediator...",
-      "placeholder": "Ceritakan apa yang ada di pikiranmu...",
-      "send": "Bagikan pikiranmu",
-      "hintDesktop": "Enter untuk kirim · Shift + Enter untuk baris baru",
-      "hintMobile": "Enter untuk kirim",
-      "mediatorListening": "Mediator sedang mendengarkan...",
-      "partnerInvited": "{name} mengundang mediator",
-      "partnerFallback": "Pasanganmu",
-      "shareAnother": "Kirim pikiran lain untuk mengundang mediator lagi.",
-      "preparing": "Mediator sedang menyiapkan putusan untuk kalian.",
-      "ended": "Diskusi ini sudah berakhir."
+      "placeholder": "Tulis pendapatmu...",
+      "send": "Kirim",
+      "ended": "Debat ini sudah selesai.",
+      "label": "Pesanmu",
+      "ask": "Tanya AI",
+      "provider": "Penyedia AI",
+      "providerAuto": "Otomatis",
+      "sendFirst": "Kirim pesan dulu sebelum tanya AI.",
+      "sendAgain": "Kirim pesan baru sebelum tanya AI lagi.",
+      "count": "{count} dari {max} pesan"
     },
     "create": {
-      "dialogLabel": "Buat debat",
-      "eyebrow": "Debat baru",
-      "titleStep1": "Apa topik yang ingin dibahas?",
-      "titleStep2": "Pilih mediator kamu",
-      "closeAria": "Tutup jendela buat debat",
-      "swipeHint": "Geser untuk mengubah persona",
-      "placeholder": "Contoh: Tahun baruan enaknya ke mana?",
-      "continue": "Lanjut",
+      "placeholder": "Tahun baruan enaknya ke mana?",
       "creating": "Membuat...",
       "start": "Mulai debat",
-      "selectPersona": "Pilih {name}"
-    },
-    "intro": {
-      "perspectives": "Dua sudut pandang",
+      "title": "Debat baru",
       "topic": "Topik",
-      "yourMediator": "Mediator kamu",
-      "middle": "Cari titik temu"
-    },
-    "overlay": {
-      "resolutionTag": "Putusan",
-      "closeAria": "Tutup respons AI",
-      "eyebrow": "Mediator {persona}",
-      "processingResolution": "Mencari titik temu kalian",
-      "processingComment": "Mendengarkan kedua sisi",
-      "subtitleVerdict": "DUONEAR AI sedang menyusun putusan akhir.",
-      "subtitleRequester": "{name} mengundang DUONEAR AI ke dalam diskusi.",
-      "subtitleDefault": "DUONEAR sedang membaca kedua sudut pandang.",
-      "doneResolution": "Tempat yang lebih tenang untuk bertemu di tengah.",
-      "doneComment": "Ini yang didengar DUONEAR.",
-      "disclaimer": "● Respons AI bisa membuat kesalahan"
+      "mediator": "Penengah"
     },
     "message": {
-      "someone": "Seseorang",
       "strongerArgument": "Argumen yang lebih kuat",
       "facts": "Fakta",
       "perspectives": "Sudut pandang",
-      "commonGround": "Titik temu"
+      "commonGround": "Titik temu",
+      "mediator": "Kata AI",
+      "verdict": "Putusan akhir",
+      "disclaimer": "AI bisa salah. Kalian yang paling tahu."
     },
     "errors": {
       "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
@@ -1039,36 +949,29 @@
       "aiFailed": "AI gagal merespons. Coba lagi.",
       "network": "Koneksi bermasalah. Cek internet kamu lalu coba lagi.",
       "unknown": "Terjadi kesalahan. Coba lagi."
+    },
+    "thinking": {
+      "comment": "AI sedang membaca kedua sisi...",
+      "invited": "{name} memanggil AI. Tunggu sebentar...",
+      "verdict": "AI sedang menyusun putusan akhir..."
     }
   },
   "qna": {
-    "notConnected": {
-      "title": "Belum terhubung",
-      "description": "Hubungkan pasanganmu terlebih dahulu untuk mulai menggunakan Q&A bersama."
-    },
     "menu": {
-      "title": "Q&A",
-      "subtitle": "Makin dekat",
-      "activeEyebrow": "Sesi berlanjut",
-      "waitingTitle": "Pasanganmu menunggu :)",
-      "continueTitle": "Mari lanjutkan percakapan ini.",
-      "waitingBody": "Sekarang giliranmu untuk menjawab.",
-      "continueBody": "Salah satu dari kalian sudah membuat sesi Q&A, ayo lanjutkan.",
-      "continueCta": "Lanjutkan sesi",
-      "historyHint": "Percakapan yang pernah kalian mulai",
-      "categoryHint": "Pilih sesuatu untuk dibicarakan bersama",
-      "tabCategories": "Kategori",
+      "title": "Pertanyaan",
+      "subtitle": "Satu pertanyaan, dua jawaban. Jawabannya terbuka setelah kalian berdua menjawab.",
+      "waitingTitle": "{name} sudah menjawab",
+      "continueTitle": "Ada pertanyaan yang belum selesai",
+      "waitingBody": "Sekarang giliranmu. Setelah itu kedua jawaban terbuka bareng.",
+      "continueBody": "Selesaikan dulu yang ini sebelum mulai yang baru.",
+      "continueCta": "Buka pertanyaan",
+      "tabCategories": "Pertanyaan baru",
       "tabHistory": "Riwayat"
     },
     "session": {
-      "eyebrow": "Q&A",
-      "title": "Jawab apa saja.",
-      "backAria": "Kembali ke Q&A",
-      "endedEyebrow": "Sesi selesai",
-      "endedTitle": "Sesi ini sudah berakhir.",
-      "endedBody": "Tidak ada percakapan yang sedang berlangsung. Kalian bisa kembali ke Q&A dan memilih sesuatu yang ingin dibicarakan.",
-      "backCta": "Kembali ke Q&A",
-      "preparing": "Menyiapkan sesi"
+      "endedTitle": "Tidak ada pertanyaan yang terbuka",
+      "endedBody": "Pilih topik baru untuk mulai, atau lihat jawaban lama kalian di riwayat.",
+      "backCta": "Pilih topik lain"
     },
     "categories": {
       "love_and_us": {
@@ -1093,45 +996,30 @@
       }
     },
     "picker": {
-      "groupLabel": "Pilih kategori",
-      "previous": "Kategori sebelumnya",
-      "next": "Kategori berikutnya",
-      "select": "Pilih {name}",
-      "swipeHint": "Geser untuk mengganti",
-      "tapToStart": "Ketuk untuk mulai"
+      "preparing": "Menyiapkan pertanyaan..."
     },
     "card": {
-      "shuffling": "Mengacak pertanyaan",
-      "change": "Ganti",
-      "rerollExhausted": "Pertanyaan di kategori ini sudah habis. Tidak bisa reroll lagi."
+      "change": "Ganti pertanyaan",
+      "rerollExhausted": "Pertanyaan lain di topik ini sudah habis."
     },
     "answer": {
       "mine": "Jawaban kamu",
-      "syncing": "Jawaban kalian sedang disinkronkan...",
-      "waitingPartner": "Menunggu pasanganmu memberikan jawabannya...",
-      "privacy": "Privat sampai kalian berdua menjawab",
+      "waitingPartner": "Tinggal menunggu jawaban {name}.",
+      "privacy": "Tersembunyi sampai kalian berdua menjawab.",
       "placeholder": "Tulis apa yang kamu pikirkan...",
-      "partnerAnswered": "Pasanganmu sudah menjawab. Jawab sekarang untuk melihat jawabannya.",
-      "submit": "Kirim jawaban"
+      "partnerAnswered": "{name} sudah menjawab. Jawabannya terbuka setelah kamu menjawab.",
+      "submit": "Kirim jawaban",
+      "partnerThinking": "{name} belum menjawab."
     },
     "reveal": {
-      "loading": "Memuat jawaban",
-      "myAnswer": "Jawaban kamu",
-      "meBadge": "Kamu",
-      "partnerAnswer": "Jawaban pasangan",
-      "partnerBadge": "Pasangan",
-      "newQuestion": "Pertanyaan baru",
-      "close": "Tutup"
+      "newQuestion": "Pertanyaan baru"
     },
     "history": {
-      "emptyTitle": "Belum ada cerita",
-      "emptyDescription": "Jawaban dari percakapan kalian akan tersimpan di sini.",
-      "me": "Kamu",
-      "partner": "Pasangan",
-      "deleteAria": "Hapus sesi",
+      "emptyTitle": "Belum ada jawaban",
+      "emptyDescription": "Pertanyaan yang sudah kalian jawab berdua muncul di sini.",
       "delete": "Hapus",
-      "previousPage": "Halaman sebelumnya",
-      "nextPage": "Halaman berikutnya"
+      "deleteTitle": "Hapus pertanyaan ini?",
+      "deleteBody": "Jawaban kalian berdua ikut terhapus dan tidak bisa dikembalikan."
     },
     "errors": {
       "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
@@ -1227,8 +1115,6 @@
     "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR memberi lebih banyak ruang untuk momen yang berarti.",
     "privateForTwo": "Privat untuk berdua",
     "close": "Tutup",
-    "youAreNotConnectedWithAPartnerYet": "Kamu belum terhubung dengan pasangan.",
-    "drawGuessAndGrowYourChemistry": "Gambar, tebak, tambah chemistry",
     "backToDashboard": "Kembali ke dashboard",
     "back": "Kembali",
     "chooseYourPlan": "Pilih paketmu",
@@ -1258,55 +1144,15 @@
     "description": "Deskripsi",
     "time": "Waktu",
     "cancel": "Batal",
-    "creating": "Membuat...",
     "processing": "Memproses...",
     "download": "Unduh",
     "share": "Bagikan",
-    "preparingFinalVerdict": "Menyiapkan kesimpulan akhir",
-    "aiIsAnalyzing": "AI sedang menganalisis",
-    "correctGuesses": "Tebakan benar",
-    "viewAchievementCard": "Lihat kartu pencapaian",
-    "achievementCard": "Kartu pencapaian",
-    "correctGuesses2": "tebakan benar",
-    "madeWithDuonear2": "dibuat dengan duonear",
-    "shareYourChemistry": "Bagikan chemistry kalian",
     "clue": "Petunjuk",
-    "oneMoreLetterWillBeRevealedAfter30Seconds": "Satu huruf lagi akan terbuka setelah 30 detik.",
-    "allCluesAreRevealed": "Semua clue sudah terbuka.",
     "you": "Kamu",
-    "isChoosingAWord": "sedang memilih kata...",
     "round": "Ronde",
     "draw": "Gambar:",
-    "youAreDrawing": "Kamu menggambar",
-    "finished": "Selesai",
-    "timeIsUp": "Waktu habis",
-    "theAnswer": "Jawabannya:",
-    "youHaveSolvedAllTheWordsStayTunedForNewOnes": "🎉 Semua kata sudah kalian selesaikan! Tunggu kata baru ya.",
-    "endGame": "Selesai bermain",
     "guesses": "Tebakan",
-    "guessTheDrawing": "Tebak gambarnya...",
-    "notQuiteRightTryAgain": "Tebakanmu belum tepat. Coba lagi ya! 💪",
-    "thisRoundHasEnded": "Ronde ini sudah selesai.",
-    "failedToSubmitYourGuessTryAgain": "Gagal mengirim tebakan. Coba lagi.",
-    "yourPartnerIsGuessingYourDrawing": "Pasanganmu sedang menebak gambarmu...",
-    "noGuessesYet": "Belum ada tebakan.",
-    "takeTurnsDrawingAndGuessing": "Gantian menggambar, saling menebak",
-    "eachCorrectGuessAdds": "Setiap tebakan benar menambah",
-    "forBothOfYou": "untuk kalian berdua.",
     "of": "dari",
-    "yourPartnerMustJoinBeforeYouCanPlay": "Game ini butuh pasanganmu sudah bergabung.",
-    "startGame": "Mulai Main",
-    "failedToStartTheGameTryAgain": "Gagal memulai game. Coba lagi.",
-    "correctGuess": "Tebakan berhasil",
-    "correctGuess2": "Berhasil menebak",
-    "gotItRight": "benar!",
-    "theAnswerIs": "Jawabannya",
-    "points": "Poin",
-    "viewDrawing": "Lihat gambar",
-    "yourTurnToDraw": "Giliranmu menggambar",
-    "chooseAWord": "Pilih satu kata",
-    "yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose": "Pasanganmu tidak bisa melihat pilihan ini. Waktu 60 detik mulai setelah kamu memilih.",
-    "failedToChooseAWordTryAgain": "Gagal memilih kata. Coba lagi.",
     "paymentSuccessful": "Pembayaran berhasil 🎉",
     "isNowActiveForBothOfYou": "sudah aktif untuk kalian berdua.",
     "paymentExpired": "Pembayaran kedaluwarsa.",
@@ -1453,21 +1299,15 @@
     "moodCheckIn": "Check-in mood",
     "shareCard": "Kartu berbagi",
     "manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship": "Kelola akses DUONEAR dan lihat ruang yang tersedia untuk relationship kalian.",
-    "chooseAWordDraw": "Pilih kata & gambar",
-    "60SecondTimer": "Waktu 60 detik",
-    "partnerGuesses": "Pasangan menebak",
-    "ourChemistryOnDuonear": "Chemistry kami di DUONEAR",
     "enterAValidPhoneNumberEG081234567890": "Masukkan nomor HP yang valid, contoh 081234567890",
     "savedTogether": "Ditabung Bersama",
     "meetups": "Sudah Bertemu",
     "mostFrequentMood2": "Perasaan Paling Sering",
     "start": "Awal",
-    "middle": "Tengah",
     "end": "Akhir",
     "yourEmotionalRhythm": "Ritme emosi kalian",
     "meetupsDistance": "Pertemuan & jarak",
     "goalsSavings": "Tujuan & tabungan",
-    "yourPartner": "pasanganmu",
     "visitsAndDistanceTraveled": "Kunjungan dan jarak yang ditempuh",
     "thingsYouReBuildingTogether": "Hal yang kalian bangun bersama",
     "yourDigitalTimeTogether": "Waktu digital kalian bersama",
@@ -1476,13 +1316,9 @@
     "heart": "Hati",
     "star": "Bintang",
     "moon": "Bulan",
-    "youLower": "kamu",
     "endsInDays": "Berakhir dalam {days, number} hari",
     "daysLeft": "{days, number} hari lagi",
     "payAmount": "Bayar {price}",
-    "nextRound": "Ronde berikutnya ({name} menggambar)",
-    "isDrawing": "{name} sedang menggambar",
-    "winnerGuess": "{name} berhasil menebak! +20 Chemistry",
     "coupleGoalsCount": "{count, number} tujuan bersama",
     "distanceTraveled": "{distance, number} km dilewati",
     "moodCount": "{count, number} dari {total, number} check-in",
@@ -1503,9 +1339,7 @@
     "paymentErrorUnknown": "Pembayaran belum dapat diproses. Coba lagi.",
     "trialErrorUsed": "Trial sudah pernah digunakan sebelumnya",
     "trialErrorUnknown": "Gagal mengaktifkan trial. Coba lagi.",
-    "yourPartnerCapital": "Pasanganmu",
     "partner": "Pasangan",
-    "wordProgress": "{remaining, number} dari {total, number} kata belum terselesaikan",
     "moodHappy": "Bahagia",
     "moodNeutral": "Biasa aja",
     "moodSad": "Sedih",
@@ -1519,11 +1353,7 @@
     "templateBloom": "Romantis, ringan, dan berlapis lembut",
     "templateNight": "Gelap sinematik dengan cahaya biru lembut",
     "builtTogether": "Dibangun bersama",
-    "screenTimeStreak": "Waktu bersama & streak",
-    "drawDifficultyEasy": "Mudah",
-    "drawDifficultyMedium": "Sedang",
-    "drawDifficultyHard": "Sulit",
-    "drawTotalChemistry": "Total chemistry kalian"
+    "screenTimeStreak": "Waktu bersama & streak"
   },
   "countdown": {
     "title": "Hitung mundur",
@@ -1592,5 +1422,100 @@
     "customColor": "Pilih warna sendiri",
     "animation": "Animasi",
     "animationHint": "Cahaya yang berdenyut pelan"
+  },
+  "drawGuess": {
+    "title": "Gambar dan Tebak",
+    "description": "Gantian menggambar dan menebak dari jauh.",
+    "alt": "Karakter pink dan biru yang berbulu halus",
+    "allSolved": "Semua kata sudah kalian tebak. Kata baru menyusul.",
+    "lobby": {
+      "title": "Satu menggambar, satu menebak",
+      "howTo": "Pilih satu kata, lalu gambar dalam 60 detik sementara {name} menebak. Pastikan kalian berdua membuka halaman ini.",
+      "needsPartner": "Game ini butuh berdua. Tunggu pasanganmu bergabung dulu ya.",
+      "start": "Mulai main"
+    },
+    "chemistry": {
+      "title": "Chemistry kalian",
+      "guesses": "Dari {count, number} tebakan benar. Setiap tebakan benar menambah 20 poin.",
+      "share": "Bagikan chemistry",
+      "shareText": "Chemistry kami di DUONEAR"
+    },
+    "words": {
+      "title": "Kata yang tertebak",
+      "label": "Tertebak",
+      "progress": "{solved, number} dari {total, number}"
+    },
+    "picker": {
+      "title": "Mau gambar apa?",
+      "description": "{name} tidak bisa melihat pilihan ini. Waktu 60 detik mulai begitu kamu memilih."
+    },
+    "difficulty": {
+      "easy": "Mudah",
+      "medium": "Sedang",
+      "hard": "Sulit"
+    },
+    "game": {
+      "leave": "Kembali ke ringkasan",
+      "round": "Ronde {number}",
+      "partnerDraws": "{name} sedang menggambar",
+      "partnerChooses": "{name} sedang memilih kata",
+      "getReady": "Siap-siap menebak. Gambarnya muncul di sini.",
+      "drawThis": "Gambar: {word}",
+      "youDraw": "Kamu menggambar",
+      "secondsLeft": "Sisa {count} detik"
+    },
+    "canvas": {
+      "label": "Papan gambar",
+      "colors": "Warna",
+      "sizes": "Tebal garis",
+      "clear": "Bersihkan",
+      "color": {
+        "black": "Hitam",
+        "red": "Merah",
+        "orange": "Oranye",
+        "yellow": "Kuning",
+        "green": "Hijau",
+        "blue": "Biru",
+        "purple": "Ungu",
+        "pink": "Pink"
+      },
+      "size": {
+        "thin": "Tipis",
+        "medium": "Sedang",
+        "thick": "Tebal"
+      }
+    },
+    "clue": {
+      "title": "Petunjuk",
+      "hidden": "Huruf tersembunyi",
+      "more": "Huruf berikutnya terbuka sebentar lagi.",
+      "all": "Semua petunjuk sudah terbuka."
+    },
+    "guesses": {
+      "wrong": "Belum tepat. Coba lagi!",
+      "yours": "Apa yang digambar {name}?",
+      "theirs": "{name} sedang menebak gambarmu.",
+      "label": "Tebakanmu",
+      "placeholder": "Tebak gambarnya...",
+      "send": "Kirim tebakan",
+      "closed": "Ronde ini sudah selesai.",
+      "list": "Tebakan sejauh ini",
+      "theirsWrong": "Belum tepat!"
+    },
+    "result": {
+      "guessed": "{name} benar!",
+      "timeout": "Waktunya habis",
+      "answer": "Jawabannya <b>{word}</b>",
+      "points": "+20 poin. Chemistry kalian sekarang {total}.",
+      "next": "Lanjut, giliran {name}",
+      "end": "Selesai main"
+    },
+    "errors": {
+      "load": "Gamenya gagal dimuat.",
+      "start": "Gamenya gagal dimulai. Coba lagi.",
+      "choose": "Katanya gagal dipilih. Coba lagi.",
+      "guess": "Tebakanmu gagal terkirim. Coba lagi.",
+      "next": "Ada yang gagal. Coba lagi."
+    }
   }
 }

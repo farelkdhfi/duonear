@@ -4,6 +4,7 @@ const surfaces = {
   plain: 'bg-surface',
   pink: 'bg-surface-pink',
   blue: 'bg-surface-blue',
+  cream: 'bg-surface-cream',
 }
 
 export type Surface = keyof typeof surfaces

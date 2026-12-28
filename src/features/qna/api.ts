@@ -50,13 +50,13 @@ export async function getActiveSession(): Promise<ActiveQnaSession | null> {
 
 export async function getSessionDetail(
   sessionId: string
-): Promise<QnaSessionDetail> {
+): Promise<QnaSessionDetail | null> {
   const { data, error } = await supabase.rpc("get_qna_session_detail_bilingual", {
     p_session_id: sessionId,
   });
 
   if (error) throw toQnaError(error);
-  return data?.[0];
+  return data?.[0] ?? null;
 }
 
 export async function getHistory(

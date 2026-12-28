@@ -1,13 +1,23 @@
 'use client'
 
-import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Eraser } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
 import type { Stroke } from '../types'
 
-const COLORS = ['#171717', '#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899']
-const SIZES = [3, 7, 14]
+const COLORS = [
+  { name: 'black', value: '#171717' },
+  { name: 'red', value: '#ef4444' },
+  { name: 'orange', value: '#f97316' },
+  { name: 'yellow', value: '#eab308' },
+  { name: 'green', value: '#22c55e' },
+  { name: 'blue', value: '#3b82f6' },
+  { name: 'purple', value: '#a855f7' },
+  { name: 'pink', value: '#ec4899' },
+] as const
+const SIZES = [{ name: 'thin', value: 3 }, { name: 'medium', value: 7 }, { name: 'thick', value: 14 }] as const
 const BASE_WIDTH = 600
 const FLUSH_MS = 50
 
@@ -18,8 +28,7 @@ interface DrawCanvasProps {
 }
 
 export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProps) {
-  const featureText = useTranslations("featureUi");
-
+  const t = useTranslations('drawGuess.canvas')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const channelRef = useRef<ReturnType<ReturnType<typeof createClient>['channel']> | null>(null)
@@ -30,12 +39,9 @@ export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProp
   const pendingRef = useRef<[number, number][]>([])
   const flushTimerRef = useRef<number | null>(null)
 
-  const [color, setColor] = useState(COLORS[0])
-  const [size, setSize] = useState(SIZES[1])
-  const colorRef = useRef(color)
-  const sizeRef = useRef(size)
-  colorRef.current = color
-  sizeRef.current = size
+  const [color, setColor] = useState<string>(COLORS[0].value)
+  const [size, setSize] = useState<number>(SIZES[1].value)
+  const canDraw = isDrawer && !locked
 
   /* ---------------- rendering ---------------- */
 
@@ -185,14 +191,14 @@ export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProp
   }
 
   function handlePointerDown(e: React.PointerEvent) {
-    if (!isDrawer || locked) return
+    if (!canDraw) return
     e.currentTarget.setPointerCapture(e.pointerId)
 
     const p = getPoint(e)
     const stroke: Stroke = {
       id: crypto.randomUUID(),
-      color: colorRef.current,
-      size: sizeRef.current,
+      color,
+      size,
       points: [p],
     }
 
@@ -206,7 +212,7 @@ export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProp
 
   function handlePointerMove(e: React.PointerEvent) {
     const stroke = currentRef.current
-    if (!isDrawer || locked || !stroke) return
+    if (!canDraw || !stroke) return
 
     const p = getPoint(e)
     const last = stroke.points[stroke.points.length - 1]
@@ -224,59 +230,59 @@ export default function DrawCanvas({ roundId, isDrawer, locked }: DrawCanvasProp
   }
 
   function handleClear() {
-    if (!isDrawer || locked) return
+    if (!canDraw) return
     strokesRef.current = []
     renderAll()
     channelRef.current?.send({ type: 'broadcast', event: 'clear', payload: {} })
   }
 
-    return (
+  return (
     <div className="min-w-0 space-y-3">
-      <div ref={wrapRef} className="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-white shadow-[0_0_50px_-15px_rgba(244,114,182,0.3)]">
+      <div ref={wrapRef} className="aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-white">
         <canvas
           ref={canvasRef}
+          role="img"
+          aria-label={t('label')}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className={`block size-full touch-none ${isDrawer && !locked ? 'cursor-crosshair' : 'cursor-default'}`}
+          className={`block size-full touch-none ${canDraw ? 'cursor-crosshair' : 'cursor-default'}`}
         />
       </div>
 
-      {isDrawer && !locked && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-primary/80 px-4 py-3 backdrop-blur">
-          <div className="flex items-center gap-1.5">
-            {COLORS.map((c) => (
+      {canDraw && (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[28px] bg-surface px-3 py-2">
+          <div role="group" aria-label={t('colors')} className="flex flex-1 justify-between sm:flex-none sm:gap-1">
+            {COLORS.map(({ name, value }) => (
               <button
-                key={c}
+                key={name}
                 type="button"
-                aria-label={`Warna ${c}`}
-                onClick={() => setColor(c)}
-                style={{ backgroundColor: c }}
-                className={`size-7 rounded-full border-2 transition ${color === c ? 'scale-110 border-secondary' : 'border-primary shadow'}`}
-              />
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            {SIZES.map((s) => (
-              <button
-                key={s}
-                type="button"
-                aria-label={`Ukuran ${s}`}
-                onClick={() => setSize(s)}
-                className={`flex size-8 items-center justify-center rounded-full border bg-subprimary transition ${size === s ? 'border-secondary' : 'border-white/[0.08]'}`}
+                aria-label={t(`color.${name}`)}
+                aria-pressed={color === value}
+                onClick={() => setColor(value)}
+                className="group grid size-10 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-blush"
               >
-                <span className="rounded-full bg-secondary" style={{ width: s + 2, height: s + 2 }} />
+                <span style={{ backgroundColor: value }} className="size-7 rounded-full ring-1 ring-white/25 transition duration-200 group-aria-pressed:scale-110 group-aria-pressed:ring-3 group-aria-pressed:ring-white" />
               </button>
             ))}
-
-            <button
-              type="button"
-              onClick={handleClear}
-              className="flex h-8 items-center gap-1 rounded-full border border-white/[0.08] bg-subprimary px-3 text-[11px] font-medium text-description hover:bg-subprimary/80"
-            >
-              <Eraser size={12} />{featureText("delete")}</button>
+          </div>
+          <div className="flex items-center gap-1 max-sm:w-full max-sm:justify-between">
+            <div role="group" aria-label={t('sizes')} className="flex gap-1">
+              {SIZES.map(({ name, value }) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-label={t(`size.${name}`)}
+                  aria-pressed={size === value}
+                  onClick={() => setSize(value)}
+                  className="grid size-10 place-items-center rounded-full text-soft transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blush aria-pressed:bg-white aria-pressed:text-ink"
+                >
+                  <span className="rounded-full bg-current" style={{ width: value + 3, height: value + 3 }} />
+                </button>
+              ))}
+            </div>
+            <Button variant="quiet" size="sm" onClick={handleClear}><Eraser size={16} aria-hidden />{t('clear')}</Button>
           </div>
         </div>
       )}

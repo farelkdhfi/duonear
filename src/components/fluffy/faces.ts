@@ -81,3 +81,10 @@ export const POKES: Poke[] = [
   { hop: 2.0, first: 'pout', hold: 1.3, then: 'cheeky', other: 'wow' },
   { hop: 3.0, first: 'wow', hold: 0.6, then: 'wink', other: 'curious' },
 ]
+
+/** Prefers a face that was not shown recently. After a change of mood, all of them may have been. */
+export function pickFace(moods: FaceName[], recent: FaceName[]) {
+  const fresh = moods.filter((name) => !recent.includes(name))
+  const choices = fresh.length ? fresh : moods
+  return choices[Math.floor(Math.random() * choices.length)]
+}

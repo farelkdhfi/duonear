@@ -19,7 +19,7 @@ test('paired subscription renders without hydration errors on fresh loads', asyn
     await expect(page.getByRole('heading', { name: locale === 'en' ? 'Your available features' : 'Fitur yang kamu punya' })).toBeVisible()
     await expect(page.getByText(locale === 'en' ? 'Loading subscription...' : 'Memuat langganan...')).toHaveCount(0)
     await page.goto('/draw-guess')
-    await expect(page.getByText(locale === 'en' ? 'Take turns drawing and guessing' : 'Gantian menggambar, saling menebak')).toBeVisible()
+    await expect(page.getByText(locale === 'en' ? 'One draws, the other guesses' : 'Satu menggambar, satu menebak')).toBeVisible()
   }
   expect(errors).toEqual([])
 })

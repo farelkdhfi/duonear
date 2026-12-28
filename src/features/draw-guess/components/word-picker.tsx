@@ -1,58 +1,43 @@
 'use client'
 
-import { useTranslations, useLocale } from "next-intl";
-import { Loader2 } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { PageLoader } from '@/components/layout/page-loader'
+import { cardClass, type Surface } from '@/components/ui/card'
+import { ErrorState } from '@/components/ui/error-state'
+import { Notice } from '@/components/ui/notice'
+import { Tag } from '@/components/ui/tag'
+import { useSpace } from '@/features/relationship/space'
 import { useChooseDrawWord, useDrawChoices } from '../queries'
-import { Sparkle } from './ornaments'
 import type { DrawDifficulty } from '../types'
 
-const LABEL: Record<DrawDifficulty, { text: 'drawDifficultyEasy' | 'drawDifficultyMedium' | 'drawDifficultyHard'; cls: string }> = {
-  easy: { text: 'drawDifficultyEasy', cls: 'bg-emerald-500/10 text-emerald-400' },
-  medium: { text: 'drawDifficultyMedium', cls: 'bg-amber-500/10 text-amber-400' },
-  hard: { text: 'drawDifficultyHard', cls: 'bg-rose-500/10 text-rose-400' },
-}
+const surfaces: Record<DrawDifficulty, Surface> = { easy: 'blue', medium: 'plain', hard: 'pink' }
 
-export default function WordPicker({ roundId }: { roundId: string }) {
-  const featureText = useTranslations("featureUi");
-
-  const { data: choices, isLoading } = useDrawChoices(roundId, true, useLocale())
+export function WordPicker({ roundId }: { roundId: string }) {
+  const t = useTranslations('drawGuess')
+  const { partner } = useSpace()
+  const { data: choices, isLoading, refetch } = useDrawChoices(roundId, true, useLocale())
   const choose = useChooseDrawWord()
-
-  if (isLoading || !choices) {
-    return (
-      <div className="flex h-40 items-center justify-center">
-        <Loader2 className="animate-spin text-description" />
-      </div>
-    )
-  }
-
+  if (isLoading) return <PageLoader />
+  if (!choices) return <ErrorState title={t('errors.load')} onRetry={refetch} />
   return (
-    <div className="relative mx-auto w-full max-w-sm text-center">
-      <div className="pointer-events-none absolute left-1/2 top-0 size-56 -translate-x-1/2 -translate-y-1/3 rounded-full bg-pink-500/10 blur-[90px]" />
-      <Sparkle className="absolute -left-1 top-0 size-3 animate-twinkle text-pink-300/70 motion-reduce:animate-none" />
-      <Sparkle className="absolute -right-1 top-6 size-4 animate-twinkle text-blue-300/70 motion-reduce:animate-none" style={{ animationDelay: '1s' }} />
-
-      <p className="relative text-[10px] font-semibold uppercase tracking-[0.18em] text-description">{featureText("yourTurnToDraw")}</p>
-      <h2 className="relative mt-2 text-2xl font-semibold tracking-[-0.03em] text-secondary">{featureText("chooseAWord")}</h2>
-      <p className="relative mx-auto mt-2 max-w-xs text-xs leading-5 text-description">{featureText("yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose")}</p>
-
-      <div className="relative mt-7 grid gap-3">
-        {choices.map((c, i) => (
+    <div className="mx-auto max-w-[860px]">
+      <h1 className="text-center text-[clamp(30px,5vw,46px)] font-semibold leading-[1.05] tracking-[-0.04em]">{t('picker.title')}</h1>
+      <p className="mx-auto mt-3 max-w-[46ch] text-center text-[16px] leading-[1.5] text-soft">{t('picker.description', { name: partner.name })}</p>
+      <div className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
+        {choices.map((choice) => (
           <button
-            key={c.word_id}
+            key={choice.word_id}
             type="button"
             disabled={choose.isPending}
-            onClick={() => choose.mutate({ roundId, wordId: c.word_id })}
-            className="flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-subprimary px-4 py-4 text-left transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-subprimary/80 disabled:opacity-50"
+            onClick={() => choose.mutate({ roundId, wordId: choice.word_id })}
+            className={cardClass(surfaces[choice.difficulty], 'flex items-center justify-between gap-4 p-6 text-left transition duration-200 enabled:hover:-translate-y-1 enabled:hover:brightness-125 enabled:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush disabled:opacity-60 sm:min-h-[200px] sm:flex-col-reverse sm:items-start')}
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-xs font-semibold text-description">{i + 1}</span>
-            <span className="min-w-0 flex-1 truncate text-base font-semibold capitalize text-secondary">{c.word}</span>
-            <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${LABEL[c.difficulty].cls}`}>{featureText(LABEL[c.difficulty].text)}</span>
+            <span className="min-w-0 break-words text-[26px] font-semibold leading-tight tracking-[-0.03em]">{choice.word}</span>
+            <Tag>{t(`difficulty.${choice.difficulty}`)}</Tag>
           </button>
         ))}
       </div>
-
-      {choose.isError && <p className="relative mt-3 text-xs text-rose-500">{featureText("failedToChooseAWordTryAgain")}</p>}
+      {choose.error && <div className="mt-5"><Notice tone="error">{t('errors.choose')}</Notice></div>}
     </div>
   )
 }

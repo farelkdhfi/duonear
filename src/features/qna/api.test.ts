@@ -97,7 +97,7 @@ describe('qna API', () => {
   })
   it('getSessionDetail handles empty data', async () => {
     db.rpc.mockResolvedValue({data:[],error:null})
-    expect(await api.getSessionDetail('s')).toEqual(undefined)
+    expect(await api.getSessionDetail('s')).toBeNull()
   })
   it('uses default pagination', async () => {
     db.rpc.mockResolvedValue({data:[],error:null})
