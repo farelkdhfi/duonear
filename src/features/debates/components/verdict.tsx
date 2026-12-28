@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import type { DebateMessage } from '../types'
-import { MediatorImage } from './mediator-image'
+import { MediatorImage } from '@/components/fluffy/mediator-image'
 import { PointList } from './point-list'
 
 /** The last word of a debate. The only light card in the room, so nobody misses it. */

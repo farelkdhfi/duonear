@@ -21,7 +21,7 @@ import { getDebateErrorKey } from '../errors'
 import { useDebates, useDeleteDebate } from '../queries'
 import type { Debate } from '../types'
 import { CreateDebateDialog } from './create-debate-dialog'
-import { MediatorImage } from './mediator-image'
+import { MediatorImage } from '@/components/fluffy/mediator-image'
 import { StatusTag } from './status-tag'
 
 const PAGE_SIZE = 12

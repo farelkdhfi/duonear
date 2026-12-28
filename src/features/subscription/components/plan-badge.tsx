@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useHydrated } from '../use-hydrated'
+import { useHydrated } from '@/lib/use-hydrated'
 import { Crown, Sparkles, AlertTriangle, ChevronRight } from 'lucide-react'
 import { useMySubscription } from '../queries'
 import {
@@ -23,7 +23,7 @@ interface PlanBadgeProps {
 }
 
 export function PlanBadge({ onNavigate }: PlanBadgeProps) {
-  const t = useTranslations('featureUi')
+  const t = useTranslations('subscription.badge')
 
   const { data: subscription, isLoading } = useMySubscription()
 
@@ -54,7 +54,7 @@ export function PlanBadge({ onNavigate }: PlanBadgeProps) {
             name: 'DUONEAR+',
             note: t(planType === 'pro' ? 'proActive' : 'plusActive'),
           }
-        : { look: 'free' as const, icon: Sparkles, name: 'Free', note: t('upgradeToUnlockMore') }
+        : { look: 'free' as const, icon: Sparkles, name: 'Free', note: t('upgrade') }
 
   return (
     <Link

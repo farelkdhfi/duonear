@@ -54,6 +54,11 @@ describe('ChatInput', () => {
     expect(screen.getByText('Limit reached')).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
+  it('starts with a picked example that can still be changed', () => {
+    render(<ChatInput onSend={vi.fn()} isSending={false} initialText="How are we?" />)
+    expect(screen.getByRole('textbox')).toHaveValue('How are we?')
+    expect(screen.getByRole('button', { name: 'Kirim pesan' })).toBeEnabled()
+  })
   it('renders the English input labels', () => {
     render(<ChatInput onSend={vi.fn()} isSending={false} />, 'en')
     expect(screen.getByPlaceholderText('Ask something...')).toBeInTheDocument()

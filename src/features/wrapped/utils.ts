@@ -64,22 +64,6 @@ export const milestoneLabels: Record<MilestoneType, string> = {
   custom: "Custom",
 };
 
-export const moodEmoji: Record<string, string> = {
-  happy: "😄",
-  neutral: "😐",
-  sad: "😢",
-  tired: "😴",
-  stressed: "😩",
-};
-
-export const moodLabel: Record<string, string> = {
-  happy: "Bahagia",
-  neutral: "Biasa aja",
-  sad: "Sedih",
-  tired: "Capek",
-  stressed: "Stres",
-};
-
 export function summarizeGoalsForWrapped(
   goalsWithSavings: GoalWithSavings[]
 ): GoalsWrappedSummary {
@@ -116,17 +100,6 @@ export function formatRupiah(amount: number, locale = "id-ID"): string {
     maximumFractionDigits: 0,
   }).format(amount);
 }
-
-export const goalCategoryEmoji: Record<string, string> = {
-  wedding: "💍",
-  house: "🏠",
-  vacation: "🏖️",
-  education: "🎓",
-  business: "💼",
-  savings: "💰",
-  personal: "🎯",
-  other: "✨",
-};
 
 interface CompletedMeetupRow {
   distance_km: number | null;

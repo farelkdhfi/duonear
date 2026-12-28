@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 
 import QueryProvider from '@/providers/query-provider'
+import { inter } from '@/lib/inter'
 import { TimezoneSync } from '@/i18n/timezone-sync'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body>
+      <body className={`${inter.className} bg-primary text-white antialiased`}>
         <NextIntlClientProvider>
           <TimezoneSync />
           <QueryProvider>{children}</QueryProvider>

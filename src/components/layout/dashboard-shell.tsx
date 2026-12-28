@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
-import { inter } from '@/lib/inter'
 import { AppMenu } from './app-menu'
 import { BottomNav } from './bottom-nav'
 import { Brand } from './brand'
@@ -12,7 +11,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const t = useTranslations('nav')
   const [menuOpen, setMenuOpen] = useState(false)
   return (
-    <div className={`${inter.className} flex min-h-svh bg-primary text-white antialiased`}>
+    <div className="flex min-h-svh">
       <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col gap-5 overflow-y-auto px-3 pt-6 [scrollbar-width:none] md:flex">
         <div className="px-4">
           <Brand href="/dashboard" label={t('home')} />

@@ -10,16 +10,17 @@ import pinkSad from '@/assets/fluffy/moods/pink-sad.webp'
 import pinkStressed from '@/assets/fluffy/moods/pink-stressed.webp'
 import pinkTired from '@/assets/fluffy/moods/pink-tired.webp'
 
-const images = {
+/** For the shared cards, which need plain images. */
+export const moodImages = {
   pink: { happy: pinkHappy, neutral: pinkNeutral, sad: pinkSad, tired: pinkTired, stressed: pinkStressed },
   blue: { happy: blueHappy, neutral: blueNeutral, sad: blueSad, tired: blueTired, stressed: blueStressed },
 }
 
 /** A still picture of one character in a certain mood. The mood is named next to it, so it has no alt text. */
 export function MoodImage({ tone, mood, className = '' }: {
-  tone: keyof typeof images
-  mood: keyof typeof images.pink
+  tone: keyof typeof moodImages
+  mood: keyof typeof moodImages.pink
   className?: string
 }) {
-  return <Image src={images[tone][mood]} alt="" sizes="104px" draggable={false} className={`h-auto select-none ${className}`} />
+  return <Image src={moodImages[tone][mood]} alt="" sizes="104px" draggable={false} className={`h-auto select-none ${className}`} />
 }

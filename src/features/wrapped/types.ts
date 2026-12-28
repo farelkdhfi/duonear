@@ -56,7 +56,6 @@ export interface WrappedPreference {
 export interface WrappedTemplateInfo {
   id: WrappedTemplateId;
   name: string;
-  description: string;
   minPlan: WrappedPlanAccess;
   supportsCustomColor: boolean;
 }
