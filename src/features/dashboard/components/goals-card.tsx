@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import wink from '@/assets/fluffy/blue-wink.webp'
 import { Meter } from '@/components/ui/meter'
 import { useGoalsWithSavingsSummary } from '@/features/savings/queries'
+import { percentOf, sumSavings } from '@/features/savings/totals'
 import { useRupiah } from '@/lib/use-rupiah'
 import { SummaryCard } from './summary-card'
 
@@ -13,10 +14,7 @@ export function GoalsCard({ relationshipId }: { relationshipId: string }) {
   const t = useTranslations('dashboard.goals')
   const { rupiahCompact } = useRupiah()
   const query = useGoalsWithSavingsSummary(relationshipId)
-  const goals = (query.data ?? []).map((goal) => ({
-    ...goal,
-    saved: goal.savings.reduce((sum, saving) => sum + saving.amount, 0),
-  }))
+  const goals = (query.data ?? []).map((goal) => ({ ...goal, saved: sumSavings(goal.savings, '').total }))
   const total = goals.reduce((sum, goal) => sum + goal.saved, 0)
   const withTarget = goals.filter((goal) => goal.target_amount).slice(0, MAX_GOALS)
   return (
@@ -30,7 +28,7 @@ export function GoalsCard({ relationshipId }: { relationshipId: string }) {
             label={goal.title}
             value={goal.saved}
             max={goal.target_amount ?? 0}
-            text={`${Math.min(100, Math.round((goal.saved / (goal.target_amount ?? 1)) * 100))}%`}
+            text={`${percentOf(goal.saved, goal.target_amount)}%`}
             tone="blue"
           />
         ))}

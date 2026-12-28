@@ -70,7 +70,7 @@ export function SelectField({ id, label, hint, error, options, className = '', .
 
 export function Toggle({ label, hint, ...props }: Omit<ComponentProps<'input'>, 'type'> & { label: string; hint?: string }) {
   return (
-    <label className="flex min-h-13 cursor-pointer items-center justify-between gap-4 rounded-[26px] bg-white/[0.07] py-2 pl-5 pr-3 transition hover:bg-white/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blush">
+    <label className="relative flex min-h-13 cursor-pointer items-center justify-between gap-4 rounded-[26px] bg-white/[0.07] py-2 pl-5 pr-3 transition hover:bg-white/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blush">
       <span>
         <span className="block text-[16px] leading-tight">{label}</span>
         {hint && <span className="text-[14px] text-faint">{hint}</span>}
