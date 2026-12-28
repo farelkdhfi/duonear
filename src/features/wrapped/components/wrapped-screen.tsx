@@ -96,12 +96,12 @@ function Studio({ name, story, saved, plan }: { name: string; story: Story; save
   }
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-12">
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)] xl:gap-12">
       <div className="lg:sticky lg:top-9">
         <ScaledCard {...CARD} cardRef={picture.cardRef} className="mx-auto rounded-[32px] max-lg:!max-w-[320px]">
           <WrappedCard name={name} story={story} {...choices} />
         </ScaledCard>
-        <div className="mt-5 flex justify-center gap-2"><PictureButtons picture={picture} /></div>
+        <div className="mt-5 flex flex-wrap justify-center gap-2"><PictureButtons picture={picture} /></div>
         {picture.status === 'failed' && <div className="mt-4"><Notice tone="error">{ts('failed')}</Notice></div>}
       </div>
 
@@ -176,7 +176,7 @@ function TemplateButton({ template, isSelected, isLocked, onSelect, onLocked, ch
   children: React.ReactNode
 }) {
   return (
-    <button type="button" aria-pressed={isSelected} onClick={isLocked ? onLocked : onSelect} className="group min-w-0 text-left text-soft transition hover:text-white focus-visible:outline-none aria-pressed:text-white">
+    <button type="button" aria-pressed={isSelected} onClick={isLocked ? onLocked : onSelect} className="group min-w-0 self-start text-left text-soft transition hover:text-white focus-visible:outline-none aria-pressed:text-white">
       <span aria-hidden className="relative block rounded-[22px] outline-2 outline-offset-3 outline-transparent transition duration-200 group-hover:-translate-y-1 group-focus-visible:outline-blush group-aria-pressed:outline-white">
         <ScaledCard {...CARD} className={`rounded-[22px] ${isLocked ? 'opacity-45' : ''}`}>{children}</ScaledCard>
         {isLocked && <span className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-black/60 text-white"><Lock size={15} /></span>}
