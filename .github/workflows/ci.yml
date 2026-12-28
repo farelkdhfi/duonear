@@ -103,8 +103,31 @@ jobs:
       - name: Start local Supabase
         run: npx --no-install supabase start
 
+      # Pinned, so a change in PayRecon cannot break this pipeline unnoticed.
+      - name: Checkout PayRecon
+        uses: actions/checkout@v6
+        with:
+          repository: farelkdhfi/payrecon
+          ref: 5e9d04866fb903f9d7f8015db0c40aa852f29ebb
+          path: payrecon
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: payrecon/go.mod
+          cache-dependency-path: payrecon/go.sum
+
+      - name: Start PayRecon with a fake Mayar server
+        run: ./scripts/start-payrecon.sh payrecon "$GITHUB_ENV"
+
       - name: Run database integration tests
         run: npm run test:integration
+        env:
+          PAYRECON_TEST_REQUIRED: 'true'
+
+      - name: Show PayRecon logs
+        if: failure()
+        run: cat "$PAYRECON_TEST_LOG"
 
       - name: Stop local Supabase
         if: always()
