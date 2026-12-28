@@ -6,7 +6,7 @@ import { Check, Copy } from 'lucide-react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import remarkGfm from 'remark-gfm'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
+import { AiMark } from '@/components/ai-wave/ai-mark'
 import type { AiAssistantMessage } from '../types'
 
 const COPIED_MS = 1800
@@ -55,7 +55,7 @@ function Answer({ message }: { message: AiAssistantMessage }) {
 
   return (
     <div className="flex items-start gap-3">
-      <MediatorImage look="happy" className="w-10 sm:w-12" />
+      <AiMark className="w-10 sm:w-12" />
       <div className="min-w-0 flex-1 pt-1.5">
         <div className={prose}><ReactMarkdown remarkPlugins={plugins} components={components}>{message.content}</ReactMarkdown></div>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-faint">

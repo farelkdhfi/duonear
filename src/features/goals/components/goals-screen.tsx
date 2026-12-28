@@ -1,13 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useFormatter, useTranslations } from 'next-intl'
 import { Plus } from 'lucide-react'
-import wink from '@/assets/fluffy/blue-wink.webp'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
+import { ObjectImage } from '@/components/objects/object-image'
 import { Button } from '@/components/ui/button'
 import { Card, cardClass } from '@/components/ui/card'
 import { ContributionBar } from '@/components/ui/contribution-bar'
@@ -51,7 +50,7 @@ export function GoalsScreen() {
       actions={data.length > 0 && <Button onClick={add}><Plus size={18} aria-hidden />{t('page.create')}</Button>}
     >
       {error ? <ErrorState title={t('page.loadError')} onRetry={refetch} />
-        : data.length === 0 ? <EmptyState stacked image={wink} title={t('empty.title')} description={t('empty.description')} action={<Button onClick={add}>{t('page.create')}</Button>} />
+        : data.length === 0 ? <EmptyState stacked object="target" title={t('empty.title')} description={t('empty.description')} action={<Button onClick={add}>{t('page.create')}</Button>} />
         : (
           <div className="space-y-6">
             <Card surface="blue" className="flex items-end justify-between gap-6 overflow-hidden p-6 sm:p-8">
@@ -60,7 +59,7 @@ export function GoalsScreen() {
                 <p className="mb-5 mt-1 break-words text-[clamp(36px,5.5vw,64px)] font-semibold leading-none tracking-[-0.045em] tabular-nums">{rupiah(all.total)}</p>
                 <ContributionBar parts={all.parts} max={all.total} />
               </div>
-              <Image src={wink} alt="" sizes="176px" className="-mb-8 hidden h-auto w-40 shrink-0 select-none sm:block" />
+              <ObjectImage name="coins" className="-my-2 hidden w-36 sm:block" />
             </Card>
             {data.length > 2 && (
               <Segmented

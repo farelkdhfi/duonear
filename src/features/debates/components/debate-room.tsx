@@ -3,6 +3,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowLeft } from 'lucide-react'
+import { AiMark } from '@/components/ai-wave/ai-mark'
+import { AiWave } from '@/components/ai-wave/ai-wave'
 import { BackLink, PageFrame } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Avatar } from '@/components/ui/avatar'
@@ -17,7 +19,6 @@ import type { Debate, DebateMessage } from '../types'
 import { useIsProcessing } from '../use-is-processing'
 import { ChatBubble } from './chat-bubble'
 import { Composer } from './composer'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
 import { MediatorNote, MediatorThinking } from './mediator-note'
 import { StatusTag } from './status-tag'
 import { Verdict } from './verdict'
@@ -71,7 +72,7 @@ function Room({ debate, messages }: { debate: Debate; messages: DebateMessage[] 
     <div className="fixed inset-0 flex h-dvh flex-col">
       <header className="flex shrink-0 items-center gap-3 border-b border-white/[0.07] px-3 py-3 sm:px-5">
         <ButtonLink href="/debates" variant="quiet" size="icon" aria-label={t('room.backToList')}><ArrowLeft size={18} aria-hidden /></ButtonLink>
-        <MediatorImage look={debate.ai_persona} className="w-10" />
+        <AiMark look={debate.ai_persona} className="w-10" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[16px] font-semibold leading-tight">{debate.title}</p>
           <p className="truncate text-[14px] text-soft">{t('room.mediator', { persona: t(`personas.${debate.ai_persona}.label`) })}</p>
@@ -94,7 +95,7 @@ function Room({ debate, messages }: { debate: Debate; messages: DebateMessage[] 
                 <div ref={isLast ? lastItem : undefined} className="scroll-m-5">
                   {message.role === 'user'
                     ? <ChatBubble message={message} person={personOf(message.sender_id)} isMine={message.sender_id === you.id} continues={!isNewDay && previous.role === 'user' && previous.sender_id === message.sender_id} />
-                    : message.is_final_verdict ? <Verdict message={message} />
+                    : message.is_final_verdict ? <Verdict message={message} persona={debate.ai_persona} />
                     : <MediatorNote message={message} persona={debate.ai_persona} />}
                 </div>
               </Fragment>
@@ -103,6 +104,7 @@ function Room({ debate, messages }: { debate: Debate; messages: DebateMessage[] 
           {isThinking && (
             <div ref={lastItem} className="scroll-m-5">
               <MediatorThinking
+                persona={debate.ai_persona}
                 text={isAwaitingVerdict ? t('thinking.verdict') : requester && requester.id !== you.id ? t('thinking.invited', { name: requester.name }) : t('thinking.comment')}
                 // Asking for the verdict happens by itself. This is for when that got lost.
                 onRetry={isAwaitingVerdict && !isProcessing && !verdict.isPending ? () => verdict.mutate({ debateId: debate.id, mode: 'final_verdict' }) : undefined}
@@ -141,7 +143,7 @@ function Opening({ debate, isEmpty }: { debate: Debate; isEmpty: boolean }) {
     <div className={`flex flex-col items-center px-2 text-center ${isEmpty ? 'my-auto' : 'pb-4 pt-6'}`}>
       <div className="flex items-end">
         <Avatar name={partner.name} url={partner.avatarUrl} tone={partner.tone} className="-mr-3 size-14 text-[20px] motion-safe:animate-pop" />
-        <MediatorImage look={debate.ai_persona} className="relative z-10 w-28 motion-safe:animate-deal" />
+        <AiWave look={debate.ai_persona} energy={0.55} className="relative z-10 w-36 motion-safe:animate-deal sm:w-40" />
         <Avatar name={you.name} url={you.avatarUrl} tone={you.tone} className="-ml-3 size-14 text-[20px] motion-safe:animate-pop" />
       </div>
       <h1 className="mt-5 max-w-[22ch] text-balance break-words text-[clamp(26px,4vw,38px)] font-semibold leading-[1.15] tracking-[-0.035em]">{debate.title}</h1>

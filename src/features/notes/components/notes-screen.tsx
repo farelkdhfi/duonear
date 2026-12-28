@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Check, Pin, Plus, Star, type LucideIcon } from 'lucide-react'
-import curious from '@/assets/fluffy/blue-curious.webp'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
@@ -39,7 +38,7 @@ export function NotesScreen() {
       actions={notes.length > 0 && <Button onClick={add}><Plus size={18} aria-hidden />{t('board.writeNew')}</Button>}
     >
       {error ? <ErrorState title={t(`errors.${getNoteErrorKey(error)}`)} onRetry={refetch} />
-        : notes.length === 0 ? <EmptyState stacked image={curious} title={t('board.emptyTitle')} description={t('board.emptyDescription')} action={<Button onClick={add}>{t('board.writeNew')}</Button>} />
+        : notes.length === 0 ? <EmptyState stacked object="notebook" title={t('board.emptyTitle')} description={t('board.emptyDescription')} action={<Button onClick={add}>{t('board.writeNew')}</Button>} />
         : (
           <>
             {favorites.length > 0 && (

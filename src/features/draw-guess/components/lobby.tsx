@@ -3,10 +3,8 @@
 import { useState } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 import { Share2 } from 'lucide-react'
-import { FluffyPair, useFluffySlot } from '@/components/fluffy/fluffy-stage'
-import { useFeelings } from '@/components/fluffy/use-feelings'
-import type { FaceName } from '@/components/fluffy/faces'
 import { Page } from '@/components/layout/page'
+import { ObjectImage } from '@/components/objects/object-image'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Meter } from '@/components/ui/meter'
@@ -15,19 +13,15 @@ import { useSpace } from '@/features/relationship/space'
 import { useDrawChemistry, useStartDrawSession } from '../queries'
 import { ChemistryShare } from './chemistry-share'
 
-const PLAYFUL: FaceName[] = ['cheeky', 'curious', 'giggle', 'wink', 'happy']
-
 export const allWordsSolved = (error: Error | null) => !!error?.message.includes('ALL_WORDS_SOLVED')
 
 export function Lobby() {
   const t = useTranslations('drawGuess')
   const format = useFormatter()
   const { partner, hasPartner } = useSpace()
-  const slot = useFluffySlot()
   const { data: chemistry } = useDrawChemistry()
   const start = useStartDrawSession()
   const [isSharing, setIsSharing] = useState(false)
-  useFeelings(PLAYFUL, PLAYFUL)
 
   const total = chemistry?.words_total ?? 0
   const solved = total - (chemistry?.words_remaining ?? 0)
@@ -36,9 +30,7 @@ export function Lobby() {
     <Page title={t('title')} description={t('description')}>
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-[1.7fr_1fr]">
         <Card className="flex flex-col p-5 text-center sm:p-8">
-          <div className="relative min-h-[clamp(200px,34svh,340px)] flex-1">
-            <FluffyPair slotRef={slot.ref} alt={t('alt')} priority className="inset-0" />
-          </div>
+          <ObjectImage name="palette" sizes="320px" priority className="m-auto w-[clamp(190px,34svh,320px)]" />
           <h2 className="mt-4 text-balance text-[clamp(24px,3vw,32px)] font-semibold leading-[1.15] tracking-[-0.035em]">{t('lobby.title')}</h2>
           <p className="mx-auto mt-2 max-w-[46ch] text-[16px] leading-[1.5] text-soft">
             {isAllSolved ? t('allSolved') : hasPartner ? t('lobby.howTo', { name: partner.name }) : t('lobby.needsPartner')}

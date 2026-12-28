@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Lock } from 'lucide-react'
-import duo from '@/assets/fluffy/duo.webp'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Button, ButtonLink } from '@/components/ui/button'
@@ -32,7 +31,7 @@ export function WrappedScreen() {
   if (relationship.started_at) return <Wrapped name={relationship.name} startedAt={relationship.started_at} />
   return (
     <Page title={t('title')} description={t('description')}>
-      <EmptyState stacked image={duo} title={t('noDate.title')} description={t('noDate.description')} action={<ButtonLink href="/profile">{t('noDate.action')}</ButtonLink>} />
+      <EmptyState stacked object="calendar" title={t('noDate.title')} description={t('noDate.description')} action={<ButtonLink href="/profile">{t('noDate.action')}</ButtonLink>} />
     </Page>
   )
 }

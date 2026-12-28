@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import curious from '@/assets/fluffy/blue-curious.webp'
 import { PageFrame, BackLink } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { ButtonLink } from '@/components/ui/button'
@@ -37,7 +36,7 @@ export function SessionScreen() {
         : (
           <EmptyState
             stacked
-            image={curious}
+            object="bubbles"
             title={t('session.endedTitle')}
             description={t('session.endedBody')}
             action={<ButtonLink href="/qna">{t('session.backCta')}</ButtonLink>}

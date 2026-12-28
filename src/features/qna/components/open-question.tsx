@@ -1,11 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { RefreshCw } from 'lucide-react'
-import pinkHello from '@/assets/fluffy/pink-hello.webp'
-import pinkPout from '@/assets/fluffy/pink-pout.webp'
+import { ObjectImage } from '@/components/objects/object-image'
 import { Button } from '@/components/ui/button'
 import { TextArea } from '@/components/ui/field'
 import { Notice } from '@/components/ui/notice'
@@ -45,7 +43,7 @@ export function OpenQuestion({ session }: { session: ActiveQnaSession }) {
         </AnswerCard>
         <AnswerCard person={partner}>
           <div className="my-auto flex items-center gap-5">
-            <Image src={partnerAnswered ? pinkHello : pinkPout} alt="" sizes="120px" draggable={false} className="h-auto w-24 shrink-0 select-none motion-safe:animate-[bob_3.6s_ease-in-out_infinite]" />
+            <ObjectImage name={partnerAnswered ? 'envelope' : 'hourglass'} sizes="96px" className="w-24" />
             <p role="status" className="text-[16px] leading-[1.5] text-[#e3cdd8]">
               {t(partnerAnswered ? 'answer.partnerAnswered' : session.my_answer === null ? 'answer.partnerThinking' : 'answer.waitingPartner', { name: partner.name })}
             </p>

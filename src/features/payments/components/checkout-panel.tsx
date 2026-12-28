@@ -1,12 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
-import curious from '@/assets/fluffy/blue-curious.webp'
-import duo from '@/assets/fluffy/duo.webp'
+import { ObjectImage } from '@/components/objects/object-image'
 import { Button, buttonClass } from '@/components/ui/button'
 import { TextField } from '@/components/ui/field'
 import { Notice } from '@/components/ui/notice'
@@ -76,7 +74,7 @@ export default function CheckoutPanel({ plan, onBack, onClose }: Props) {
   if (isPaid) {
     return (
       <div role="status" className="pb-3 text-center">
-        <Image src={duo} alt="" sizes="176px" className="mx-auto h-auto w-44 motion-safe:animate-deal" />
+        <ObjectImage name="gift" className="mx-auto w-40" />
         <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.03em]">{t('paid.title')}</h3>
         <p className="mt-1.5 text-[16px] leading-[1.5] text-soft">{t('paid.description', { plan: NAMES[plan] })}</p>
       </div>
@@ -95,7 +93,7 @@ export default function CheckoutPanel({ plan, onBack, onClose }: Props) {
   if (order) {
     return (
       <div role="status" className="pb-3 text-center">
-        <Image src={curious} alt="" sizes="128px" className="mx-auto h-auto w-32 motion-safe:animate-[bob_2.4s_ease-in-out_infinite]" />
+        <ObjectImage name="hourglass" className="mx-auto w-32" />
         <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.03em]">{t('waiting.title')}</h3>
         <p className="mt-1.5 text-[16px] leading-[1.5] text-soft">{t('waiting.description')}</p>
         <a href={order.url} target="_blank" rel="noopener noreferrer" className={buttonClass({ className: 'mt-6' })}>{t('waiting.open')}<ExternalLink size={16} aria-hidden /></a>

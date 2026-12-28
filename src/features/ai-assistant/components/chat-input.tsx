@@ -17,9 +17,9 @@ export function ChatInput({ onSend, isSending, initialText = '', disabled, disab
   const [text, setText] = useState(initialText)
   if (disabled) {
     return (
-      <div role="status" className="rounded-[26px] bg-surface-cream px-5 py-4 text-center">
+      <div role="status" className="rounded-[26px] bg-surface-lilac px-5 py-4 text-center">
         <p className="text-[16px] font-semibold">{t('limitReached')}</p>
-        {disabledMessage && <p className="mt-0.5 text-[14px] text-[#d9cfc0]">{disabledMessage}</p>}
+        {disabledMessage && <p className="mt-0.5 text-[14px] text-[#cfc6e0]">{disabledMessage}</p>}
       </div>
     )
   }

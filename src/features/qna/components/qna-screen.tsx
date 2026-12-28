@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import duo from '@/assets/fluffy/duo.webp'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { ButtonLink } from '@/components/ui/button'
@@ -45,7 +44,7 @@ export function QnaScreen() {
               <Card surface={partnerWaits ? 'pink' : 'plain'} className="p-6 sm:p-10">
                 <EmptyState
                   stacked
-                  image={duo}
+                  object="bubbles"
                   title={partnerWaits ? t('menu.waitingTitle', { name: partner.name }) : t('menu.continueTitle')}
                   description={t(partnerWaits ? 'menu.waitingBody' : 'menu.continueBody')}
                   action={<ButtonLink href="/qna/session" size="lg">{t('menu.continueCta')}</ButtonLink>}
