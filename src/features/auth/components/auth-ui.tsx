@@ -4,6 +4,7 @@ import { useState, type ComponentProps, type ReactNode } from 'react'
 import { Eye, EyeOff, type LucideIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
+import { Field, fieldProps, inputClass } from '@/components/ui/field'
 
 interface FieldProps extends ComponentProps<'input'> {
   id: string
@@ -13,30 +14,22 @@ interface FieldProps extends ComponentProps<'input'> {
 }
 
 export function AuthField({ id, icon: Icon, label, error, children, className = '', ...props }: FieldProps & { children?: ReactNode }) {
+  const info = { id, label, error }
   return (
-    <div>
-      {label && <label htmlFor={id} className="mb-2 block text-[14px] font-medium text-[#c4bfc8]">{label}</label>}
+    <Field {...info}>
       <div data-field className="relative">
         <Icon size={18} aria-hidden className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-faint" />
-        {/* 16px text keeps iPhones from zooming in on focus. */}
-        <input
-          id={id}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-error` : undefined}
-          {...props}
-          className={`h-13 w-full rounded-full bg-white/[0.07] pl-13 pr-5 text-[16px] text-white outline-2 -outline-offset-2 outline-transparent transition placeholder:text-[#8f8b94] hover:bg-white/10 focus:outline-blush aria-invalid:outline-[#ff8fa8] ${className}`}
-        />
+        <input {...fieldProps(info)} {...props} className={`${inputClass} !pl-13 ${className}`} />
         {children}
       </div>
-      {error && <p id={`${id}-error`} className="mt-2 text-[14px] font-medium text-[#ff9db2]">{error}</p>}
-    </div>
+    </Field>
   )
 }
 
 export function PasswordField({ showLabel, hideLabel, ...props }: Omit<FieldProps, 'type'> & { showLabel: string; hideLabel: string }) {
   const [shown, setShown] = useState(false)
   return (
-    <AuthField {...props} type={shown ? 'text' : 'password'} placeholder="••••••••" className="pr-14">
+    <AuthField {...props} type={shown ? 'text' : 'password'} placeholder="••••••••" className="!pr-14">
       <button
         type="button"
         onClick={() => setShown(!shown)}

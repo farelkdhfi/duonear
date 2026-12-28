@@ -2,9 +2,10 @@ import type { ReactNode } from 'react'
 import type { StaticImageData } from 'next/image'
 import { useTranslations } from 'next-intl'
 import { ArrowRight } from 'lucide-react'
-import { Button, ButtonLink } from '@/components/ui/button'
+import { ButtonLink } from '@/components/ui/button'
 import { Card, type Surface } from '@/components/ui/card'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ErrorState } from '@/components/ui/error-state'
 import { Skeleton } from '@/components/ui/skeleton'
 
 interface SummaryCardProps {
@@ -22,7 +23,6 @@ interface SummaryCardProps {
 /** One feature on the dashboard, including its loading, error, and empty states. */
 export function SummaryCard({ name, href, surface, emptyImage, query, isEmpty, actions, children }: SummaryCardProps) {
   const t = useTranslations(`dashboard.${name}`)
-  const tc = useTranslations('common')
   return (
     <Card surface={surface} aria-busy={query.isLoading} className="flex min-h-[248px] flex-col p-5 sm:p-7">
       <div className="mb-5 flex min-h-10 items-center justify-between gap-3">
@@ -41,12 +41,7 @@ export function SummaryCard({ name, href, surface, emptyImage, query, isEmpty, a
           <Skeleton className="h-5 w-1/3" />
         </div>
       ) : query.error ? (
-        <div role="alert" className="my-auto">
-          <p className="text-[16px] font-medium">{t('loadError')}</p>
-          <Button variant="quiet" size="sm" className="mt-3" onClick={() => query.refetch?.()}>
-            {tc('tryAgain')}
-          </Button>
-        </div>
+        <ErrorState title={t('loadError')} onRetry={query.refetch} className="my-auto" />
       ) : isEmpty ? (
         <EmptyState
           image={emptyImage}

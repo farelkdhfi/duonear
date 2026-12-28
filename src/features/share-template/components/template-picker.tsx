@@ -1,388 +1,102 @@
-"use client";
+'use client'
 
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { Check, ChevronRight, Lock, Palette, Sparkles } from "lucide-react";
+import { useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { Check, Lock } from 'lucide-react'
+import { Button, ButtonLink } from '@/components/ui/button'
+import { useMySubscription } from '@/features/subscription/queries'
+import { getActivePlanType } from '@/features/subscription/utils'
+import { TEMPLATE_PRESETS } from '../presets'
+import { useTemplatePreference, useUpsertTemplatePreference } from '../queries'
+import { canAccessTemplate } from '../types'
 
-import {
-  TEMPLATE_PRESETS,
-} from "../presets";
+const DEFAULT_PRESET = 'sunset'
+const DEFAULT_COLORS = { from: '#ec4899', via: '#fb7185', to: '#fdba74' }
+const stops = ['from', 'via', 'to'] as const
 
-import {
-  canAccessTemplate,
-} from "../types";
-
-import type {
-  CountdownPlanAccess,
-} from "../types";
-
-import {
-  useTemplatePreference,
-  useUpsertTemplatePreference,
-} from "../queries";
-import { useMySubscription } from "@/features/subscription/queries";
-
-import { getActivePlanType } from "@/features/subscription/utils";
-
-interface TemplatePickerProps {
-  relationshipId: string;
-}
-
-export function TemplatePicker({
-  relationshipId,
-}: TemplatePickerProps) {
-  const featureText = useTranslations("featureUi");
-
-  const { data: subscription } = useMySubscription();
-  const { data: preference } =
-    useTemplatePreference(relationshipId);
-
-  const {
-    mutate: savePreference,
-    isPending,
-  } = useUpsertTemplatePreference();
-
-  const [customFrom, setCustomFrom] = useState(
-    preference?.custom_color_from ?? "#ec4899"
-  );
-
-  const [customVia, setCustomVia] = useState(
-    preference?.custom_color_via ?? "#fb7185"
-  );
-
-  const [customTo, setCustomTo] = useState(
-    preference?.custom_color_to ?? "#fdba74"
-  );
-
-  const currentPlan: CountdownPlanAccess =
-  getActivePlanType(subscription ?? null);
-
-  const canCustomize =
-    currentPlan !== "free";
-
-  const selectedPresetId =
-    preference?.preset_id ?? "sunset";
-
-  const isCustomMode =
-    preference?.template_mode === "custom";
-
-  function handleSelectPreset(
-    presetId: string,
-  ) {
-    const preset = TEMPLATE_PRESETS.find(
-      (item) => item.id === presetId,
-    );
-
-    if (!preset) {
-      return;
-    }
-
-    const hasAccess = canAccessTemplate(
-      preset,
-      currentPlan,
-    );
-
-    if (!hasAccess) {
-      return;
-    }
-
-    savePreference({
-      relationshipId,
-      templateMode: "preset",
-      presetId,
-    });
-  }
-
-  function handleApplyCustom() {
-    savePreference({
-      relationshipId,
-      templateMode: "custom",
-      presetId: selectedPresetId,
-      customColorFrom: customFrom,
-      customColorVia: customVia,
-      customColorTo: customTo,
-    });
+/** Chooses the colours of the shared cards. The choice is saved for both people. */
+export function TemplatePicker({ relationshipId }: { relationshipId: string }) {
+  const t = useTranslations('common.template')
+  const { data: subscription } = useMySubscription()
+  const { data: preference } = useTemplatePreference(relationshipId)
+  const save = useUpsertTemplatePreference()
+  const plan = getActivePlanType(subscription ?? null)
+  const presetId = preference?.preset_id ?? DEFAULT_PRESET
+  const isCustom = preference?.template_mode === 'custom'
+  const [draft, setDraft] = useState<Partial<typeof DEFAULT_COLORS>>({})
+  const colors = {
+    from: draft.from ?? preference?.custom_color_from ?? DEFAULT_COLORS.from,
+    via: draft.via ?? preference?.custom_color_via ?? DEFAULT_COLORS.via,
+    to: draft.to ?? preference?.custom_color_to ?? DEFAULT_COLORS.to,
   }
 
   return (
-    <section className="overflow-hidden rounded-[24px] border border-white/10 bg-primary shadow-[0_12px_40px_-24px_rgba(0,0,0,0.22)]">
-      {/* Header */}
-      <div className="border-b border-white/10 px-5 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-full bg-subprimary">
-              <Palette
-                size={14}
-                strokeWidth={1.7}
-                className="text-description"
-              />
-            </div>
-
-            <div>
-              <h3 className="text-[13px] font-semibold tracking-[-0.02em] text-secondary">{featureText("cardAppearance")}</h3>
-
-              <p className="mt-0.5 text-[10px] text-description">{featureText("chooseTheLookForYourCountdown")}</p>
-            </div>
-          </div>
-
-          {isCustomMode && (
-            <span className="rounded-full bg-subprimary px-2.5 py-1 text-[9px] font-medium text-description">{featureText("custom")}</span>
-          )}
-        </div>
-      </div>
-
-      {/* Presets */}
-      <div className="px-5 py-5">
-        <div className="mb-3 flex items-center justify-between">
-          <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-description">{featureText("presets")}</span>
-
-          <span className="text-[10px] text-description">
-            {TEMPLATE_PRESETS.length}{" "}{featureText("styles")}</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+    <div className="space-y-8">
+      <section>
+        <h3 className="text-[17px] font-semibold">{t('presets')}</h3>
+        <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
           {TEMPLATE_PRESETS.map((preset) => {
-            const isLocked =
-              !canAccessTemplate(
-                preset,
-                currentPlan,
-              );
-
-            const isSelected =
-              !isCustomMode &&
-              selectedPresetId === preset.id;
-
+            const isLocked = !canAccessTemplate(preset, plan)
+            const isSelected = !isCustom && presetId === preset.id
+            const Icon = isLocked ? Lock : isSelected ? Check : null
             return (
               <button
                 key={preset.id}
                 type="button"
-                disabled={isLocked || isPending}
-                onClick={() =>
-                  handleSelectPreset(preset.id)
-                }
-                className={`group relative overflow-hidden rounded-[16px] text-left transition-all duration-200 ${isSelected
-                  ? "ring-1 ring-secondary ring-offset-2 ring-offset-primary"
-                  : ""
-                  } ${isLocked
-                    ? "cursor-not-allowed"
-                    : "hover:-translate-y-0.5"
-                  }`}
+                disabled={isLocked || save.isPending}
+                aria-pressed={isSelected}
+                onClick={() => save.mutate({ relationshipId, templateMode: 'preset', presetId: preset.id })}
+                className="group text-left text-[14px] font-medium text-soft transition focus-visible:outline-none enabled:hover:text-white disabled:cursor-not-allowed aria-pressed:text-white"
               >
-                {/* Gradient preview */}
-                <div
-                  className={`relative h-[76px] overflow-hidden bg-gradient-to-br ${preset.gradientClass}`}
-                >
-                  {/* Soft overlay */}
-                  <div className="absolute inset-0 bg-white/[0.04]" />
-
-                  {/* Selection */}
-                  {isSelected && (
-                    <div className="absolute right-2.5 top-2.5 flex size-6 items-center justify-center rounded-full bg-white shadow-[0_4px_12px_-4px_rgba(0,0,0,0.3)]">
-                      <Check
-                        size={12}
-                        strokeWidth={2.5}
-                        className="text-[#171717]"
-                      />
-                    </div>
-                  )}
-
-                  {/* Lock */}
-                  {isLocked && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/[0.12] backdrop-blur-[1px]">
-                      <div className="flex size-7 items-center justify-center rounded-full bg-white/80 shadow-sm">
-                        <Lock
-                          size={12}
-                          strokeWidth={1.8}
-                          className="text-black/45"
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Label */}
-                <div
-                  className={`flex items-center justify-between border px-3 py-2.5 ${isSelected
-                    ? "border-white/10 bg-subprimary"
-                    : "border-white/10 bg-primary"
-                    }`}
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-[11px] font-medium text-secondary">
-                      {preset.name}
-                    </p>
-
-                    {preset.minPlan !== "free" && (
-                      <p className="mt-0.5 text-[9px] text-description">
-                        {preset.minPlan === "plus"
-                          ? "Plus"
-                          : "Pro"}
-                      </p>
-                    )}
-                  </div>
-
-                  {!isLocked && !isSelected && (
-                    <ChevronRight
-                      size={12}
-                      strokeWidth={1.7}
-                      className="shrink-0 text-description transition-transform group-hover:translate-x-0.5"
-                    />
-                  )}
-                </div>
+                <span className={`grid aspect-[4/3] place-items-center rounded-[18px] bg-linear-to-br outline-2 outline-offset-2 outline-transparent group-focus-visible:outline-blush group-aria-pressed:outline-white ${preset.gradientClass} ${isLocked ? 'opacity-40' : ''}`}>
+                  {Icon && <span className="grid size-8 place-items-center rounded-full bg-black/40 text-white"><Icon size={16} aria-hidden /></span>}
+                </span>
+                <span className="mt-2 block truncate">{preset.name}</span>
+                {isLocked && <span className="block text-[13px] text-faint">{preset.minPlan === 'plus' ? 'Plus' : 'Pro'}</span>}
               </button>
-            );
+            )
           })}
         </div>
-      </div>
+      </section>
 
-      {/* Custom */}
-      <div className="border-t border-white/10">
-        {canCustomize ? (
-          <div className="px-5 py-5">
-            <div className="mb-4 flex items-start justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Sparkles
-                    size={13}
-                    strokeWidth={1.7}
-                    className="text-description"
-                  />
-
-                  <p className="text-[11px] font-semibold text-secondary">{featureText("yourOwnPalette")}</p>
-                </div>
-
-                <p className="mt-1 text-[10px] leading-relaxed text-description">{featureText("createAGradientThatFeelsLikeYours")}</p>
-              </div>
-
-              {isCustomMode && (
-                <span className="shrink-0 text-[9px] font-medium text-description">{featureText("active")}</span>
-              )}
-            </div>
-
-            {/* Color controls */}
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                {
-                  label: featureText("start"),
-                  value: customFrom,
-                  onChange: setCustomFrom,
-                },
-                {
-                  label: featureText("middle"),
-                  value: customVia,
-                  onChange: setCustomVia,
-                },
-                {
-                  label: featureText("end"),
-                  value: customTo,
-                  onChange: setCustomTo,
-                },
-              ].map((color) => (
-                <label
-                  key={color.label}
-                  className="group cursor-pointer"
-                >
-                  <div className="mb-1.5 flex items-center justify-between px-0.5">
-                    <span className="text-[9px] font-medium text-description">
-                      {color.label}
-                    </span>
-
-                    <span className="font-mono text-[8px] uppercase text-description">
-                      {color.value}
-                    </span>
-                  </div>
-
-                  <div className="relative h-11 overflow-hidden rounded-xl border border-white/10 bg-subprimary transition group-hover:border-white/20">
-                    <div
-                      className="absolute inset-1 rounded-[9px]"
-                      style={{
-                        backgroundColor: color.value,
-                      }}
-                    />
-
-                    <input
-                      type="color"
-                      value={color.value}
-                      onChange={(e) =>
-                        color.onChange(e.target.value)
-                      }
-                      className="absolute inset-0 size-full cursor-pointer opacity-0"
-                    />
-                  </div>
+      <section>
+        <h3 className="text-[17px] font-semibold">{t('custom')}</h3>
+        {plan === 'free' ? (
+          <>
+            <p className="mt-1 text-[15px] leading-[1.5] text-soft">{t('customLocked')}</p>
+            <ButtonLink href="/subscription/plan" variant="quiet" size="sm" className="mt-3">{t('seePlans')}</ButtonLink>
+          </>
+        ) : (
+          <>
+            <div className="mt-3 grid grid-cols-3 gap-2.5">
+              {stops.map((stop) => (
+                <label key={stop} className="cursor-pointer text-[14px] text-soft">
+                  <span className="relative block h-14 rounded-[18px] outline-2 outline-offset-2 outline-transparent has-[:focus-visible]:outline-blush" style={{ backgroundColor: colors[stop] }}>
+                    <input type="color" value={colors[stop]} onChange={(event) => setDraft({ ...draft, [stop]: event.target.value })} className="absolute inset-0 size-full cursor-pointer opacity-0" />
+                  </span>
+                  <span className="mt-2 block">{t(stop)}</span>
                 </label>
               ))}
             </div>
-
-            {/* Preview */}
-            <div className="mt-4">
-              <div className="mb-1.5 flex items-center justify-between">
-                <span className="text-[9px] font-medium uppercase tracking-[0.1em] text-description">{featureText("preview")}</span>
-
-                <span className="text-[9px] text-description">
-                  9:16
-                </span>
-              </div>
-
-              <div className="relative h-24 overflow-hidden rounded-[16px] border border-white/10">
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage: `linear-gradient(to bottom right, ${customFrom}, ${customVia}, ${customTo})`,
-                  }}
-                />
-
-                <div className="absolute inset-0 bg-black/[0.04]" />
-
-                <div className="absolute bottom-3 left-3">
-                  <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-white/60">{featureText("nextMeetup")}</p>
-
-                  <p className="mt-0.5 text-sm font-semibold tracking-[-0.03em] text-white">{featureText("aLittleCloser")}</p>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleApplyCustom}
-              disabled={isPending}
-              className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-subprimary text-[11px] font-medium text-secondary transition hover:bg-subprimary disabled:cursor-not-allowed disabled:opacity-50"
+            <Button
+              variant="quiet"
+              size="sm"
+              className="mt-4"
+              disabled={save.isPending}
+              onClick={() => save.mutate({
+                relationshipId,
+                templateMode: 'custom',
+                presetId,
+                customColorFrom: colors.from,
+                customColorVia: colors.via,
+                customColorTo: colors.to,
+              })}
             >
-              {isPending
-                ? featureText("saving")
-                : featureText("applyCustomPalette")}
-
-              {!isPending && (
-                <ChevronRight
-                  size={13}
-                  strokeWidth={1.8}
-                />
-              )}
-            </button>
-          </div>
-        ) : (
-          <div className="px-5 py-5">
-            <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-subprimary p-4">
-              <div className="absolute -right-8 -top-8 size-24 rounded-full bg-pink-500/10 blur-2xl" />
-
-              <div className="relative flex items-start gap-3">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary shadow-sm ring-1 ring-white/10">
-                  <Lock
-                    size={12}
-                    strokeWidth={1.7}
-                    className="text-description"
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-secondary">{featureText("makeItYours")}</p>
-
-                  <p className="mt-1 text-[10px] leading-relaxed text-description">{featureText("unlockCustomColorsAndPremiumTemplatesWithDuonearPremium")}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+              {t('applyCustom')}
+            </Button>
+          </>
         )}
-      </div>
-    </section>
-  );
+      </section>
+    </div>
+  )
 }

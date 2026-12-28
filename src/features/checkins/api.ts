@@ -65,6 +65,18 @@ export async function getCheckinHistory(
   return data as DailyCheckin[]
 }
 
+/** Every check-in of both people between two dates, both included. */
+export async function getCheckinsBetween(relationshipId: string, from: string, to: string) {
+  const { data, error } = await createClient()
+    .from('daily_checkins')
+    .select('*')
+    .eq('relationship_id', relationshipId)
+    .gte('checkin_date', from)
+    .lte('checkin_date', to)
+  if (error) throw toCheckinError(error)
+  return data as DailyCheckin[]
+}
+
 export async function upsertCheckin({
   relationshipId,
   date,

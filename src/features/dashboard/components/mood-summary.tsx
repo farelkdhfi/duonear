@@ -1,9 +1,7 @@
 import { useTranslations } from 'next-intl'
-import { Meter } from '@/components/ui/meter'
 import { Skeleton } from '@/components/ui/skeleton'
+import { MoodMeters } from '@/features/checkins/components/mood-meters'
 import type { DailyCheckin } from '@/features/checkins/types'
-
-const MAX_SCORE = 10
 
 /** One person's mood, energy, and stress on the chosen day. */
 export function MoodSummary({ name, tone, checkin, isToday, isLoading }: {
@@ -23,11 +21,7 @@ export function MoodSummary({ name, tone, checkin, isToday, isLoading }: {
       ) : checkin ? (
         <>
           <p className={`text-[22px] font-semibold tracking-[-0.02em] ${tone === 'pink' ? 'text-blush' : 'text-mist'}`}>{tm(checkin.mood)}</p>
-          <div className="mt-3 space-y-2.5">
-            {(['energy', 'stress'] as const).map((stat) => (
-              <Meter key={stat} label={t(stat)} value={checkin[stat]} max={MAX_SCORE} text={`${checkin[stat]}/${MAX_SCORE}`} tone={tone} />
-            ))}
-          </div>
+          <div className="mt-3"><MoodMeters checkin={checkin} tone={tone} /></div>
         </>
       ) : (
         <p className="mt-0.5 text-[17px] font-medium">{t(isToday ? 'notYet' : 'none')}</p>

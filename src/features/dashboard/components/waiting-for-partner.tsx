@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Check, Copy, Loader2 } from 'lucide-react'
 import { FluffyPair, useFluffySlot } from '@/components/fluffy/fluffy-stage'
+import { PageFrame } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
 import { getRelationshipErrorKey } from '@/features/relationship/errors'
 import { useCancelPendingRelationship } from '@/features/relationship/queries'
-import { DashboardFrame } from './dashboard-frame'
 
 /** The two characters stand apart and wave until the partner joins. */
 export function WaitingForPartner({ name, inviteCode }: { name: string; inviteCode: string }) {
@@ -24,7 +24,7 @@ export function WaitingForPartner({ name, inviteCode }: { name: string; inviteCo
   }, [copied])
 
   return (
-    <DashboardFrame>
+    <PageFrame>
       <div className="flex flex-col items-center text-center">
         <h1 className="max-w-full text-balance break-words text-[clamp(38px,5vw,64px)] font-semibold leading-[1.02] tracking-[-0.045em]">{name}</h1>
         <p className="mt-4 max-w-[44ch] text-balance text-[16px] leading-[1.55] text-soft">{t('instruction')}</p>
@@ -44,7 +44,7 @@ export function WaitingForPartner({ name, inviteCode }: { name: string; inviteCo
         </div>
         <CancelRelationship name={name} />
       </div>
-    </DashboardFrame>
+    </PageFrame>
   )
 }
 

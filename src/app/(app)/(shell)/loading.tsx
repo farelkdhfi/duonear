@@ -1,9 +1,5 @@
+import { PageLoader } from '@/components/layout/page-loader'
+
 export default function Loading() {
-  return (
-    <div className="fixed inset-0 z-50 md:left-64">
-      <div className="flex h-dvh w-full items-center justify-center bg-primary">
-        <div className="h-5 w-5 animate-spin rounded-full border border-neutral-200 border-t-neutral-700" />
-      </div>
-    </div>
-  )
+  return <PageLoader />
 }

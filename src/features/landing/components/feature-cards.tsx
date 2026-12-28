@@ -10,7 +10,9 @@ import sad from '@/assets/emoticon/sad-fluffy.webp'
 import stressed from '@/assets/emoticon/stressed-fluffy.webp'
 import tired from '@/assets/emoticon/tired-fluffy.webp'
 import { cardClass, type Surface } from '@/components/ui/card'
+import { CountdownDigits } from '@/components/ui/countdown-digits'
 import { EventRow } from '@/components/ui/event-row'
+import { splitSeconds } from '@/lib/time-left'
 import { Reveal } from './reveal'
 
 function Card({ name, surface, className = '', children }: {
@@ -42,27 +44,11 @@ export function CountdownCard({ className }: { className?: string }) {
     const timer = setInterval(() => setLeft((value) => (value > 1 ? value - 1 : SAMPLE_SECONDS)), 1000)
     return () => clearInterval(timer)
   }, [])
-  const units = [
-    ['days', Math.floor(left / DAY)],
-    ['hours', Math.floor((left % DAY) / 3600)],
-    ['minutes', Math.floor((left % 3600) / 60)],
-    ['seconds', left % 60],
-  ] as const
   return (
     <Card name="countdown" surface="pink" className={className}>
       <div>
         <p className="text-[15px] font-medium text-blush sm:text-[16px]">{t('event')}</p>
-        {/* Reading every tick aloud would be noise, so assistive tech skips it. */}
-        <div aria-hidden className="mt-3 grid max-w-[620px] grid-cols-4 gap-2 sm:gap-6">
-          {units.map(([unit, value]) => (
-            <div key={unit}>
-              <p className="text-[clamp(38px,7vw,88px)] font-semibold leading-none tracking-[-0.05em] tabular-nums">
-                {String(value).padStart(2, '0')}
-              </p>
-              <p className="mt-2 text-[13px] text-soft sm:text-[15px]">{t(unit)}</p>
-            </div>
-          ))}
-        </div>
+        <CountdownDigits left={splitSeconds(left)} className="mt-3" />
       </div>
     </Card>
   )

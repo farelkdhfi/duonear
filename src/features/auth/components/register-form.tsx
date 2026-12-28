@@ -14,6 +14,7 @@ import { register as registerUser } from '../api'
 import { getAuthErrorKey } from '../errors'
 import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
+import { StepProgress } from '@/components/ui/step-progress'
 import { AuthField, GoogleButton, OrDivider, PasswordField } from './auth-ui'
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6
@@ -142,17 +143,7 @@ export default function RegisterForm() {
   return (
     <div>
       {step > 1 && (
-        <div className="mb-7 flex items-center gap-2">
-          <div aria-hidden className="flex flex-1 gap-1.5">
-            {Array.from({ length: totalSteps - 1 }, (_, index) => (
-              <span
-                key={index}
-                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${step >= index + 2 ? 'bg-blush' : 'bg-white/10'}`}
-              />
-            ))}
-          </div>
-          <span className="ml-2 text-[14px] tabular-nums text-soft">{step - 1} / {totalSteps - 1}</span>
-        </div>
+        <div className="mb-7"><StepProgress step={step - 1} total={totalSteps - 1} /></div>
       )}
 
       <h2 id="step-title" className="text-[22px] font-semibold leading-snug tracking-[-0.02em]">

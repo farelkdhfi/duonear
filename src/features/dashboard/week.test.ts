@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DailyCheckin } from '@/features/checkins/types'
 import { FACES } from '@/components/fluffy/faces'
-import { facesFor, MOOD_FACES } from './mood-faces'
+import { facesFor, MOOD_FACES } from '@/features/checkins/mood-faces'
 import { buildWeek, daysTogether } from './week'
 
 const checkin = (user_id: string, checkin_date: string, mood: DailyCheckin['mood'] = 'happy') =>
