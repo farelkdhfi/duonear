@@ -27,7 +27,7 @@ import type {
   WrappedPlanAccess,
   WrappedTemplateId,
 } from "../types";
-import { IconCustomizerSection } from "@/features/screen-time/components/icon-customizer-section";
+import { TierIconCard } from '@/features/screen-time/components/tier-icon-card'
 
 import { getActivePlanType } from "@/features/subscription/utils";
 
@@ -509,10 +509,7 @@ export function WrappedPreferencePicker({
             </div>
 
             <div className="mt-4">
-              <IconCustomizerSection
-                totalSeconds={screenTimeSummary.totalSeconds}
-                theme={screenTimeSummary.iconTheme}
-              />
+              <TierIconCard />
             </div>
           </section>
         )}

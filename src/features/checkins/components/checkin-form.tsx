@@ -100,7 +100,7 @@ export function CheckinForm({ date, existing, onMoodChange }: {
           {step === 0 && (
             <div className="grid grid-cols-5 gap-1.5">
               {MOODS.map((value) => (
-                <label key={value} className="flex cursor-pointer flex-col items-center gap-2 rounded-[22px] px-0.5 pb-3 pt-2.5 text-center text-[13px] font-medium leading-tight text-soft transition duration-200 hover:bg-white/[0.06] has-[:checked]:bg-white has-[:checked]:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blush sm:text-[14px]">
+                <label key={value} className="relative flex cursor-pointer flex-col items-center gap-2 rounded-[22px] px-0.5 pb-3 pt-2.5 text-center text-[13px] font-medium leading-tight text-soft transition duration-200 hover:bg-white/[0.06] has-[:checked]:bg-white has-[:checked]:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blush sm:text-[14px]">
                   <input type="radio" value={value} className="sr-only" {...register('mood', { onChange: () => onMoodChange(value) })} />
                   <MoodImage tone="blue" mood={value} className="w-full max-w-16" />
                   {tm(value)}

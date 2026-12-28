@@ -10,6 +10,7 @@ import sad from '@/assets/emoticon/sad-fluffy.webp'
 import stressed from '@/assets/emoticon/stressed-fluffy.webp'
 import tired from '@/assets/emoticon/tired-fluffy.webp'
 import { cardClass, type Surface } from '@/components/ui/card'
+import { ContributionBar } from '@/components/ui/contribution-bar'
 import { CountdownDigits } from '@/components/ui/countdown-digits'
 import { EventRow } from '@/components/ui/event-row'
 import { splitSeconds } from '@/lib/time-left'
@@ -124,15 +125,12 @@ export function SavingsCard({ className }: { className?: string }) {
         <p className="text-[15px] font-medium text-blush">{t('goal')}</p>
         <p className="mt-1 text-[32px] font-semibold leading-tight tracking-[-0.03em] tabular-nums">{t('saved')}</p>
         <p className="text-[14px] text-soft">{t('target')}</p>
-        {/* 700,000 and 550,000 out of 2,000,000. */}
-        <div aria-hidden className="mt-4 flex h-3.5 gap-[3px] overflow-hidden rounded-full bg-white/10">
-          <motion.span className="rounded-full bg-blush" initial={{ width: 0 }} whileInView={{ width: '35%' }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 }} />
-          <motion.span className="rounded-full bg-[#9ccbfb]" initial={{ width: 0 }} whileInView={{ width: '27.5%' }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.5 }} />
+        <div className="mt-4">
+          <ContributionBar
+            max={2_000_000}
+            parts={[{ label: t('partner'), amount: 550_000, tone: 'pink' }, { label: t('you'), amount: 700_000, tone: 'blue' }]}
+          />
         </div>
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-[#d2cdd5]">
-          <li className="flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-blush" />{t('you')}</li>
-          <li className="flex items-center gap-2"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#9ccbfb]" />{t('partner')}</li>
-        </ul>
       </div>
     </Card>
   )

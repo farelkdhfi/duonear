@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useFormatter, useTimeZone, useTranslations } from 'next-intl'
 import { FluffyPair, useFluffySlot } from '@/components/fluffy/fluffy-stage'
 import { useFeelings } from '@/components/fluffy/use-feelings'
@@ -17,7 +18,7 @@ import { WeekStrip } from './week-strip'
 /** Both of you as characters. They show how each one felt on the chosen day. */
 export function CoupleSection() {
   const t = useTranslations('dashboard')
-  const { relationship, you, partner } = useSpace()
+  const { relationship, you, hasName, partner } = useSpace()
   const format = useFormatter()
   const todayKey = zonedNow(useTimeZone()).dateKey
   const { data: checkins, isLoading } = useCheckinHistory(relationship.id)
@@ -40,6 +41,7 @@ export function CoupleSection() {
           <Avatar name={you.name} url={you.avatarUrl} tone="blue" className="size-9 ring-3 ring-primary" />
         </div>
         <p className="min-w-0 truncate text-[16px] font-medium">{t('couple.names', { partner: partner.name, you: you.name })}</p>
+        {!hasName && <Link href="/profile" className="shrink-0 rounded-full text-[15px] text-blush underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-blush">{t('couple.addName')}</Link>}
       </div>
 
       <h1 className="mt-4 text-balance text-[clamp(38px,5vw,64px)] font-semibold leading-[1.02] tracking-[-0.045em]">

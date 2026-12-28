@@ -22,6 +22,8 @@ export interface Person {
 interface Space {
   relationship: RelationshipDetails['relationship']
   you: Person & { id: string }
+  /** False until you fill in a name. */
+  hasName: boolean
   partner: Person
   hasPartner: boolean
   personOf: (userId: string | null | undefined) => Person
@@ -60,7 +62,7 @@ export function SpaceProvider({ loading = <PageLoader />, children }: { loading?
     const other = members.find((member) => member.user_id !== userId)
     const you = { id: userId, name: mine?.display_name || t('you'), avatarUrl: mine?.avatar_url ?? null, tone: 'blue' as const }
     const partner = { id: other?.user_id ?? null, name: other?.display_name || t('partner'), avatarUrl: other?.avatar_url ?? null, tone: 'pink' as const }
-    return { relationship, you, partner, hasPartner: !!other, personOf: (id) => (id === userId ? you : partner) }
+    return { relationship, you, hasName: !!mine?.display_name, partner, hasPartner: !!other, personOf: (id) => (id === userId ? you : partner) }
   }, [details.data, userId, t])
 
   if (details.error || profile.error) {

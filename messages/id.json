@@ -56,6 +56,17 @@
       "via": "Tengah",
       "to": "Akhir",
       "applyCustom": "Pakai warna ini"
+    },
+    "ago": {
+      "now": "baru saja",
+      "minutes": "{count} menit lalu",
+      "hours": "{count} jam lalu",
+      "days": "{count} hari lalu"
+    },
+    "checklist": {
+      "add": "Tambah langkah",
+      "placeholder": "Tambah langkah kecil...",
+      "delete": "Hapus {item}"
     }
   },
   "landing": {
@@ -422,7 +433,8 @@
       "names": "{partner} & {you}",
       "days": "<accent>{days}</accent> hari bersama",
       "since": "Sejak {date}",
-      "alt": "Dua bola bulu yang menunjukkan perasaan kalian. Pink untuk pasanganmu, biru untuk kamu."
+      "alt": "Dua bola bulu yang menunjukkan perasaan kalian. Pink untuk pasanganmu, biru untuk kamu.",
+      "addName": "Isi namamu"
     }
   },
   "planner": {
@@ -507,99 +519,49 @@
   },
   "goals": {
     "page": {
-      "title": "Tujuan Bersama",
-      "description": "Bangun sesuatu bersama.",
-      "noRelationshipTitle": "Terhubung dengan pasanganmu",
-      "noRelationshipDescription": "Sambungkan relationship kamu dulu sebelum membuat tujuan bersama."
+      "title": "Tujuan bersama",
+      "description": "Nabung dan nyicil bareng, sedikit demi sedikit.",
+      "create": "Buat tujuan",
+      "loadError": "Tujuan gagal dimuat"
     },
     "list": {
+      "filterLabel": "Saring tujuan",
       "filters": {
         "all": "Semua",
         "newest": "Terbaru",
-        "under": "< {amount}",
-        "over": "> {amount}"
+        "under": "Di bawah {amount}",
+        "over": "Mulai {amount}"
       },
-      "createGoal": "Buat tujuan baru",
-      "emptyUnder": "Tidak ada tujuan di bawah {amount}.",
-      "emptyOver": "Tidak ada tujuan di atas {amount}.",
-      "emptyDefault": "Tidak ada tujuan yang cocok.",
-      "emptyHint": "Coba filter lain atau buat tujuan baru ya!",
-      "count": "{count} tujuan"
+      "noMatch": "Tidak ada tujuan yang cocok."
     },
     "card": {
-      "deleteTitle": "Hapus “{title}”?",
-      "deleteWarning": "Tindakan ini tidak bisa dibatalkan.",
-      "deleting": "Menghapus...",
-      "deleteAria": "Hapus tujuan",
-      "noTarget": "Belum ada target",
-      "noTargetHint": "Tambahkan target untuk mulai melacak"
+      "noTarget": "Tanpa target"
     },
     "empty": {
-      "title": "Bangun sesuatu bersama.",
-      "description": "Buat tujuan pertama kalian dan capai semuanya bersama!"
+      "title": "Mau mencapai apa bareng?",
+      "description": "Tiket ketemuan, liburan, atau rumah pertama. Mulai dari satu."
     },
     "detail": {
       "notFoundTitle": "Tujuan tidak ditemukan",
-      "notFoundDescription": "Tujuan ini mungkin sudah dihapus atau tidak tersedia lagi.",
-      "backToGoals": "Kembali ke tujuan",
+      "notFoundDescription": "Mungkin sudah dihapus.",
+      "backToGoals": "Semua tujuan",
+      "edit": "Ubah",
       "deleteGoal": "Hapus tujuan",
-      "deleteConfirm": "Hapus permanen?",
-      "deleting": "Menghapus...",
-      "targetPill": "Target {amount}",
-      "categoryLabels": {
-        "wedding": "Pernikahan",
-        "house": "Rumah",
-        "vacation": "Liburan",
-        "education": "Pendidikan",
-        "business": "Bisnis",
-        "savings": "Tujuan Bersama",
-        "personal": "Pribadi",
-        "other": "Tujuan"
-      },
-      "savingsEyebrow": "Tabungan bersama",
-      "savingsTitle": "Tumbuh bersama",
-      "contributeEyebrow": "Kontribusi",
-      "contributeTitle": "Tambah ke tabungan bersama",
-      "contributeDescription": "Setiap kontribusi membawa kalian berdua selangkah lebih dekat ke tujuan ini.",
-      "checklistEyebrow": "Progres",
-      "checklistTitle": "Hal yang ingin dicapai",
-      "activityEyebrow": "Aktivitas",
-      "historyTitle": "Riwayat tabungan"
+      "deleteTitle": "Hapus tujuan ini?",
+      "deleteWarning": "{title}, tabungannya, dan checklist-nya akan hilang untuk kalian berdua. Ini tidak bisa dibatalkan.",
+      "deleteConfirm": "Ya, hapus",
+      "deleting": "Menghapus..."
     },
     "checklist": {
-      "eyebrow": "Bersama",
-      "title": "Checklist",
-      "markIncomplete": "Tandai belum selesai",
-      "markComplete": "Tandai selesai",
-      "percentCompleted": "{progress}% selesai",
-      "allComplete": "Semuanya selesai",
-      "allDone": "Selesai semua",
-      "deleting": "Menghapus...",
-      "deleteAria": "Hapus item checklist: {title}",
-      "emptyTitle": "Belum ada yang dicentang",
-      "emptyDescription": "Tambahkan langkah kecil dan capai tujuan ini bersama.",
-      "placeholder": "Tambah langkah kecil...",
-      "addAria": "Tambah item checklist",
-      "hint": "Tekan Enter untuk menambah"
-    },
-    "editForm": {
-      "eyebrow": "Mengubah tujuan",
-      "title": "Perbarui detailnya",
-      "save": "Simpan perubahan",
-      "saving": "Menyimpan..."
+      "title": "Langkah kecilnya",
+      "empty": "Pecah jadi langkah kecil, lalu centang bareng."
     },
     "summary": {
-      "label": "Total tabungan",
-      "description": "Ditabung bersama untuk semua tujuan"
+      "label": "Total tabungan"
     },
     "form": {
-      "eyebrow": "Tujuan bersama",
-      "title": "Bangun sesuatu bersama.",
-      "description": "Ubah sesuatu yang kalian berdua inginkan jadi tujuan yang layak diperjuangkan.",
-      "sections": {
-        "details": "Detail",
-        "target": "Target"
-      },
+      "title": "Tujuan baru",
+      "description": "Kalian berdua bisa lihat dan ikut nabung.",
       "fields": {
         "title": "Nama tujuan",
         "category": "Kategori",
@@ -612,9 +574,9 @@
         "description": "Menabung bersama untuk perjalanan kita...",
         "targetAmount": "10.000.000"
       },
-      "footerNote": "Langkah kecil. Mimpi bersama.",
-      "submit": "Buat tujuan",
-      "submitting": "Membuat..."
+      "submit": "Simpan tujuan",
+      "editTitle": "Ubah tujuan",
+      "saving": "Menyimpan..."
     },
     "categories": {
       "personal": "Pribadi",
@@ -644,39 +606,29 @@
   "savings": {
     "form": {
       "amount": "Jumlah",
-      "required": "Wajib",
-      "note": "Catatan",
-      "optional": "Opsional",
+      "note": "Catatan (boleh kosong)",
       "placeholders": {
         "amount": "500.000",
         "note": "Tabungan minggu ini..."
       },
-      "successTitle": "Tabungan ditambahkan",
-      "successHint": "Satu langkah kecil lagi menuju tujuan kalian.",
-      "submit": "Tambah tabungan",
-      "submitting": "Menambahkan tabungan...",
-      "footerNote": "Setiap kontribusi membuat kalian berdua selangkah lebih dekat."
+      "submit": "Simpan",
+      "submitting": "Menyimpan...",
+      "title": "Tambah tabungan"
     },
     "history": {
-      "emptyTitle": "Belum ada apa-apa",
-      "emptyDescription": "Kontribusi akan muncul di sini saat kalian mulai menabung bersama.",
-      "unknown": "Tanpa nama",
-      "deleteTitle": "Hapus kontribusi ini?",
-      "deleteDetail": "+ {amount} dari {name}",
-      "deleting": "Menghapus...",
-      "deleteAria": "Hapus kontribusi dari {name}",
-      "together": "Bersama"
+      "title": "Riwayat tabungan",
+      "empty": "Setoran pertama kalian akan muncul di sini.",
+      "delete": "Hapus {amount} dari {name}",
+      "deleteTitle": "Hapus tabungan ini?",
+      "deleteDetail": "{amount} dari {name} akan hilang dari total. Ini tidak bisa dibatalkan.",
+      "deleteConfirm": "Ya, hapus",
+      "deleting": "Menghapus..."
     },
     "progress": {
-      "eyebrow": "Tabungan bersama",
-      "title": "Progres kalian bersama",
-      "savedTogether": "Ditabung bersama",
-      "target": "Target",
-      "completedTitle": "Tujuan tercapai",
-      "completedHint": "Kalian berhasil bersama. ❤️",
-      "remaining": "{amount} lagi",
-      "keepGrowing": "Terus tumbuh bersama.",
-      "noTarget": "Terus menabung bersama. Tentukan target untuk melihat progres kalian."
+      "noTarget": "Belum ada target, tapi terus bertambah.",
+      "completed": "Target {amount} tercapai. Kalian hebat!",
+      "remaining": "Kurang {amount} dari target {target}",
+      "add": "Tambah tabungan"
     },
     "validation": {
       "amountRequired": "Isi jumlahnya dulu ya",
@@ -694,47 +646,39 @@
   },
   "notes": {
     "page": {
-      "title": "catatan",
-      "description": "Simpan hal-hal kecil dan momen yang ingin kalian kenang bersama.",
-      "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
+      "title": "Catatan",
+      "description": "Simpan hal-hal kecil dan momen yang ingin kalian kenang bersama."
     },
     "board": {
       "emptyTitle": "Belum ada catatan",
-      "emptyDescription": "Simpan ide, rencana, pengingat, atau pesan kecil untuk pasanganmu.",
-      "newEyebrow": "Catatan baru",
-      "newTitle": "Tulis sesuatu",
-      "titlePlaceholder": "Judul catatan",
-      "contentPlaceholder": "Tulis catatan, ide, atau pesan untuk pasanganmu...",
-      "categoryPlaceholder": "kategori",
-      "footerNote": "Catatan ini akan tersimpan untuk kalian berdua.",
-      "saving": "Menyimpan...",
+      "emptyDescription": "Simpan ide, daftar belanja, atau pesan kecil buat pasanganmu.",
+      "writeNew": "Tulis catatan",
+      "newTitle": "Catatan baru",
+      "editTitle": "Ubah catatan",
+      "titleLabel": "Judul",
+      "titlePlaceholder": "Ide buat akhir pekan",
+      "contentLabel": "Isi",
+      "contentPlaceholder": "Tulis apa saja...",
+      "checklistLabel": "Checklist",
+      "categoryLabel": "Kategori (boleh kosong)",
+      "categoryPlaceholder": "Misalnya: resep",
       "save": "Simpan catatan",
-      "writeNew": "Tulis catatan baru"
+      "saving": "Menyimpan...",
+      "filterLabel": "Saring catatan",
+      "all": "Semua",
+      "favorites": "Favorit",
+      "noFavorites": "Belum ada catatan favorit."
     },
     "card": {
-      "noteLabel": "Catatan",
-      "someone": "Seseorang",
       "favoriteAdd": "Tambah ke favorit",
       "favoriteRemove": "Hapus dari favorit",
       "pinAdd": "Sematkan catatan",
       "pinRemove": "Lepas sematan",
-      "titlePlaceholder": "Judul catatan",
-      "contentPlaceholder": "Tulis catatan...",
-      "categoryPlaceholder": "Kategori (opsional)",
-      "addChecklistPlaceholder": "Tambah checklist...",
-      "addItemAria": "Tambah item checklist",
-      "markComplete": "Tandai selesai",
-      "markIncomplete": "Tandai belum selesai",
-      "deleteItemAria": "Hapus item checklist: {content}",
-      "deleting": "Menghapus...",
-      "deleteConfirm": "Yakin?",
-      "moreItems": "+{count} lainnya"
-    },
-    "time": {
-      "justNow": "Baru saja",
-      "minutesAgo": "{count} mnt lalu",
-      "hoursAgo": "{count} jam lalu",
-      "daysAgo": "{count} hari lalu"
+      "moreItems": "+{count} lainnya",
+      "deleteTitle": "Hapus catatan ini?",
+      "deleteWarning": "{title} akan hilang untuk kalian berdua. Ini tidak bisa dibatalkan.",
+      "deleteConfirm": "Ya, hapus",
+      "deleting": "Menghapus..."
     },
     "validation": {
       "titleRequired": "Judul catatan wajib diisi",
@@ -755,21 +699,22 @@
   "profile": {
     "page": {
       "title": "Profil",
-      "description": "Atur profil dan relationship kamu"
+      "description": "Tentang kamu dan ruang kalian berdua."
     },
     "form": {
-      "avatarAlt": "Avatar",
       "yourName": "Nama kamu",
       "changePhoto": "Ganti foto",
-      "uploading": "Mengunggah",
-      "photoHint": "PNG, JPG, atau WEBP · Maks. {max}MB",
+      "uploading": "Mengunggah...",
+      "photoHint": "PNG, JPG, atau WEBP, maksimal {max} MB",
       "displayName": "Nama tampilan",
-      "saving": "Menyimpan",
-      "nameSaved": "Nama berhasil diperbarui.",
+      "saving": "Menyimpan...",
+      "nameSaved": "Tersimpan",
       "avatarErrors": {
         "invalidType": "Gunakan PNG, JPG, atau WEBP.",
         "tooLarge": "Ukuran file maksimal {max}MB."
-      }
+      },
+      "save": "Simpan nama",
+      "nameHint": "Isi namamu, supaya {name} tahu ini kamu."
     },
     "errors": {
       "notAuthenticated": "Sesi kamu sudah berakhir. Silakan masuk lagi.",
@@ -781,14 +726,13 @@
   },
   "relationship": {
     "form": {
-      "title": "Relationship",
-      "description": "Detail ruang bersama kalian.",
-      "nameLabel": "Nama relationship",
+      "title": "Hubungan kalian",
+      "nameLabel": "Nama hubungan",
       "namePlaceholder": "mis. Tika & Farel",
       "startedAtLabel": "Bersama sejak",
-      "saving": "Menyimpan",
+      "saving": "Menyimpan...",
       "save": "Simpan perubahan",
-      "saved": "Relationship berhasil diperbarui."
+      "saved": "Tersimpan"
     },
     "onboarding": {
       "choose": {
@@ -826,12 +770,14 @@
       "submit": "Selesai"
     },
     "delete": {
-      "title": "Hapus relationship",
-      "warning": "Menghapus relationship akan menghapus permanen semua data kalian berdua (goals, check-in, Q&A, planner, countdown, debat, dan langganan). Pasanganmu tidak perlu menyetujui dan tindakan ini tidak bisa dibatalkan.",
-      "open": "Hapus relationship",
+      "title": "Hapus hubungan",
+      "warning": "Semua data kalian berdua ikut terhapus permanen: check-in, rencana, tujuan, Q&A, debat, dan langganan. Pasanganmu tidak perlu menyetujui.",
+      "open": "Hapus hubungan",
       "confirmPrompt": "Ketik <name>{relationshipName}</name> untuk mengonfirmasi",
       "deleting": "Menghapus...",
-      "confirm": "Hapus permanen"
+      "confirm": "Hapus permanen",
+      "confirmTitle": "Yakin mau hapus semuanya?",
+      "confirmLabel": "Nama hubungan"
     },
     "validation": {
       "nameRequired": "Nama hubungan wajib diisi",
@@ -862,21 +808,13 @@
   "activities": {
     "page": {
       "title": "Aktivitas",
-      "description": "Lihat momen-momen kecil dan aktivitas yang kalian bagi bersama.",
-      "noRelationship": "Kamu perlu terhubung dengan pasangan dulu."
+      "description": "Hal-hal kecil yang kalian lakukan di sini, dari yang terbaru."
     },
     "feed": {
-      "someone": "Seseorang",
       "emptyTitle": "Belum ada aktivitas",
       "emptyDescription": "Semua aktivitas kamu dan pasanganmu akan muncul di sini.",
       "loadMore": "Muat lebih banyak",
       "loadingMore": "Memuat aktivitas..."
-    },
-    "time": {
-      "justNow": "Baru saja",
-      "minutesAgo": "{count} mnt lalu",
-      "hoursAgo": "{count} jam lalu",
-      "daysAgo": "{count} hari lalu"
     },
     "types": {
       "goal_created": "membuat tujuan baru “{goal}”",
@@ -886,9 +824,9 @@
       "saving_deleted": "menghapus tabungan {amount} dari “{goal}”",
       "checkin_added": "menyelesaikan check-in mood hari ini",
       "checkin_updated": "memperbarui check-in mood-nya",
-      "plan_created": "membuat plan “{plan}”",
-      "plan_updated": "memperbarui plan “{plan}”",
-      "plan_deleted": "menghapus plan “{plan}”",
+      "plan_created": "membuat rencana “{plan}”",
+      "plan_updated": "memperbarui rencana “{plan}”",
+      "plan_deleted": "menghapus rencana “{plan}”",
       "checklist_completed": "menyelesaikan “{item}” di tujuan “{goal}”",
       "checklist_uncompleted": "membatalkan centang “{item}” di tujuan “{goal}”",
       "note_created": "membuat catatan “{note}”",
@@ -1383,18 +1321,11 @@
     "phoneNumber": "Nomor HP",
     "requiredByThePaymentProviderForYourReceiptNotStoredInDuonear": "Diperlukan oleh penyedia pembayaran untuk bukti transaksi. Tidak disimpan di DUONEAR.",
     "qrisVirtualAccountsAndEWalletsProcessedByMayar": "QRIS, virtual account, dan e-wallet · diproses oleh Mayar",
-    "screenTimeIcon": "Ikon screen time",
-    "youHaveReachedTheHighestTier": "Tier tertinggi sudah tercapai.",
     "shape": "Bentuk",
-    "theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice": "Bentuk belum tersimpan di akun. Tampilan di perangkat ini tetap berubah.",
     "color": "Warna",
     "default": "Bawaan",
     "customColor": "Warna custom",
-    "chooseACustomColor": "Pilih warna custom",
     "animation": "Animasi",
-    "pulsingGlowAndTwinklingSparkles": "Cahaya berdenyut dan kilauan berkelip",
-    "iconAnimation": "Animasi ikon",
-    "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Tier naik otomatis sesuai waktu bersama. Bentuk, warna, dan animasi tersimpan di perangkat ini.",
     "custom": "Kustom",
     "presets": "Preset",
     "active": "Aktif",
@@ -1555,7 +1486,6 @@
     "coupleGoalsCount": "{count, number} tujuan bersama",
     "distanceTraveled": "{distance, number} km dilewati",
     "moodCount": "{count, number} dari {total, number} check-in",
-    "hoursUntilTier": "{hours} jam lagi menuju {tier}. Ikon makin besar seiring tier naik.",
     "trialActiveDescription": "Kalian dapat akses penuh ke semua fitur premium DUONEAR selama <strong>{days, number} hari</strong> ke depan.",
     "expiryToday": "{plan} kamu berakhir <strong>hari ini</strong>.",
     "expiryIn": "{plan} kamu berakhir dalam <strong>{days, number} hari</strong>.",
@@ -1643,5 +1573,24 @@
       "saving": "Menyimpan...",
       "failed": "Hitung mundur gagal disimpan. Coba lagi."
     }
+  },
+  "screenTime": {
+    "title": "Ikon kebersamaan",
+    "next": "{hours} jam lagi menuju {tier}. Ikonnya tumbuh seiring waktu kalian di sini.",
+    "highest": "Kalian sudah di tingkat tertinggi.",
+    "shape": "Bentuk",
+    "shapes": {
+      "flame": "Api",
+      "heart": "Hati",
+      "star": "Bintang",
+      "moon": "Bulan"
+    },
+    "notSaved": "Bentuknya belum tersimpan di akun. Coba lagi.",
+    "color": "Warna",
+    "colorName": "Warna {color}",
+    "defaultColor": "Warna bawaan",
+    "customColor": "Pilih warna sendiri",
+    "animation": "Animasi",
+    "animationHint": "Cahaya yang berdenyut pelan"
   }
 }

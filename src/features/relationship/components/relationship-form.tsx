@@ -1,196 +1,50 @@
 'use client'
 
-import {
-  useEffect,
-  useState,
-} from 'react'
-
-import {
-  Loader2,
-} from 'lucide-react'
-
+import { useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { TextField } from '@/components/ui/field'
 import { getRelationshipErrorKey } from '../errors'
-import { useMyRelationshipDetails, useUpdateRelationship } from '../queries'
+import { useUpdateRelationship } from '../queries'
 import { getMaxStartedAt, NAME_MAX_LENGTH } from '../schemas'
+import { useSpace } from '../space'
 
-export default function RelationshipForm() {
+export function RelationshipForm() {
   const t = useTranslations('relationship.form')
   const te = useTranslations('relationship.errors')
+  const { relationship } = useSpace()
+  const update = useUpdateRelationship()
+  const saved = { name: relationship.name, startedAt: relationship.started_at?.slice(0, 10) ?? '' }
+  const [draft, setDraft] = useState<Partial<typeof saved>>({})
+  const { name, startedAt } = { ...saved, ...draft }
+  const isChanged = name.trim() !== saved.name || startedAt !== saved.startedAt
 
-  const {
-    data,
-    isLoading,
-  } = useMyRelationshipDetails()
-
-  const updateRelationship = useUpdateRelationship()
-
-  const [name, setName] = useState('')
-
-  const [startedAt, setStartedAt] = useState('')
-
-  const [hasEdited, setHasEdited] = useState(false)
-
-  const [saved, setSaved] = useState(false)
-
-  const relationship = data?.relationship
-
-  useEffect(() => {
-    if (!relationship || hasEdited) {
-      return
-    }
-
-    setName(relationship.name ?? '')
-
-    setStartedAt(relationship.started_at ?? '')
-  }, [relationship, hasEdited])
-
-  function handleNameChange(value: string) {
-    setHasEdited(true)
-    setName(value)
-    setSaved(false)
-  }
-
-  function handleDateChange(value: string) {
-    setHasEdited(true)
-    setStartedAt(value)
-    setSaved(false)
-  }
-
-  const isUnchanged =
-    !hasEdited ||
-    (
-      name.trim() === relationship?.name &&
-      startedAt === (relationship?.started_at ?? '')
-    )
-
-  function handleSave() {
-    const trimmedName = name.trim()
-
-    if (!trimmedName || isUnchanged) {
-      return
-    }
-
-    updateRelationship.mutate(
-      {
-        relationshipName: trimmedName,
-        startedAt: startedAt || null,
-      },
-      {
-        onSuccess: () => {
-          setHasEdited(false)
-          setSaved(true)
-        },
-      },
-    )
-  }
-
-  if (isLoading) {
-    return (
-      <div className="animate-pulse">
-        <div className="h-5 w-40 rounded-lg bg-subprimary" />
-
-        <div className="mt-2 h-4 w-64 rounded-lg bg-subprimary" />
-
-        <div className="mt-7 h-12 rounded-[14px] bg-subprimary" />
-
-        <div className="mt-5 h-12 rounded-[14px] bg-subprimary" />
-
-        <div className="mt-5 h-12 w-24 rounded-[14px] bg-subprimary" />
-      </div>
-    )
-  }
-
-  if (!relationship) {
-    return null
+  function save(event: FormEvent) {
+    event.preventDefault()
+    if (!name.trim() || !isChanged) return
+    update.mutate({ relationshipName: name.trim(), startedAt: startedAt || null }, { onSuccess: () => setDraft({}) })
   }
 
   return (
-    <div>
-      <div>
-        <h2 className="text-lg font-semibold tracking-[-0.03em] text-secondary sm:text-xl">
-          {t('title')}
-        </h2>
-
-        <p className="mt-1 text-sm leading-6 text-description">
-          {t('description')}
-        </p>
-      </div>
-
-      <div className="mt-7 space-y-5">
-        <div>
-          <label
-            htmlFor="relationship_name"
-            className="block text-[13px] font-semibold text-secondary"
-          >
-            {t('nameLabel')}
-          </label>
-
-          <input
-            id="relationship_name"
-            type="text"
-            value={name}
-            onChange={(e) => handleNameChange(e.target.value)}
-            placeholder={t('namePlaceholder')}
-            maxLength={NAME_MAX_LENGTH}
-            className="mt-2.5 min-h-12 w-full rounded-[14px] border border-white/[0.08] bg-subprimary/40 px-4 py-3 text-sm text-secondary outline-none transition-all duration-200 placeholder:text-description focus:border-white/20 focus:bg-primary focus:ring-4 focus:ring-white/[0.04]"
-          />
+    <Card surface="pink" className="p-6 sm:p-8">
+      <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{t('title')}</h2>
+      <form onSubmit={save} className="mt-5 space-y-5">
+        <TextField id="relationship_name" label={t('nameLabel')} value={name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} placeholder={t('namePlaceholder')} maxLength={NAME_MAX_LENGTH} />
+        <TextField
+          id="started_at"
+          type="date"
+          label={t('startedAtLabel')}
+          value={startedAt}
+          onChange={(event) => setDraft({ ...draft, startedAt: event.target.value })}
+          max={getMaxStartedAt()}
+          error={update.error ? te(getRelationshipErrorKey(update.error)) : undefined}
+        />
+        <div className="flex flex-wrap items-center gap-4">
+          <Button type="submit" disabled={!name.trim() || !isChanged || update.isPending}>{t(update.isPending ? 'saving' : 'save')}</Button>
+          {update.isSuccess && !isChanged && <p role="status" className="text-[15px] text-soft">{t('saved')}</p>}
         </div>
-
-        <div>
-          <label
-            htmlFor="started_at"
-            className="block text-[13px] font-semibold text-secondary"
-          >
-            {t('startedAtLabel')}
-          </label>
-
-          <input
-            id="started_at"
-            type="date"
-            value={startedAt}
-            onChange={(e) => handleDateChange(e.target.value)}
-            max={getMaxStartedAt()}
-            className="mt-2.5 min-h-12 w-full rounded-[14px] border border-white/[0.08] bg-subprimary/40 px-4 py-3 text-sm text-secondary outline-none transition-all duration-200 focus:border-white/20 focus:bg-primary focus:ring-4 focus:ring-white/[0.04] [color-scheme:dark]"
-          />
-        </div>
-
-        <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={
-              updateRelationship.isPending ||
-              isUnchanged
-            }
-            className="h-11 rounded-full bg-subprimary px-6 text-sm font-semibold text-secondary transition-all duration-200 hover:bg-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            {updateRelationship.isPending ? (
-              <span className="flex items-center justify-center gap-2">
-                <Loader2
-                  size={14}
-                  className="animate-spin"
-                />
-                {t('saving')}
-              </span>
-            ) : (
-              t('save')
-            )}
-          </button>
-
-          {saved && (
-            <p className="text-xs font-medium text-emerald-500">
-              {t('saved')}
-            </p>
-          )}
-
-          {updateRelationship.isError && (
-            <p className="text-xs font-medium text-red-500">
-              {te(getRelationshipErrorKey(updateRelationship.error))}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
+      </form>
+    </Card>
   )
 }

@@ -56,6 +56,17 @@
       "via": "Middle",
       "to": "End",
       "applyCustom": "Use these colours"
+    },
+    "ago": {
+      "now": "just now",
+      "minutes": "{count} min ago",
+      "hours": "{count, plural, one {# hour} other {# hours}} ago",
+      "days": "{count, plural, one {# day} other {# days}} ago"
+    },
+    "checklist": {
+      "add": "Add a step",
+      "placeholder": "Add a small step...",
+      "delete": "Delete {item}"
     }
   },
   "landing": {
@@ -422,7 +433,8 @@
       "names": "{partner} & {you}",
       "days": "<accent>{days}</accent> {count, plural, one {day} other {days}} together",
       "since": "Since {date}",
-      "alt": "Two fluffy balls that show how you both feel. Pink is your partner, blue is you."
+      "alt": "Two fluffy balls that show how you both feel. Pink is your partner, blue is you.",
+      "addName": "Add your name"
     }
   },
   "planner": {
@@ -507,99 +519,49 @@
   },
   "goals": {
     "page": {
-      "title": "Shared Goals",
-      "description": "Build something together.",
-      "noRelationshipTitle": "Connect with your partner",
-      "noRelationshipDescription": "You need to connect your relationship before creating shared goals."
+      "title": "Shared goals",
+      "description": "Save up and work towards it together, bit by bit.",
+      "create": "New goal",
+      "loadError": "Couldn't load your goals"
     },
     "list": {
+      "filterLabel": "Filter goals",
       "filters": {
         "all": "All",
         "newest": "Newest",
-        "under": "< {amount}",
-        "over": "> {amount}"
+        "under": "Under {amount}",
+        "over": "{amount} and up"
       },
-      "createGoal": "Create a new goal",
-      "emptyUnder": "No goals under {amount}.",
-      "emptyOver": "No goals over {amount}.",
-      "emptyDefault": "No goals found.",
-      "emptyHint": "Try another filter or create a new goal!",
-      "count": "{count, plural, one {# goal} other {# goals}}"
+      "noMatch": "No goals match."
     },
     "card": {
-      "deleteTitle": "Delete “{title}”?",
-      "deleteWarning": "This action cannot be undone.",
-      "deleting": "Deleting...",
-      "deleteAria": "Delete goal",
-      "noTarget": "No target set yet",
-      "noTargetHint": "Add a target to start tracking"
+      "noTarget": "No target"
     },
     "empty": {
-      "title": "Build something together.",
-      "description": "Create your first goal and reach everything together!"
+      "title": "What do you want to reach together?",
+      "description": "Tickets to meet, a holiday, or a first home. Start with one."
     },
     "detail": {
       "notFoundTitle": "Goal not found",
-      "notFoundDescription": "This goal may have been deleted or is no longer available.",
-      "backToGoals": "Back to goals",
+      "notFoundDescription": "It may have been deleted.",
+      "backToGoals": "All goals",
+      "edit": "Edit",
       "deleteGoal": "Delete goal",
-      "deleteConfirm": "Delete permanently?",
-      "deleting": "Deleting...",
-      "targetPill": "Target {amount}",
-      "categoryLabels": {
-        "wedding": "Wedding",
-        "house": "House",
-        "vacation": "Vacation",
-        "education": "Education",
-        "business": "Business",
-        "savings": "Shared Goal",
-        "personal": "Personal",
-        "other": "Goal"
-      },
-      "savingsEyebrow": "Shared savings",
-      "savingsTitle": "Growing together",
-      "contributeEyebrow": "Contribute",
-      "contributeTitle": "Add to shared savings",
-      "contributeDescription": "Every contribution brings you both one step closer to this goal.",
-      "checklistEyebrow": "Progress",
-      "checklistTitle": "Things to accomplish",
-      "activityEyebrow": "Activity",
-      "historyTitle": "Savings history"
+      "deleteTitle": "Delete this goal?",
+      "deleteWarning": "{title}, its savings, and its checklist will disappear for both of you. This cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleting": "Deleting..."
     },
     "checklist": {
-      "eyebrow": "Together",
-      "title": "Checklist",
-      "markIncomplete": "Mark as incomplete",
-      "markComplete": "Mark as completed",
-      "percentCompleted": "{progress}% completed",
-      "allComplete": "Everything is complete",
-      "allDone": "All done",
-      "deleting": "Deleting...",
-      "deleteAria": "Delete checklist item: {title}",
-      "emptyTitle": "Nothing to check off yet",
-      "emptyDescription": "Add a small step and work toward this goal together.",
-      "placeholder": "Add a small step...",
-      "addAria": "Add checklist item",
-      "hint": "Press Enter to add"
-    },
-    "editForm": {
-      "eyebrow": "Editing goal",
-      "title": "Update the details",
-      "save": "Save changes",
-      "saving": "Saving..."
+      "title": "Small steps",
+      "empty": "Break it into small steps, then tick them off together."
     },
     "summary": {
-      "label": "Total savings",
-      "description": "Saved together across all goals"
+      "label": "Total savings"
     },
     "form": {
-      "eyebrow": "Shared goal",
-      "title": "Build something together.",
-      "description": "Turn something you both want into a goal worth working toward.",
-      "sections": {
-        "details": "Details",
-        "target": "Target"
-      },
+      "title": "New goal",
+      "description": "You can both see it and save for it.",
       "fields": {
         "title": "Goal name",
         "category": "Category",
@@ -612,9 +574,9 @@
         "description": "Save together for our trip...",
         "targetAmount": "10,000,000"
       },
-      "footerNote": "Small steps. Shared dreams.",
-      "submit": "Create goal",
-      "submitting": "Creating..."
+      "submit": "Save goal",
+      "editTitle": "Edit goal",
+      "saving": "Saving..."
     },
     "categories": {
       "personal": "Personal",
@@ -644,39 +606,29 @@
   "savings": {
     "form": {
       "amount": "Amount",
-      "required": "Required",
-      "note": "Note",
-      "optional": "Optional",
+      "note": "Note (optional)",
       "placeholders": {
         "amount": "500,000",
         "note": "This week's savings..."
       },
-      "successTitle": "Savings added",
-      "successHint": "Another little step toward your goal.",
-      "submit": "Add savings",
-      "submitting": "Adding savings...",
-      "footerNote": "Every contribution brings you two a little closer."
+      "submit": "Save",
+      "submitting": "Saving...",
+      "title": "Add savings"
     },
     "history": {
-      "emptyTitle": "Nothing here yet",
-      "emptyDescription": "Contributions will appear here as you start saving together.",
-      "unknown": "Unknown",
-      "deleteTitle": "Delete this contribution?",
-      "deleteDetail": "+ {amount} from {name}",
-      "deleting": "Deleting...",
-      "deleteAria": "Delete contribution from {name}",
-      "together": "Together"
+      "title": "Savings so far",
+      "empty": "The first amount you add shows up here.",
+      "delete": "Delete {amount} from {name}",
+      "deleteTitle": "Delete this amount?",
+      "deleteDetail": "{amount} from {name} will be taken off the total. This cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleting": "Deleting..."
     },
     "progress": {
-      "eyebrow": "Shared savings",
-      "title": "Your progress together",
-      "savedTogether": "Saved together",
-      "target": "Target",
-      "completedTitle": "Goal completed",
-      "completedHint": "You made it together. ❤️",
-      "remaining": "{amount} to go",
-      "keepGrowing": "Keep growing together.",
-      "noTarget": "Keep saving together. Set a target to see your progress."
+      "noTarget": "No target yet, but it keeps growing.",
+      "completed": "You reached {amount}. Well done, both of you!",
+      "remaining": "{amount} to go until {target}",
+      "add": "Add savings"
     },
     "validation": {
       "amountRequired": "Enter an amount",
@@ -694,47 +646,39 @@
   },
   "notes": {
     "page": {
-      "title": "notes",
-      "description": "Keep the little thoughts and moments you want to remember together.",
-      "noRelationship": "You need to connect with your partner first."
+      "title": "Notes",
+      "description": "Keep the little thoughts and moments you want to remember together."
     },
     "board": {
       "emptyTitle": "No notes yet",
-      "emptyDescription": "Save ideas, plans, reminders, or little messages for your partner.",
-      "newEyebrow": "New note",
-      "newTitle": "Write something",
-      "titlePlaceholder": "Note title",
-      "contentPlaceholder": "Write a note, idea, or message for your partner...",
-      "categoryPlaceholder": "category",
-      "footerNote": "This note will be saved for both of you.",
-      "saving": "Saving...",
+      "emptyDescription": "Keep ideas, shopping lists, or a small message for your partner.",
+      "writeNew": "Write a note",
+      "newTitle": "New note",
+      "editTitle": "Edit note",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Ideas for the weekend",
+      "contentLabel": "Text",
+      "contentPlaceholder": "Write anything...",
+      "checklistLabel": "Checklist",
+      "categoryLabel": "Category (optional)",
+      "categoryPlaceholder": "For example: recipes",
       "save": "Save note",
-      "writeNew": "Write a new note"
+      "saving": "Saving...",
+      "filterLabel": "Filter notes",
+      "all": "All",
+      "favorites": "Favourites",
+      "noFavorites": "No favourite notes yet."
     },
     "card": {
-      "noteLabel": "Note",
-      "someone": "Someone",
-      "favoriteAdd": "Add to favorites",
-      "favoriteRemove": "Remove from favorites",
+      "favoriteAdd": "Add to favourites",
+      "favoriteRemove": "Remove from favourites",
       "pinAdd": "Pin note",
       "pinRemove": "Unpin note",
-      "titlePlaceholder": "Note title",
-      "contentPlaceholder": "Write a note...",
-      "categoryPlaceholder": "Category (optional)",
-      "addChecklistPlaceholder": "Add checklist...",
-      "addItemAria": "Add checklist item",
-      "markComplete": "Mark as completed",
-      "markIncomplete": "Mark as incomplete",
-      "deleteItemAria": "Delete checklist item: {content}",
-      "deleting": "Deleting...",
-      "deleteConfirm": "Are you sure?",
-      "moreItems": "+{count} more"
-    },
-    "time": {
-      "justNow": "Just now",
-      "minutesAgo": "{count}m ago",
-      "hoursAgo": "{count}h ago",
-      "daysAgo": "{count}d ago"
+      "moreItems": "+{count} more",
+      "deleteTitle": "Delete this note?",
+      "deleteWarning": "{title} will disappear for both of you. This cannot be undone.",
+      "deleteConfirm": "Yes, delete",
+      "deleting": "Deleting..."
     },
     "validation": {
       "titleRequired": "Note title is required",
@@ -755,21 +699,22 @@
   "profile": {
     "page": {
       "title": "Profile",
-      "description": "Manage your profile and relationship"
+      "description": "About you and the space you share."
     },
     "form": {
-      "avatarAlt": "Avatar",
       "yourName": "Your name",
       "changePhoto": "Change photo",
-      "uploading": "Uploading",
-      "photoHint": "PNG, JPG, or WEBP · Max {max}MB",
+      "uploading": "Uploading...",
+      "photoHint": "PNG, JPG, or WEBP, up to {max} MB",
       "displayName": "Display name",
-      "saving": "Saving",
-      "nameSaved": "Name updated.",
+      "saving": "Saving...",
+      "nameSaved": "Saved",
       "avatarErrors": {
         "invalidType": "Use PNG, JPG, or WEBP.",
         "tooLarge": "Max file size is {max}MB."
-      }
+      },
+      "save": "Save name",
+      "nameHint": "Add your name, so {name} knows it is you."
     },
     "errors": {
       "notAuthenticated": "Your session has expired. Please sign in again.",
@@ -781,14 +726,13 @@
   },
   "relationship": {
     "form": {
-      "title": "Relationship",
-      "description": "The details of your shared space.",
+      "title": "Your relationship",
       "nameLabel": "Relationship name",
       "namePlaceholder": "e.g. Tika & Farel",
       "startedAtLabel": "Together since",
-      "saving": "Saving",
+      "saving": "Saving...",
       "save": "Save changes",
-      "saved": "Relationship updated."
+      "saved": "Saved"
     },
     "onboarding": {
       "choose": {
@@ -827,11 +771,13 @@
     },
     "delete": {
       "title": "Delete relationship",
-      "warning": "Deleting a relationship permanently erases all of your shared data (goals, check-ins, Q&A, planner, countdown, debates, and subscription). Your partner doesn't need to approve, and this can't be undone.",
+      "warning": "Everything you both share is deleted for good: check-ins, plans, goals, Q&A, debates, and the subscription. Your partner does not need to agree.",
       "open": "Delete relationship",
       "confirmPrompt": "Type <name>{relationshipName}</name> to confirm",
       "deleting": "Deleting...",
-      "confirm": "Delete permanently"
+      "confirm": "Delete permanently",
+      "confirmTitle": "Delete everything?",
+      "confirmLabel": "Relationship name"
     },
     "validation": {
       "nameRequired": "Relationship name is required",
@@ -862,21 +808,13 @@
   "activities": {
     "page": {
       "title": "Activities",
-      "description": "See the little moments and activities you share together.",
-      "noRelationship": "You need to connect with your partner first."
+      "description": "The small things you both did here, newest first."
     },
     "feed": {
-      "someone": "Someone",
       "emptyTitle": "No activity yet",
       "emptyDescription": "All activities from you and your partner will appear here.",
       "loadMore": "Load more",
       "loadingMore": "Loading activities..."
-    },
-    "time": {
-      "justNow": "Just now",
-      "minutesAgo": "{count}m ago",
-      "hoursAgo": "{count}h ago",
-      "daysAgo": "{count}d ago"
     },
     "types": {
       "goal_created": "created a new goal “{goal}”",
@@ -1383,18 +1321,11 @@
     "phoneNumber": "Phone number",
     "requiredByThePaymentProviderForYourReceiptNotStoredInDuonear": "Required by the payment provider for your receipt. Not stored in DUONEAR.",
     "qrisVirtualAccountsAndEWalletsProcessedByMayar": "QRIS, virtual accounts, and e-wallets · processed by Mayar",
-    "screenTimeIcon": "Screen time icon",
-    "youHaveReachedTheHighestTier": "You have reached the highest tier.",
     "shape": "Shape",
-    "theShapeHasNotBeenSavedToYourAccountItIsStillUpdatedOnThisDevice": "The shape has not been saved to your account. It is still updated on this device.",
     "color": "Color",
     "default": "Default",
     "customColor": "Custom color",
-    "chooseACustomColor": "Choose a custom color",
     "animation": "Animation",
-    "pulsingGlowAndTwinklingSparkles": "Pulsing glow and twinkling sparkles",
-    "iconAnimation": "Icon animation",
-    "yourTierIncreasesAutomaticallyWithSharedTimeShapeColorAndAnimationAreSavedOnThisDevice": "Your tier increases automatically with shared time. Shape, color, and animation are saved on this device.",
     "custom": "Custom",
     "presets": "Presets",
     "active": "Active",
@@ -1555,7 +1486,6 @@
     "coupleGoalsCount": "{count, plural, one {# couple goal} other {# couple goals}}",
     "distanceTraveled": "{distance, number} km traveled",
     "moodCount": "{count, number} of {total, number} check-ins",
-    "hoursUntilTier": "{hours} hours until {tier}. Your icon grows as you level up.",
     "trialActiveDescription": "You have full access to all DUONEAR premium features for <strong>{days, plural, one {# day} other {# days}}</strong>.",
     "expiryToday": "Your {plan} expires <strong>today</strong>.",
     "expiryIn": "Your {plan} expires in <strong>{days, plural, one {# day} other {# days}}</strong>.",
@@ -1643,5 +1573,24 @@
       "saving": "Saving...",
       "failed": "The countdown could not be saved. Try again."
     }
+  },
+  "screenTime": {
+    "title": "Your shared icon",
+    "next": "{hours} more hours until {tier}. The icon grows with the time you spend here.",
+    "highest": "You have reached the highest level.",
+    "shape": "Shape",
+    "shapes": {
+      "flame": "Flame",
+      "heart": "Heart",
+      "star": "Star",
+      "moon": "Moon"
+    },
+    "notSaved": "The shape was not saved to your account. Try again.",
+    "color": "Colour",
+    "colorName": "Colour {color}",
+    "defaultColor": "Default colour",
+    "customColor": "Pick your own colour",
+    "animation": "Animation",
+    "animationHint": "A soft, slow glow"
   }
 }
