@@ -11,7 +11,7 @@ import { useSpace } from '@/features/relationship/space'
 import { getDebateErrorKey, getDebateErrorParams } from '../errors'
 import { useCreateDebate } from '../queries'
 import type { AiPersona } from '../types'
-import { MediatorImage } from './mediator-image'
+import { MediatorImage } from '@/components/fluffy/mediator-image'
 
 const personas: AiPersona[] = ['lembut', 'formal', 'kasar', 'lebay']
 

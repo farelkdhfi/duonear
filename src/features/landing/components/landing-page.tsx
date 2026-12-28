@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl'
-import { inter } from '@/lib/inter'
 import { AssistantSection } from './assistant-section'
 import { ClosingSection } from './closing-section'
 import { CountdownCard, DrawCard, MoodCard, PlannerCard, QnaCard, SavingsCard } from './feature-cards'
@@ -15,7 +14,7 @@ export function LandingPage() {
     <LandingMotion>
       <FluffyProvider>
         <LandingHeader />
-        <main className={`${inter.className} overflow-x-clip bg-primary text-white antialiased`}>
+        <main className="overflow-x-clip">
           <StorySection />
 
           <section id="features" className="mx-auto max-w-[1240px] px-5 pb-10 pt-24 sm:px-8 lg:pt-36">

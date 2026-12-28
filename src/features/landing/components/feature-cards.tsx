@@ -1,14 +1,9 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
-import happy from '@/assets/emoticon/happy-fluffy.webp'
-import neutral from '@/assets/emoticon/neutral-fluffy.webp'
-import sad from '@/assets/emoticon/sad-fluffy.webp'
-import stressed from '@/assets/emoticon/stressed-fluffy.webp'
-import tired from '@/assets/emoticon/tired-fluffy.webp'
+import { MoodImage } from '@/components/fluffy/mood-image'
 import { cardClass, type Surface } from '@/components/ui/card'
 import { ContributionBar } from '@/components/ui/contribution-bar'
 import { CountdownDigits } from '@/components/ui/countdown-digits'
@@ -80,18 +75,12 @@ export function QnaCard({ className }: { className?: string }) {
   )
 }
 
-const moods = [
-  ['happy', happy],
-  ['neutral', neutral],
-  ['tired', tired],
-  ['sad', sad],
-  ['stressed', stressed],
-] as const
+const moods = ['happy', 'neutral', 'tired', 'sad', 'stressed'] as const
 
 export function MoodCard({ className }: { className?: string }) {
   const t = useTranslations('landing.features.mood')
   const tm = useTranslations('checkins.moods')
-  const [mood, setMood] = useState<(typeof moods)[number][0]>('happy')
+  const [mood, setMood] = useState<(typeof moods)[number]>('happy')
   return (
     <Card name="mood" className={className}>
       <div>
@@ -99,7 +88,7 @@ export function MoodCard({ className }: { className?: string }) {
           {t.rich('today', { mood: tm(mood), strong: (chunks) => <span className="font-semibold text-white">{chunks}</span> })}
         </p>
         <div role="group" aria-label={t('title')} className="mt-4 flex items-end gap-1.5 sm:gap-4">
-          {moods.map(([name, image]) => (
+          {moods.map((name, index) => (
             <button
               key={name}
               type="button"
@@ -108,7 +97,7 @@ export function MoodCard({ className }: { className?: string }) {
               onClick={() => setMood(name)}
               className="min-w-0 flex-1 rounded-full transition duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blush aria-[pressed=false]:scale-[0.78] aria-[pressed=false]:opacity-55 aria-[pressed=false]:hover:opacity-90"
             >
-              <Image src={image} alt="" sizes="(min-width: 1024px) 130px, 18vw" className="h-auto w-full" />
+              <MoodImage tone={index % 2 ? 'pink' : 'blue'} mood={name} className="w-full" />
             </button>
           ))}
         </div>

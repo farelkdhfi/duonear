@@ -2,14 +2,14 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowUp, ChevronDown } from 'lucide-react'
-import { Button, buttonClass } from '@/components/ui/button'
-import { inputLook } from '@/components/ui/field'
+import { ChevronDown } from 'lucide-react'
+import { buttonClass } from '@/components/ui/button'
+import { ChatField } from '@/components/ui/chat-field'
 import { Notice } from '@/components/ui/notice'
 import { getDebateErrorKey } from '../errors'
 import { useSendDebateMessage } from '../queries'
 import type { AiProvider, Debate, DebateMessage } from '../types'
-import { MediatorImage } from './mediator-image'
+import { MediatorImage } from '@/components/fluffy/mediator-image'
 
 const UNLIMITED = 999_999
 const providers = { auto: null, openrouter: 'OpenRouter', groq: 'Groq' }
@@ -33,9 +33,6 @@ export function Composer({ debate, messages, isThinking, error, onAsk }: {
   const lastWritten = written.at(-1)
   const hasNews = !!lastWritten && (!lastNote || new Date(lastWritten.created_at) > new Date(lastNote.created_at))
 
-  const content = text.trim()
-  const canSend = !!content && !isThinking && !send.isPending
-  const submit = () => canSend && send.mutate({ debateId: debate.id, content }, { onSuccess: () => setText('') })
   const problem = send.error ? t(`errors.${getDebateErrorKey(send.error)}`, { max: 0 }) : error
   const isActive = debate.status === 'active'
   if (!isActive && !problem) {
@@ -47,22 +44,15 @@ export function Composer({ debate, messages, isThinking, error, onAsk }: {
         {problem && <Notice tone="error">{problem}</Notice>}
         {isActive && (
           <>
-            <form className="flex items-end gap-2" onSubmit={(event) => { event.preventDefault(); submit() }}>
-              <textarea
-                aria-label={t('composer.label')}
-                rows={1}
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
-                  event.preventDefault()
-                  submit()
-                }}
-                placeholder={t('composer.placeholder')}
-                className={`field-sizing-content max-h-40 min-h-13 resize-none rounded-[26px] px-5 py-3.5 leading-[1.5] ${inputLook}`}
-              />
-              <Button type="submit" size="iconLg" disabled={!canSend} aria-label={t('composer.send')}><ArrowUp size={20} aria-hidden /></Button>
-            </form>
+            <ChatField
+              label={t('composer.label')}
+              placeholder={t('composer.placeholder')}
+              sendLabel={t('composer.send')}
+              value={text}
+              onChange={setText}
+              onSend={(content) => send.mutate({ debateId: debate.id, content }, { onSuccess: () => setText('') })}
+              isBusy={isThinking || send.isPending}
+            />
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"

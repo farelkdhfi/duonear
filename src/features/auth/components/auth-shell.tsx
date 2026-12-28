@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl'
 import { Brand } from '@/components/layout/brand'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { FluffyProvider } from '@/components/fluffy/fluffy-stage'
-import { inter } from '@/lib/inter'
 import { AuthCompanions, WatchedForm } from './auth-companions'
 
 const accents = { login: 'text-blush', register: 'text-mist' }
@@ -23,7 +22,7 @@ export function AuthShell({ page, children }: { page: 'login' | 'register'; chil
 
   return (
     <FluffyProvider>
-      <main className={`${inter.className} flex min-h-svh flex-col overflow-x-clip bg-primary text-white antialiased`}>
+      <main className="flex min-h-svh flex-col overflow-x-clip">
         <header className="mx-auto flex h-[76px] w-full max-w-[1240px] shrink-0 items-center justify-between px-5 sm:px-8">
           <Brand href="/" label={tl('homeLabel')} />
           <LanguageSwitcher />

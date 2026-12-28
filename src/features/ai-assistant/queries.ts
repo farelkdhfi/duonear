@@ -52,10 +52,13 @@ export function useSendMessage() {
   return useMutation({
     mutationFn: sendMessage,
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({
+      queryClient.invalidateQueries({ queryKey: aiAssistantKeys.messagesToday() });
+      // The first message gives a conversation its title.
+      queryClient.invalidateQueries({ queryKey: [...aiAssistantKeys.all, "conversations"] });
+      // Waiting for the answer to load keeps the question on screen until then.
+      return queryClient.invalidateQueries({
         queryKey: aiAssistantKeys.messages(variables.conversationId),
       });
-      queryClient.invalidateQueries({ queryKey: aiAssistantKeys.messagesToday() });
     },
   });
 }

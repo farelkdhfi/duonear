@@ -7,6 +7,7 @@ import { PageFrame } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { ErrorState } from '@/components/ui/error-state'
 import { useGetMyProfile } from '@/features/profiles/queries'
+import { useHydrated } from '@/lib/use-hydrated'
 import { getRelationshipErrorKey } from './errors'
 import { useMyRelationshipDetails } from './queries'
 import type { RelationshipDetails } from './types'
@@ -46,6 +47,7 @@ export function SpaceProvider({ loading = <PageLoader />, children }: { loading?
   const tc = useTranslations('common')
   const details = useMyRelationshipDetails()
   const profile = useGetMyProfile()
+  const isHydrated = useHydrated()
 
   // The proxy already handles this on the server. This covers a relationship
   // that is deleted while the page is open.
@@ -65,6 +67,9 @@ export function SpaceProvider({ loading = <PageLoader />, children }: { loading?
     return { relationship, you, hasName: !!mine?.display_name, partner, hasPartner: !!other, personOf: (id) => (id === userId ? you : partner) }
   }, [details.data, userId, t])
 
+  // The menu may have loaded the same data before this part of the page wakes up.
+  // The first render has to match the server, which has no data yet.
+  if (!isHydrated) return loading
   if (details.error || profile.error) {
     return (
       <PageFrame>

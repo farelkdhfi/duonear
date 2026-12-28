@@ -1,9 +1,10 @@
-import { act, screen, waitFor } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { TestLocale } from '@/tests/helpers/locale'
 import { createTestQueryClient, renderWithQuery } from '@/tests/helpers/render'
 
+vi.mock('next/image', () => ({ default: () => null }))
 vi.mock('../api', () => ({
   createPayment: vi.fn(),
   getPaymentStatus: vi.fn(),

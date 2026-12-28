@@ -1,12 +1,7 @@
-@import "tailwindcss"; 
-
-/* color template */
+@import "tailwindcss";
 
 @theme {
   --color-primary: #0F0F0F;
-  --color-description: #666666;
-  --color-secondary: #ffffff;
-  --color-subprimary: #262626;
 
   /* Pink and blue stand for the two people, cream for the AI. All on dark surfaces. */
   --color-blush: #f6b0d0;
@@ -21,22 +16,12 @@
   --color-surface-cream: #2a231a;
 
 
-   --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 10s ease-in-out infinite;
-  --animate-twinkle: twinkle 3s ease-in-out infinite;
-  --animate-orbit: orbit 40s linear infinite;
-  --animate-dash: dash 5s linear infinite;
-  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
   --animate-heartbeat: heartbeat 1.8s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.2s ease-out;
-  --animate-modal-in: modal-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  --animate-burst: burst 1.2s ease-out forwards;
   --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-deal: deal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-unveil: unveil 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  --animate-shake: shake 0.5s ease-in-out;
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-14px) rotate(8deg); }
-  }
   @keyframes hint {
     0%, 100% { transform: translateY(-2px); }
     50% { transform: translateY(3px); }
@@ -50,15 +35,10 @@
     35% { opacity: 1; }
     100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); }
   }
-  --animate-deal: deal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-unveil: unveil 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-
   @keyframes deal {
     from { opacity: 0; transform: translateY(22px) rotate(-1.5deg) scale(0.97); }
     to { opacity: 1; transform: none; }
   }
-  --animate-shake: shake 0.5s ease-in-out;
-
   @keyframes shake {
     0%, 100% { transform: none; }
     20%, 60% { transform: translateX(-7px) rotate(-5deg); }
@@ -68,39 +48,12 @@
     from { opacity: 0; filter: blur(18px); transform: scale(0.97); }
     to { opacity: 1; filter: none; transform: none; }
   }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.25; transform: scale(0.7); }
-    50% { opacity: 1; transform: scale(1.1); }
-  }
-  @keyframes orbit {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -140; }
-  }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-8deg); }
-    50% { transform: rotate(8deg); }
-  }
   @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
     14% { transform: scale(1.12); }
     28% { transform: scale(1); }
     42% { transform: scale(1.08); }
     70% { transform: scale(1); }
-  }
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes modal-in {
-    from { opacity: 0; transform: translateY(16px) scale(0.95); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes burst {
-    0% { opacity: 1; transform: translate(0, 0) scale(0) rotate(0deg); }
-    70% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1) rotate(180deg); }
   }
   @keyframes pop {
     from { opacity: 0; transform: scale(0.6); }
@@ -110,57 +63,4 @@
 
 html {
   color-scheme: dark;
-}
-
-body {
-  background-color: #0F0F0F;
-}
-
-
-.modal-scroll::-webkit-scrollbar {
-  background-color: black;
-  width: 3px;
-}
-
-.modal-scroll::-webkit-scrollbar-track {
-  background: black;
-}
-
-.modal-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.1);
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-
-.modal-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.28);
-}
-
-@keyframes navigation-progress {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  50% {
-    transform: translateX(200%);
-  }
-
-  100% {
-    transform: translateX(400%);
-  }
-}
-
-@keyframes mood-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.animate-mood-float {
-  animation: mood-float 3.2s ease-in-out infinite;
 }

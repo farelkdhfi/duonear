@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { cardClass } from '@/components/ui/card'
 import type { AiPersona, DebateMessage } from '../types'
 import { PointList } from './point-list'
-import { MediatorImage } from './mediator-image'
+import { MediatorImage } from '@/components/fluffy/mediator-image'
 
 /** What the AI says in between. */
 export function MediatorNote({ message, persona }: { message: DebateMessage; persona: AiPersona }) {
