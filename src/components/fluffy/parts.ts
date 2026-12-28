@@ -1,15 +1,8 @@
 // The visible parts of a character and the floor. Everything is drawn with
 // small shaders, so there are no textures or models to download.
 import * as THREE from 'three'
+import type { Palette } from './coats'
 import { dirFrom, FLOOR, gauss, rng } from './math'
-
-export interface Palette { root: string; base: string; tip: string; rim: string; blush: string; line: string }
-
-export const PALETTE = {
-  pink: { root: '#f3a6cb', base: '#fbbcd9', tip: '#ffe3f0', rim: '#8a4a6c', blush: '#ff86ae', line: '#a8557c' },
-  blue: { root: '#93c3f5', base: '#aed6fd', tip: '#e2f2ff', rim: '#3f6c98', blush: '#ffb3d0', line: '#4a78b0' },
-  cream: { root: '#f4ecee', base: '#fffafa', tip: '#ffffff', rim: '#3a3438', blush: '#ffffff', line: '#999999' },
-} satisfies Record<string, Palette>
 
 /** Values that all materials of one character read. */
 export interface Shared {
@@ -19,6 +12,16 @@ export interface Shared {
   blocks: Blocks
   partnerOnly: Blocks
 }
+
+/** The colours of a fur, and the ones that are on their way. */
+export interface Dye {
+  now: { value: THREE.Color[] }
+  next: { value: THREE.Color[] }
+  /** How far the new colours have come, from 0 at the floor to 1 past the top. */
+  wave: { value: number }
+}
+export const furColors = ({ root, base, tip, rim, blush }: Palette) => [root, base, tip, rim, blush].map((color) => new THREE.Color(color))
+export const makeDye = (palette: Palette): Dye => ({ now: { value: furColors(palette) }, next: { value: furColors(palette) }, wave: { value: 0 } })
 
 /* ---------- light shared by all shaders ---------- */
 export const LIGHT = /* glsl */ `
@@ -74,12 +77,19 @@ const FUR_VERTEX = /* glsl */ `
   uniform float uTime, uWidth, uDroop; uniform vec3 uSway;
   uniform float uCheeks; varying float vOpen;
   ${OCCLUSION}
+  uniform float uWave; varying float vNew, vCrest;
   varying float vT, vShade, vBlush; varying vec3 vN, vV, vTan;
   void main() {
     float t = position.y, len = aRnd.x;
     vec3 n = normalize(mat3(modelMatrix) * aRoot);
     vec3 grow = normalize(mat3(modelMatrix) * aGrow);
     vec3 root = (modelMatrix * vec4(aPos, 1.0)).xyz;
+    // New colours rise from the floor, and the fur stands up where they pass.
+    // The height counts both ways, because the reflection is a mirrored world.
+    float height = abs(root.y - (FLOOR_Y)) + aRnd.z * 0.22, front = uWave * 3.6 - 0.4;
+    vNew = smoothstep(height, height + 0.3, front);
+    vCrest = exp(-pow((front - height - 0.15) / 0.26, 2.0)) * step(0.001, uWave);
+    len *= 1.0 + 0.7 * vCrest;
     vec3 wind = 0.05 * vec3(sin(uTime * 1.3 + aRnd.z * 6.28 + root.y * 3.0), 0.0, cos(uTime * 1.1 + aRnd.z * 6.28));
     vec3 bend = vec3(0.0, -uDroop, 0.0) + wind + uSway;
     // Bending never pushes a strand deep into the body.
@@ -95,28 +105,30 @@ const FUR_VERTEX = /* glsl */ `
     vT = t; vShade = aRnd.y; vN = normalize(n + grow * 0.35); vV = view; vTan = tangent;
     gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
   }
-`
+`.replace('FLOOR_Y', FLOOR.toFixed(2))
 const FUR_FRAGMENT = /* glsl */ `
-  uniform vec3 uRootColor, uBase, uTip, uRim, uBlush;
-  varying float vOpen, vT, vShade, vBlush; varying vec3 vN, vV, vTan;
+  uniform vec3 uNow[5], uNext[5];
+  varying float vOpen, vT, vShade, vBlush, vNew, vCrest; varying vec3 vN, vV, vTan;
   ${LIGHT}
   void main() {
     vec3 n = normalize(vN), v = normalize(vV);
-    vec3 col = mix(uRootColor, uBase, smoothstep(0.0, 0.4, vT));
-    col = mix(col, uTip, smoothstep(0.45, 1.0, vT) * 0.85) * vShade;
-    col = mix(col, uBlush, min(0.60, vBlush * 0.40));
+    vec3 low = mix(uNow[0], uNext[0], vNew), base = mix(uNow[1], uNext[1], vNew), tip = mix(uNow[2], uNext[2], vNew);
+    vec3 rim = mix(uNow[3], uNext[3], vNew), blush = mix(uNow[4], uNext[4], vNew);
+    vec3 col = mix(low, base, smoothstep(0.0, 0.4, vT));
+    col = mix(col, tip, smoothstep(0.45, 1.0, vT) * 0.85) * vShade;
+    col = mix(col, blush, min(0.60, vBlush * 0.40));
     vec3 h = normalize(KEY + v);
     float along = dot(normalize(vTan), h);
     float shine = pow(max(0.0, sqrt(max(0.0, 1.0 - along * along))), 26.0) * vT * max(0.0, dot(n, KEY) + 0.25);
     // Light reaches the tips before the roots.
     float open = vOpen * mix(0.55, 1.0, smoothstep(0.0, 0.7, vT));
-    gl_FragColor = vec4(lit(col, n, v, open, uRim * vT) + uTip * shine * 0.10 * vOpen, 1.0);
+    gl_FragColor = vec4(lit(col, n, v, open, rim * vT) + tip * (shine * 0.10 * vOpen + vCrest * vT * 0.22), 1.0);
     #include <colorspace_fragment>
   }
 `
 
 export interface FurOptions {
-  colors: Palette
+  dye: Dye
   shared: Shared
   count: number
   radius: number
@@ -139,7 +151,7 @@ export interface FurOptions {
 export type Fur = THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>
 
 /** Builds one patch of fur. It yields often, so the page stays responsive. */
-export function* makeFur(opts: FurOptions): Generator<void, { group: THREE.Group; fur: Fur }> {
+export function* makeFur(opts: FurOptions): Generator<void, { group: THREE.Group; fur: Fur; skin: Skin }> {
   const r = rng(opts.seed ?? 1)
   const { count, radius } = opts
   const shape = opts.shape ?? ((d: THREE.Vector3, out: THREE.Vector3) => out.copy(d).multiplyScalar(radius))
@@ -184,9 +196,7 @@ export function* makeFur(opts: FurOptions): Generator<void, { group: THREE.Group
     uniforms: {
       uBlock: opts.blocks ?? opts.shared.partnerOnly, uTime: opts.shared.time, uSway: opts.shared.sway, uWidth: { value: opts.width * (opts.thicken ?? 1) },
       uDroop: { value: opts.droop ?? 0.25 },
-      uRootColor: { value: new THREE.Color(opts.colors.root) }, uBase: { value: new THREE.Color(opts.colors.base) },
-      uTip: { value: new THREE.Color(opts.colors.tip) }, uRim: { value: new THREE.Color(opts.colors.rim) },
-      uBlush: { value: new THREE.Color(opts.colors.blush) }, uCheeks: opts.cheeks ?? { value: 0 },
+      uNow: opts.dye.now, uNext: opts.dye.next, uWave: opts.dye.wave, uCheeks: opts.cheeks ?? { value: 0 },
     },
   })
   const mesh: Fur = new THREE.Mesh(geo, mat)
@@ -195,10 +205,10 @@ export function* makeFur(opts: FurOptions): Generator<void, { group: THREE.Group
   yield
   const skinGeo = new THREE.SphereGeometry(1, 48, 32), sp = skinGeo.getAttribute('position')
   for (let k = 0; k < sp.count; k++) { shape(d.fromBufferAttribute(sp, k).normalize(), at); sp.setXYZ(k, at.x * 0.99, at.y * 0.99, at.z * 0.99) }
-  const skin = new THREE.Mesh(skinGeo, skinMaterial(opts.colors, null, opts.blocks ?? opts.shared.partnerOnly))
+  const skin = new THREE.Mesh(skinGeo, skinMaterial(skinColor(opts.dye.now.value), opts.dye.now.value[3], opts.blocks ?? opts.shared.partnerOnly))
   const group = new THREE.Group()
   group.add(skin, mesh)
-  return { group, fur: mesh }
+  return { group, fur: mesh, skin }
 }
 
 const PLAIN_VERTEX = /* glsl */ `
@@ -214,10 +224,13 @@ const PLAIN_VERTEX = /* glsl */ `
 // Draws a face part slightly nearer than it is, so stray hairs do not cross it.
 const nearer = (by: number) => PLAIN_VERTEX.replace('* w;', `* w;
     vec4 near = projectionMatrix * viewMatrix * (w + vec4(vV * ${by.toFixed(3)}, 0.0)); gl_Position.z = near.z / near.w * gl_Position.w;`)
-function skinMaterial(colors: Partial<Palette>, color: string | null = null, blocks: Blocks = noBlocks()) {
+export type Skin = THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>
+/** The skin under the fur, from the root and base colours. */
+export const skinColor = ([root, base]: THREE.Color[]) => root.clone().lerp(base, 0.82)
+function skinMaterial(color: THREE.ColorRepresentation, rim: THREE.ColorRepresentation, blocks: Blocks = noBlocks()) {
   return new THREE.ShaderMaterial({
     vertexShader: PLAIN_VERTEX,
-    uniforms: { uBlock: blocks, uColor: { value: color ? new THREE.Color(color) : new THREE.Color(colors.root).lerp(new THREE.Color(colors.base), 0.82) }, uRim: { value: new THREE.Color(colors.rim) } },
+    uniforms: { uBlock: blocks, uColor: { value: new THREE.Color(color) }, uRim: { value: new THREE.Color(rim) } },
     fragmentShader: /* glsl */ `
       uniform vec3 uColor, uRim; varying vec3 vN, vV, vP; varying vec2 vUv; varying float vOpen;
       ${LIGHT}
@@ -228,12 +241,13 @@ function skinMaterial(colors: Partial<Palette>, color: string | null = null, blo
 }
 
 /* ---------- eyes: one sphere, everything drawn in the shader ---------- */
+export const lidColor = ([, base, tip]: THREE.Color[]) => base.clone().lerp(tip, 0.3)
 export function makeEye(colors: Palette, radius: number, blocks: Blocks) {
   const mat = new THREE.ShaderMaterial({
     vertexShader: nearer(0.085),
     uniforms: {
       uBlock: blocks, uLook: { value: new THREE.Vector3(0, 0, 1) }, uLid: { value: 0 }, uSmile: { value: 0 }, uIris: { value: 1 },
-      uR: { value: radius }, uSkin: { value: new THREE.Color(colors.base).lerp(new THREE.Color(colors.tip), 0.3) }, uLidLine: { value: new THREE.Color(colors.line) },
+      uR: { value: radius }, uSkin: { value: lidColor(furColors(colors)) }, uLidLine: { value: new THREE.Color(colors.line) },
     },
     fragmentShader: /* glsl */ `
       uniform vec3 uLook, uSkin, uLidLine; uniform float uLid, uSmile, uR, uIris;
@@ -341,7 +355,7 @@ export function makeBrow(side: number, color: string) {
     const c = curve.getPointAt(i / 16), k = 0.3 + 0.7 * Math.sin(Math.PI * Math.min(1, 0.1 + i / 18))
     for (let j = 0; j <= 6; j++) { const n = i * 7 + j; p.setXYZ(n, c.x + (p.getX(n) - c.x) * k, c.y + (p.getY(n) - c.y) * k, c.z + (p.getZ(n) - c.z) * k) }
   }
-  return new THREE.Mesh(g, skinMaterial({ rim: '#000000' }, color))
+  return new THREE.Mesh(g, skinMaterial(color, '#000000'))
 }
 export const BROW = { yaw: 0.37, pitch: 0.31, radius: 1.125 }
 
@@ -350,11 +364,11 @@ export function makePhone() {
   const s = new THREE.Shape(), w = 0.135, h = 0.185, r = 0.038
   s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h)
   s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h)
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.024, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 3, curveSegments: 10 }), skinMaterial({ rim: '#55505e' }, '#f6f4f8'))
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.024, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 3, curveSegments: 10 }), skinMaterial('#f6f4f8', '#55505e'))
   g.add(body)
   for (const y of [0.115, 0.045]) {
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.016, 24), skinMaterial({ rim: '#444444' }, '#b9b7c0'))
-    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.02, 24), skinMaterial({ rim: '#333344' }, '#0b0b10'))
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.016, 24), skinMaterial('#b9b7c0', '#444444'))
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.02, 24), skinMaterial('#0b0b10', '#333344'))
     for (const m of [ring, lens]) { m.rotation.x = Math.PI / 2; m.position.set(-0.08, y, 0.036); g.add(m) }
   }
   return g

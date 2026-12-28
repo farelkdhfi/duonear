@@ -1,14 +1,17 @@
 // One furry character: its meshes, its springs, and its face.
 import * as THREE from 'three'
+import { COATS, CREAM, type Coat, type Palette } from './coats'
 import { ALONE, FACES, pickFace, REST, type Face, type FaceName, type Poke, type Pose } from './faces'
 import { clamp, dirFrom, FLOOR, smooth } from './math'
 import {
-  BROW, makeBrow, makeEye, makeFur, makeMouth, makePhone, noBlocks, PALETTE,
-  type Fur, type FurOptions, type Palette, type Shared,
+  BROW, furColors, lidColor, makeBrow, makeDye, makeEye, makeFur, makeMouth, makePhone, noBlocks, skinColor,
+  type Dye, type Fur, type FurOptions, type Shared,
 } from './parts'
 
 /** Distance from the middle when the two sit side by side. */
 export const NEAR = 1.07
+/** How long a new colour takes to rise through the fur. */
+const WAVE_SECONDS = 0.95
 
 const EYES = [-1, 1].map((s) => ({ s, dir: dirFrom(s * 0.37, 0) }))
 const CROWN = dirFrom(0, 0.62)
@@ -33,6 +36,9 @@ export class Fluffy {
   private readonly shared: Shared = {
     time: { value: 0 }, blush: { value: 1 }, sway: { value: new THREE.Vector3() }, blocks: noBlocks(), partnerOnly: noBlocks(),
   }
+  private readonly dye: Dye
+  /** Coloured parts without fur. Each one knows its colour in any coat. */
+  private readonly paints: { color: THREE.Color; from: THREE.Color; to: THREE.Color; pick: (coat: Palette) => THREE.Color }[] = []
   partner: Fluffy | null = null
 
   // Movement
@@ -75,6 +81,7 @@ export class Fluffy {
   private nextBlink = 1.2 + Math.random() * 3
 
   private constructor(readonly colorName: 'pink' | 'blue', readonly side: -1 | 1) {
+    this.dye = makeDye(COATS[colorName])
     this.root.add(this.body)
     this.head.position.y = 1
     this.body.add(this.head)
@@ -92,7 +99,7 @@ export class Fluffy {
   }
 
   private *build(density: number): Generator<void, void> {
-    const { side } = this, colors = PALETTE[this.colorName], flow = new THREE.Vector3()
+    const { side } = this, coat = COATS[this.colorName], flow = new THREE.Vector3()
     const comb = (d: THREE.Vector3) => { // Fur runs away from a point on the forehead.
       flow.copy(CROWN).addScaledVector(d, -d.dot(CROWN)).negate()
       const l = flow.length()
@@ -106,25 +113,31 @@ export class Fluffy {
       if (d.z > 0) m = Math.min(m, smooth(0.5, 1.35, Math.hypot(mx, my > 0 ? my * 0.85 : my)))
       return m
     }
-    const add = function* (this: Fluffy, parent: THREE.Object3D, o: Omit<FurOptions, 'colors' | 'shared'> & { colors?: Palette }) {
-      const { group, fur } = yield* makeFur({
-        colors, shared: this.shared, thicken: density ** -0.45, ...o, count: Math.round(o.count * density),
+    const add = function* (this: Fluffy, parent: THREE.Object3D, o: Omit<FurOptions, 'dye' | 'shared'> & { dye?: Dye }) {
+      const { group, fur, skin } = yield* makeFur({
+        dye: this.dye, shared: this.shared, thicken: density ** -0.45, ...o, count: Math.round(o.count * density),
       })
       parent.add(group)
       this.furs.push(fur)
+      if (!o.dye) {
+        this.paint(skin.material.uniforms.uColor.value, (next) => skinColor(furColors(next)))
+        this.paint(skin.material.uniforms.uRim.value, (next) => new THREE.Color(next.rim))
+      }
       return group
     }.bind(this)
     yield* add(this.head, { count: 54000, hideBack: true, radius: 1, length: 0.15, width: 0.0046, combAmount: 0.75, droop: 0.12, cheeks: this.shared.blush, blocks: this.shared.blocks, comb, mask, seed: side + 7 })
 
     this.eyes = EYES.map((e) => {
-      const eye = makeEye(colors, 0.175, this.shared.partnerOnly)
+      const eye = makeEye(coat, 0.175, this.shared.partnerOnly)
       eye.userData.dir = e.dir
       eye.position.copy(e.dir).multiplyScalar(0.925)
       eye.scale.set(0.94, 1.08, 1)
       this.head.add(eye)
+      this.paint(eye.material.uniforms.uSkin.value, (next) => lidColor(furColors(next)))
+      this.paint(eye.material.uniforms.uLidLine.value, (next) => new THREE.Color(next.line))
       return eye
     })
-    this.brows = EYES.map((e) => { const b = makeBrow(e.s, colors.line); this.head.add(b); return b })
+    this.brows = EYES.map((e) => { const b = makeBrow(e.s, coat.line); this.head.add(b); this.paint(b.material.uniforms.uColor.value, (next) => new THREE.Color(next.line)); return b })
     this.head.add(this.mouth)
 
     this.head.add(this.hands)
@@ -144,10 +157,10 @@ export class Fluffy {
     }
 
     if (this.colorName === 'pink') {
-      const bow = new THREE.Group()
+      const bow = new THREE.Group(), dye = makeDye(CREAM)
       for (const s of [-1, 1]) {
         const l = yield* add(bow, {
-          colors: PALETTE.cream, count: 7000, radius: 0.2, length: 0.042, width: 0.0034, droop: 0.03, spread: 0.1, combAmount: 0.7, seed: 40 + s,
+          dye, count: 7000, radius: 0.2, length: 0.042, width: 0.0034, droop: 0.03, spread: 0.1, combAmount: 0.7, seed: 40 + s,
           comb: (d) => flow.set(s, 0, 0).addScaledVector(d, -d.dot(flow)),
           // Narrow at the knot, wide and slightly notched at the outer end.
           shape: (d, out) => {
@@ -157,7 +170,7 @@ export class Fluffy {
         })
         l.rotation.z = s * 0.1
       }
-      const knot = yield* add(bow, { colors: PALETTE.cream, count: 2200, radius: 0.075, length: 0.026, width: 0.0032, droop: 0, spread: 0.2, combAmount: 0.4, seed: 50, comb: () => flow.set(0, 0.6, 0) })
+      const knot = yield* add(bow, { dye, count: 2200, radius: 0.075, length: 0.026, width: 0.0032, droop: 0, spread: 0.2, combAmount: 0.4, seed: 50, comb: () => flow.set(0, 0.6, 0) })
       knot.position.z = 0.05; knot.scale.set(0.78, 1.2, 0.85)
       const at = dirFrom(-0.62, 0.68)
       bow.position.copy(at).multiplyScalar(1.17)
@@ -184,11 +197,38 @@ export class Fluffy {
     this.recent.push(name); while (this.recent.length > Math.min(6, Math.max(0, moods.length - 2))) this.recent.shift()
     this.show(name, now)
   }
+  private paint(color: THREE.Color, pick: (coat: Palette) => THREE.Color) {
+    this.paints.push({ color, from: color.clone(), to: color.clone(), pick })
+  }
+  /** Changes colour. The new one rises through the fur, unless it has to be there at once. */
+  wear(coat: Coat, atOnce: boolean) {
+    const { now, next, wave } = this.dye
+    // A change that was still going on carries on from about where it was.
+    const progress = wave.value
+    now.value.forEach((color, i) => color.lerp(next.value[i], progress))
+    next.value = furColors(coat)
+    wave.value = atOnce ? 1 : 0.001
+    for (const paint of this.paints) { paint.from.copy(paint.color); paint.to = paint.pick(coat) }
+    if (atOnce) return this.spread(0)
+    if (coat.mood === 'up') this.hop(2.7)
+    else this.vs -= 2.6
+  }
+  private spread(dt: number) {
+    const { now, next, wave } = this.dye
+    if (wave.value === 0) return
+    wave.value = Math.min(1, wave.value + dt / WAVE_SECONDS)
+    const share = smooth(0.25, 0.75, wave.value)
+    for (const { color, from, to } of this.paints) color.copy(from).lerp(to, share)
+    if (wave.value < 1) return
+    now.value = next.value
+    wave.value = 0
+  }
   /** Takes on the current face at once, for people who prefer less motion. */
   settle() { for (const k of PARTS) { this.now[k] = this.face[k] ?? REST[k]; this.speed[k] = 0 } }
   startBlink(now: number) { this.blinkAt = now; this.blinkTime = 0.16 + Math.random() * 0.1 }
 
   update(dt: number, now: number, onLand: (who: Fluffy) => void) {
+    this.spread(dt)
     // Travel in small hops when the target is far away.
     const gap = this.targetX - this.x
     if (Math.abs(gap) > 0.09 && this.y <= 0.001 && this.crouch <= 0) this.hop(2.1)

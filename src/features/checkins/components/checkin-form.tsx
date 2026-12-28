@@ -1,10 +1,11 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ChangeEvent, type CSSProperties } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
 import { ArrowLeft, Loader2 } from 'lucide-react'
 import { useForm, type FieldErrors } from 'react-hook-form'
+import { COATS } from '@/components/fluffy/coats'
 import { MoodImage } from '@/components/fluffy/mood-image'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -14,6 +15,7 @@ import { StepProgress } from '@/components/ui/step-progress'
 import { useSpace } from '@/features/relationship/space'
 import { useMySubscription } from '@/features/subscription/queries'
 import { getCheckinErrorKey } from '../errors'
+import { MOOD_COATS } from '../mood-faces'
 import { useCheckinEditCountToday, useUpsertCheckin } from '../queries'
 import { createDailyCheckinSchema, SCORE_MAX, SCORE_MIN, type DailyCheckinFormValues } from '../schemas'
 import type { DailyCheckin, Mood } from '../types'
@@ -66,6 +68,8 @@ export function CheckinForm({ date, existing, onMoodChange }: {
     values, // Follows a check-in that was changed on another device.
   })
   const mood = watch('mood')
+  // The form keeps one handler for all five moods, so it reads which one it was.
+  const pickMood = (event: ChangeEvent<HTMLInputElement>) => onMoodChange(event.target.value as Mood)
 
   const submit = handleSubmit(
     (form) => {
@@ -78,7 +82,7 @@ export function CheckinForm({ date, existing, onMoodChange }: {
   if (isSaved) {
     return (
       <Card className="flex flex-col items-center p-7 text-center sm:p-9">
-        <MoodImage tone="blue" mood={mood} className="w-28" />
+        <MoodImage tone="mood" mood={mood} isMoving className="w-28" />
         <h2 role="status" className="mt-4 text-[24px] font-semibold tracking-[-0.03em]">{t('savedTitle')}</h2>
         <p className="mt-2 text-balance text-[15px] leading-[1.5] text-soft">{t('savedBody', { name: partner.name })}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -100,9 +104,9 @@ export function CheckinForm({ date, existing, onMoodChange }: {
           {step === 0 && (
             <div className="grid grid-cols-5 gap-1.5">
               {MOODS.map((value) => (
-                <label key={value} className="relative flex cursor-pointer flex-col items-center gap-2 rounded-[22px] px-0.5 pb-3 pt-2.5 text-center text-[13px] font-medium leading-tight text-soft transition duration-200 hover:bg-white/[0.06] has-[:checked]:bg-white has-[:checked]:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blush sm:text-[14px]">
-                  <input type="radio" value={value} className="sr-only" {...register('mood', { onChange: () => onMoodChange(value) })} />
-                  <MoodImage tone="blue" mood={value} className="w-full max-w-16" />
+                <label key={value} style={{ '--mood': COATS[MOOD_COATS[value]].base } as CSSProperties} className="relative flex cursor-pointer flex-col items-center gap-2 rounded-[22px] px-0.5 pb-3 pt-2.5 text-center text-[13px] font-medium leading-tight text-soft transition duration-200 hover:bg-white/[0.06] outline-2 -outline-offset-2 outline-transparent has-checked:bg-(--mood)/20 has-checked:text-white has-checked:outline-(--mood) has-focus-visible:bg-white/10 sm:text-[14px]">
+                  <input type="radio" value={value} className="sr-only" {...register('mood', { onChange: pickMood })} />
+                  <MoodImage tone="mood" mood={value} isMoving={value === mood} className="w-full max-w-16" />
                   {tm(value)}
                 </label>
               ))}

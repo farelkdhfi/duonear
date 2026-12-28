@@ -88,7 +88,7 @@ export function MoodCard({ className }: { className?: string }) {
           {t.rich('today', { mood: tm(mood), strong: (chunks) => <span className="font-semibold text-white">{chunks}</span> })}
         </p>
         <div role="group" aria-label={t('title')} className="mt-4 flex items-end gap-1.5 sm:gap-4">
-          {moods.map((name, index) => (
+          {moods.map((name) => (
             <button
               key={name}
               type="button"
@@ -97,7 +97,7 @@ export function MoodCard({ className }: { className?: string }) {
               onClick={() => setMood(name)}
               className="min-w-0 flex-1 rounded-full transition duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blush aria-[pressed=false]:scale-[0.78] aria-[pressed=false]:opacity-55 aria-[pressed=false]:hover:opacity-90"
             >
-              <MoodImage tone={index % 2 ? 'pink' : 'blue'} mood={name} className="w-full" />
+              <MoodImage tone="mood" mood={name} isMoving={mood === name} className="w-full" />
             </button>
           ))}
         </div>
