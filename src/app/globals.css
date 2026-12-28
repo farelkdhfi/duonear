@@ -35,6 +35,28 @@
     35% { opacity: 1; }
     100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); }
   }
+  @keyframes mood-jump {
+    0%, 100% { transform: scale(1.07, 0.92); }
+    45% { transform: translateY(-16%) scale(0.96, 1.05); }
+    80% { transform: none; }
+  }
+  @keyframes mood-sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes mood-sink {
+    0%, 100% { transform: none; }
+    50% { transform: scale(1.06, 0.88) rotate(-3deg); }
+  }
+  @keyframes mood-nod {
+    0%, 100% { transform: none; }
+    60% { transform: rotate(11deg) scale(1.02, 0.96); }
+    72% { transform: rotate(-2deg); }
+  }
+  @keyframes mood-tremble {
+    0%, 100% { transform: translateX(-2.5%) rotate(-1.5deg); }
+    50% { transform: translateX(2.5%) rotate(1.5deg); }
+  }
   @keyframes deal {
     from { opacity: 0; transform: translateY(22px) rotate(-1.5deg) scale(0.97); }
     to { opacity: 1; transform: none; }

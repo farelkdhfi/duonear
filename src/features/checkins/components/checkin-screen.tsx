@@ -4,14 +4,14 @@ import { useState } from 'react'
 import { useTimeZone, useTranslations } from 'next-intl'
 import { History } from 'lucide-react'
 import { FluffyPair, FluffyProvider, useFluffySlot } from '@/components/fluffy/fluffy-stage'
-import { useFeelings } from '@/components/fluffy/use-feelings'
+import { useCoat, useFeelings } from '@/components/fluffy/use-feelings'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { ButtonLink } from '@/components/ui/button'
 import { ErrorState } from '@/components/ui/error-state'
 import { useSpace } from '@/features/relationship/space'
 import { zonedNow } from '@/lib/date'
-import { facesFor, MOOD_FACES } from '../mood-faces'
+import { facesFor, MOOD_COATS, MOOD_FACES } from '../mood-faces'
 import { useTodayCheckin } from '../queries'
 import type { DailyCheckin, Mood } from '../types'
 import { useCheckinRealtime } from '../use-checkin-realtime'
@@ -55,6 +55,7 @@ function CheckinTogether({ date, yours, partners }: { date: string; yours: Daily
   const slot = useFluffySlot()
   const [mood, setMood] = useState<Mood>(yours?.mood ?? 'neutral')
   useFeelings(facesFor(partners), MOOD_FACES[mood])
+  useCoat('blue', MOOD_COATS[mood])
   return (
     <div className="grid items-center gap-x-10 gap-y-4 lg:grid-cols-[1fr_minmax(0,460px)]">
       <div className="text-center">

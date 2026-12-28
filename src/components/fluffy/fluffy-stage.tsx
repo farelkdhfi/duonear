@@ -11,6 +11,7 @@ import {
 } from 'react'
 import Image from 'next/image'
 import poster from '@/assets/landingpage/fluffy-pair.webp'
+import type { CoatName } from './coats'
 import type { FaceName, Feelings } from './faces'
 import type { FluffyScene, Heads } from './scene'
 
@@ -26,6 +27,7 @@ class FluffyDirector {
   private readonly distances = new Map<HTMLElement, number>()
   private currentLoad = 0
   private feelings: Feelings | null = null
+  private readonly coats: Record<'pink' | 'blue', CoatName> = { pink: 'pink', blue: 'blue' }
 
   async load() {
     // Each load has a number, so one that was abandoned can tell and stop.
@@ -47,6 +49,8 @@ class FluffyDirector {
       this.canvas = canvas
       this.scene = scene
       scene.setFeelings(this.feelings)
+      scene.setCoat('pink', this.coats.pink)
+      scene.setCoat('blue', this.coats.blue)
       this.update()
     } catch {
       // No WebGL: the poster image simply stays.
@@ -92,6 +96,12 @@ class FluffyDirector {
   setFeelings(feelings: Feelings | null) {
     this.feelings = feelings
     this.scene?.setFeelings(feelings)
+  }
+
+  /** Changes the colour of one character. */
+  setCoat(who: 'pink' | 'blue', coat: CoatName) {
+    this.coats[who] = coat
+    this.scene?.setCoat(who, coat)
   }
 
   /** Holds one face on both, for example while somebody types a password. */

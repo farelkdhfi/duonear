@@ -2,6 +2,7 @@
 // render loop that lowers its own quality before it drops frames.
 import * as THREE from 'three'
 import { Fluffy, NEAR } from './character'
+import { COATS, type CoatName } from './coats'
 import { APART, DUETS, POKES, REUNION, type Cue, type FaceName, type Feelings } from './faces'
 import { clamp, FLOOR } from './math'
 import { makeGlow, makeReflection } from './parts'
@@ -23,6 +24,8 @@ export interface FluffyScene {
   movePointer(clientX: number, clientY: number): void
   /** Limits which faces each one shows. Null lets them follow their own mood. */
   setFeelings(feelings: Feelings | null): void
+  /** Changes the colour of one character. */
+  setCoat(who: 'pink' | 'blue', coat: CoatName): void
   /** Pokes the character at this position. Returns false when there is none. */
   poke(clientX: number, clientY: number): boolean
   isOver(clientX: number, clientY: number): boolean
@@ -79,7 +82,9 @@ export async function createFluffyScene(
   const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 60)
   const world = new THREE.Group()
   const pair = [pink, blue]
-  const glows = [makeGlow('#4a2a3e'), makeGlow('#23384f')]
+  const glows = [makeGlow(COATS.pink.glow), makeGlow(COATS.blue.glow)]
+  const glowGoals = glows.map((glow) => glow.material.uniforms.uColor.value.clone() as THREE.Color)
+  const coats: Record<'pink' | 'blue', CoatName> = { pink: 'pink', blue: 'blue' }
   const reflection = makeReflection()
   world.add(pink.root, blue.root)
   scene.add(reflection.quad, ...glows, world)
@@ -206,6 +211,7 @@ export async function createFluffyScene(
     const steps = Math.max(1, Math.ceil(dt / 0.0085))
     for (let i = 1; i <= steps; i++) for (const f of pair) f.update(dt / steps, now - dt + (dt * i) / steps, onLand)
     for (const f of pair) f.place(dt, now)
+    glows.forEach((glow, i) => glow.material.uniforms.uColor.value.lerp(glowGoals[i], Math.min(1, dt * 3)))
   }
 
   /* ---------- drawing ---------- */
@@ -363,6 +369,16 @@ export async function createFluffyScene(
         if (reducedMotion) f.settle()
       }
       if (reducedMotion) standStill()
+    },
+    setCoat(who, coat) {
+      if (coats[who] === coat) return
+      coats[who] = coat
+      const i = who === 'pink' ? 0 : 1
+      glowGoals[i].set(COATS[coat].glow)
+      pair[i].wear(COATS[coat], reducedMotion)
+      if (!reducedMotion) return
+      glows[i].material.uniforms.uColor.value.copy(glowGoals[i])
+      standStill()
     },
     isOver: (clientX, clientY) => find(clientX, clientY) !== null,
     poke(clientX, clientY) {
