@@ -71,4 +71,14 @@ describe('GET /api/payments/[orderId]/status', () => {
     expect(res.status).toBe(200)
     expect((await res.json()).status).toBe('pending')
   })
+
+  it('returns a pending PayRecon order without asking Mayar', async () => {
+    setup({ ...row('pending'), payment_url: null, provider: 'payrecon' })
+
+    const json = await (await call()).json()
+
+    expect(settlePayment).not.toHaveBeenCalled()
+    expect(json).toMatchObject({ status: 'pending', payment_url: null })
+    expect(json).not.toHaveProperty('provider')
+  })
 })

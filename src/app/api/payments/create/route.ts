@@ -3,13 +3,16 @@ import { randomBytes } from 'node:crypto'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createMayarInvoice } from '@/lib/mayar/client'
+import { createPayreconPayment, isPayreconConfigured, isPayreconEnabled } from '@/lib/payrecon/client'
+import { normalizePhone } from '@/lib/payments/phone'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60 // PayRecon is asked at most twice, for 25 seconds each.
 
 const PLANS = { plus: 'DUONEAR Plus', pro: 'DUONEAR Pro' } as const
 type Plan = keyof typeof PLANS
 
-import { normalizePhone } from '@/lib/payments/phone'
+const CREATE_FAILED = 'Gagal membuat pembayaran. Coba lagi sebentar lagi.'
 
 export async function POST(req: Request) {
   const supabase = await createClient()
@@ -62,23 +65,72 @@ export async function POST(req: Request) {
     }
   }
 
+  const usePayrecon = isPayreconEnabled()
+  if (usePayrecon && !isPayreconConfigured()) {
+    console.error('[payments/create] PayRecon is enabled but not configured')
+    return NextResponse.json({ error: CREATE_FAILED }, { status: 502 })
+  }
+
   // pakai ulang pembayaran pending milik user yang sama (hindari invoice dobel / 429 dari Mayar)
-  const { data: existing } = await admin
+  const pending = admin
     .from('payments')
-    .select('order_id, payment_url, expires_at, amount, plan_type')
+    .select('id, order_id, payment_url, expires_at, amount, plan_type')
     .eq('user_id', user.id)
     .eq('plan_type', plan)
     .eq('status', 'pending')
     .gt('expires_at', new Date().toISOString())
-    .not('payment_url', 'is', null)
+  // A PayRecon order without a link may still have an invoice, so it is continued and not replaced.
+  const { data: existing } = await (usePayrecon
+    ? pending.or('payment_url.not.is.null,provider.eq.payrecon')
+    : pending.not('payment_url', 'is', null))
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle()
 
-  if (existing) return NextResponse.json(existing)
+  if (existing?.payment_url) {
+    return NextResponse.json({
+      order_id: existing.order_id,
+      payment_url: existing.payment_url,
+      expires_at: existing.expires_at,
+      amount: existing.amount,
+      plan_type: existing.plan_type,
+    })
+  }
 
   const { data: profile } = await admin
     .from('profiles').select('display_name').eq('id', user.id).single()
+
+  const customer = { name: profile?.display_name || 'Pengguna DUONEAR', email: user.email!, mobile: phone }
+
+  async function payWithPayrecon(order: { id: string; order_id: string; amount: number; expires_at: string }) {
+    const expiresAt = new Date(order.expires_at).toISOString()
+    const result = await createPayreconPayment({
+      orderId: order.order_id,
+      amount: order.amount,
+      description: `Langganan ${PLANS[plan]} (30 hari)`,
+      expiresAt,
+      customer,
+    })
+    // An event from PayRecon can settle the order before this update runs.
+    const update = (values: object) => admin.from('payments').update(values).eq('id', order.id).eq('status', 'pending')
+
+    if (result.kind === 'failed') {
+      await update({ status: 'failed' })
+      return NextResponse.json({ error: CREATE_FAILED }, { status: 502 })
+    }
+    const paymentUrl = result.kind === 'ready' ? result.paymentUrl : null
+    if (paymentUrl) await update({ payment_url: paymentUrl })
+
+    return NextResponse.json({
+      order_id: order.order_id,
+      payment_url: paymentUrl,
+      expires_at: expiresAt,
+      amount: order.amount,
+      plan_type: plan,
+    })
+  }
+
+  if (existing) return payWithPayrecon(existing)
 
   const orderId = `DNR-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${randomBytes(4).toString('hex').toUpperCase()}`
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
@@ -93,6 +145,7 @@ export async function POST(req: Request) {
       duration_days: 30,
       amount,
       expires_at: expiresAt.toISOString(),
+      ...(usePayrecon && { provider: 'payrecon' }),
     })
     .select()
     .single()
@@ -101,11 +154,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Gagal membuat pesanan' }, { status: 500 })
   }
 
+  if (usePayrecon) {
+    return payWithPayrecon({ id: payment.id, order_id: orderId, amount, expires_at: expiresAt.toISOString() })
+  }
+
   try {
     const invoice = await createMayarInvoice({
-      name: profile?.display_name || 'Pengguna DUONEAR',
-      email: user.email!,
-      mobile: phone,
+      ...customer,
       description: `Langganan ${PLANS[plan]} (30 hari)`,
       expiredAt: expiresAt.toISOString(),
       itemDescription: `${PLANS[plan]} - 30 hari`,
@@ -133,9 +188,6 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error('[payments/create] Mayar error:', error)
     await admin.from('payments').update({ status: 'failed' }).eq('id', payment.id)
-    return NextResponse.json(
-      { error: 'Gagal membuat pembayaran. Coba lagi sebentar lagi.' },
-      { status: 502 },
-    )
+    return NextResponse.json({ error: CREATE_FAILED }, { status: 502 })
   }
 }
