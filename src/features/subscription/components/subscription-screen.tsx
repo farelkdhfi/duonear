@@ -1,12 +1,9 @@
 'use client'
 
-import Image from 'next/image'
 import { useFormatter, useTranslations } from 'next-intl'
-import blueCurious from '@/assets/fluffy/blue-curious.webp'
-import blueLaugh from '@/assets/fluffy/blue-laugh.webp'
-import pinkGiggle from '@/assets/fluffy/pink-giggle.webp'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
+import { ObjectImage } from '@/components/objects/object-image'
 import { ButtonLink } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { ErrorState } from '@/components/ui/error-state'
@@ -17,9 +14,9 @@ import { FeatureList } from './feature-list'
 import { TrialButton } from './trial-button'
 
 export const planLooks = {
-  free: { image: blueCurious, surface: 'plain' },
-  plus: { image: pinkGiggle, surface: 'pink' },
-  pro: { image: blueLaugh, surface: 'blue' },
+  free: { object: 'sprout', surface: 'plain' },
+  plus: { object: 'gem', surface: 'pink' },
+  pro: { object: 'crown', surface: 'blue' },
 } as const
 
 export function SubscriptionScreen() {
@@ -32,7 +29,7 @@ export function SubscriptionScreen() {
   const isEnding = plan !== 'free' && isNearingExpiry(subscription)
   const daysLeft = getDaysUntilExpiry(subscription) ?? 0
   const endsAt = isTrial ? subscription?.trial_ends_at : subscription?.current_period_end
-  const { image, surface } = planLooks[plan]
+  const { object, surface } = planLooks[plan]
   return (
     <Page title={t('title')} description={t('description')}>
       {error ? <ErrorState title={t('loadError')} onRetry={refetch} /> : (
@@ -47,7 +44,7 @@ export function SubscriptionScreen() {
                   </h2>
                   <p className="mt-3 text-[16px] leading-[1.5] text-soft">{t(`plans.${plan}`)}</p>
                 </div>
-                <Image src={image} alt="" sizes="128px" draggable={false} className="-mr-1 -mt-1 h-auto w-24 shrink-0 select-none sm:w-32" />
+                <ObjectImage name={object} sizes="128px" className="-mr-1 -mt-1 w-24 sm:w-32" />
               </div>
               {plan !== 'free' && endsAt && (
                 <p className={`mt-5 text-[16px] font-medium ${isEnding ? 'text-[#f5cf8e]' : ''}`}>

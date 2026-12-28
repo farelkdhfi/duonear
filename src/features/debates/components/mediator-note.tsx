@@ -2,21 +2,22 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { AiMark } from '@/components/ai-wave/ai-mark'
+import { AiWave } from '@/components/ai-wave/ai-wave'
 import { Button } from '@/components/ui/button'
 import { cardClass } from '@/components/ui/card'
 import type { AiPersona, DebateMessage } from '../types'
 import { PointList } from './point-list'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
 
 /** What the AI says in between. */
 export function MediatorNote({ message, persona }: { message: DebateMessage; persona: AiPersona }) {
   const t = useTranslations('debates.message')
   const analysis = message.ai_analysis
   return (
-    <article className={cardClass('cream', 'mt-7 p-5 sm:p-7')}>
+    <article className={cardClass('lilac', 'mt-7 p-5 sm:p-7')}>
       <header className="mb-3 flex items-center gap-3">
-        <MediatorImage look={persona} className="w-12" />
-        <h2 className="text-[17px] font-semibold text-cream">{t('mediator')}</h2>
+        <AiMark look={persona} className="w-12" />
+        <h2 className="text-[17px] font-semibold text-lilac">{t('mediator')}</h2>
       </header>
       <p className="whitespace-pre-line break-words text-[17px] leading-[1.6]">{analysis?.summary ?? message.content}</p>
       {analysis && (
@@ -27,7 +28,7 @@ export function MediatorNote({ message, persona }: { message: DebateMessage; per
       )}
       {analysis?.common_ground && (
         <p className="mt-6 break-words rounded-[24px] bg-white/[0.07] px-5 py-4 text-[16px] leading-[1.55]">
-          <span className="mb-1 block text-[14px] font-medium text-cream">{t('commonGround')}</span>
+          <span className="mb-1 block text-[14px] font-medium text-lilac">{t('commonGround')}</span>
           {analysis.common_ground}
         </p>
       )}
@@ -38,13 +39,13 @@ export function MediatorNote({ message, persona }: { message: DebateMessage; per
 
 const RETRY_AFTER_MS = 12_000
 
-export function MediatorThinking({ text, onRetry }: { text: string; onRetry?: () => void }) {
+export function MediatorThinking({ text, persona, onRetry }: { text: string; persona: AiPersona; onRetry?: () => void }) {
   const t = useTranslations('common')
   const isStuck = useIsStuck(!!onRetry)
   return (
     <div role="status" className="mt-7 flex items-center gap-4">
-      <MediatorImage look="thinking" className="w-16 motion-safe:animate-[bob_2.4s_ease-in-out_infinite]" />
-      <p className="text-[16px] text-cream">{text}</p>
+      <AiWave look={persona} energy={1} className="w-18" />
+      <p className="text-[16px] text-lilac">{text}</p>
       {isStuck && <Button variant="quiet" size="sm" onClick={onRetry}>{t('tryAgain')}</Button>}
     </div>
   )

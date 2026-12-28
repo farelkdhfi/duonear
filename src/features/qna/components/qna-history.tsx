@@ -3,7 +3,6 @@
 import { useId, useState } from 'react'
 import { useFormatter, useLocale, useTranslations } from 'next-intl'
 import { ChevronDown, Trash2 } from 'lucide-react'
-import curious from '@/assets/fluffy/blue-curious.webp'
 import { Button } from '@/components/ui/button'
 import { Card, cardClass } from '@/components/ui/card'
 import { ConfirmDialog } from '@/components/ui/dialog'
@@ -24,7 +23,7 @@ export function QnaHistory() {
   if (isLoading) return <div className="space-y-3">{[0, 1, 2].map((key) => <Skeleton key={key} className="h-24 rounded-[32px]" />)}</div>
   if (error) return <ErrorState title={t(`errors.${getQnaErrorKey(error)}`)} onRetry={refetch} />
   if (history.length === 0) {
-    return <Card className="p-6"><EmptyState image={curious} title={t('history.emptyTitle')} description={t('history.emptyDescription')} /></Card>
+    return <Card className="p-6"><EmptyState object="bubbles" title={t('history.emptyTitle')} description={t('history.emptyDescription')} /></Card>
   }
   return (
     <ul className="space-y-3">

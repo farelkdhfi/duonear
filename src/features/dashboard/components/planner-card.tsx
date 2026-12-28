@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useTimeZone, useTranslations } from 'next-intl'
-import hello from '@/assets/fluffy/pink-hello.webp'
 import { Button } from '@/components/ui/button'
 import { EventRow } from '@/components/ui/event-row'
 import { usePlannerEvents } from '@/features/planner/queries'
@@ -28,7 +27,7 @@ export function PlannerCard({ relationshipId }: { relationshipId: string }) {
       name="planner"
       href="/planner"
       surface="pink"
-      emptyImage={hello}
+      emptyObject="calendar"
       query={query}
       isEmpty={shown.length === 0}
       actions={past.length > 0 && (

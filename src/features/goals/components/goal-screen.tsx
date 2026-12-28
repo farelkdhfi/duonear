@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useFormatter, useTranslations } from 'next-intl'
 import { CalendarDays, Pencil, PiggyBank, Trash2 } from 'lucide-react'
-import pout from '@/assets/fluffy/pink-pout.webp'
 import { Page, PageFrame } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Button, ButtonLink } from '@/components/ui/button'
@@ -39,7 +38,7 @@ export function GoalScreen({ goalId }: { goalId: string }) {
       <PageFrame>
         <EmptyState
           stacked
-          image={pout}
+          object="target"
           title={t('notFoundTitle')}
           description={error ? te(getGoalErrorKey(error)) : t('notFoundDescription')}
           action={<ButtonLink href="/goals">{t('backToGoals')}</ButtonLink>}

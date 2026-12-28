@@ -1,17 +1,6 @@
 import { useTranslations } from 'next-intl'
+import { AiWave } from '@/components/ai-wave/ai-wave'
 import { Reveal } from './reveal'
-
-const RING = 'conic-gradient(from 210deg, #f6b0d0, #a78be8 22%, #8fc3fb 45%, #ffffff 52%, #8fc3fb 60%, #b58be0 80%, #f6b0d0)'
-
-function Ring() {
-  const cut = 'radial-gradient(closest-side, transparent 91.5%, #000 92.2%, #000 99.3%, transparent 100%)'
-  return (
-    <div aria-hidden className="absolute inset-0 rounded-full motion-safe:animate-[spin_26s_linear_infinite]">
-      <div className="absolute inset-0 rounded-full opacity-50 blur-2xl" style={{ background: RING, maskImage: 'radial-gradient(closest-side, transparent 72%, #000 90%, #000 97%, transparent 100%)' }} />
-      <div className="absolute inset-0 rounded-full" style={{ background: RING, maskImage: cut }} />
-    </div>
-  )
-}
 
 export function AssistantSection() {
   const t = useTranslations('landing.assistant')
@@ -24,7 +13,7 @@ export function AssistantSection() {
       </Reveal>
 
       <div className="relative mx-auto aspect-square w-full max-w-[540px]">
-        <Ring />
+        <AiWave energy={0.6} className="!absolute -inset-[7%]" />
         <div className="absolute inset-0 flex flex-col justify-center gap-4 px-[4%] sm:px-[9%]">
           <Reveal className="max-w-[80%] self-end">
             <p className="rounded-[24px] rounded-br-md bg-blush px-5 py-3.5 text-[15px] leading-[1.45] text-ink sm:text-[17px]">{t('question')}</p>

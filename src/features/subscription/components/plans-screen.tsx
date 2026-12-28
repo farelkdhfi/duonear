@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Page } from '@/components/layout/page'
+import { ObjectImage } from '@/components/objects/object-image'
 import { Button } from '@/components/ui/button'
 import { cardClass } from '@/components/ui/card'
 import { Dialog } from '@/components/ui/dialog'
@@ -49,7 +49,7 @@ function PlanCard({ plan, isCurrent, children }: { plan: SubscriptionPlanType; i
   const t = useTranslations('subscription')
   const { rupiah } = useRupiah()
   const { now, before } = PRICES[plan]
-  const { image, surface } = planLooks[plan]
+  const { object, surface } = planLooks[plan]
   return (
     <section className={cardClass(surface, 'flex flex-col p-6 sm:p-7')}>
       <div className="flex min-h-[84px] items-start justify-between gap-3">
@@ -57,7 +57,7 @@ function PlanCard({ plan, isCurrent, children }: { plan: SubscriptionPlanType; i
           {planLabels[plan]}
           {isCurrent && <Tag>{t('choose.current')}</Tag>}
         </h2>
-        <Image src={image} alt="" sizes="96px" draggable={false} className="-mr-1 -mt-1 h-auto w-20 shrink-0 select-none" />
+        <ObjectImage name={object} sizes="96px" className="-mr-1 -mt-1 w-20" />
       </div>
       <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.04em] tabular-nums">{rupiah(now)}</p>
       <p className="mt-2 min-h-5 text-[14px] lg:max-xl:min-h-9 leading-tight text-soft">

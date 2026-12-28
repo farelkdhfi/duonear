@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { History, Plus } from 'lucide-react'
+import { AiWave } from '@/components/ai-wave/ai-wave'
 import { Button } from '@/components/ui/button'
 import { Notice } from '@/components/ui/notice'
 import { Skeleton } from '@/components/ui/skeleton'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
 import { useSpace } from '@/features/relationship/space'
 import { useConversationMessages, useMessagesSentToday, useSendMessage, useStartNewConversation } from '../queries'
 import { ChatInput } from './chat-input'
@@ -88,8 +88,8 @@ export function Chat({ conversationId, dailyLimit, onOpen }: {
             {messages.map((message) => <Message key={message.id} message={message} />)}
             {pendingText && !isStored && <UserMessage>{pendingText}</UserMessage>}
             {isWaiting && (
-              <div role="status" className="flex items-center gap-3 text-cream">
-                <MediatorImage look="thinking" className="w-12 motion-safe:animate-[bob_2.4s_ease-in-out_infinite]" />
+              <div role="status" className="flex items-center gap-3 text-lilac">
+                <AiWave energy={1} className="w-14" />
                 {t('typing')}
               </div>
             )}
@@ -113,14 +113,14 @@ function Welcome({ onPick }: { onPick: (question: string) => void }) {
   const t = useTranslations('aiAssistant')
   return (
     <div className="my-auto text-center">
-      <MediatorImage look="happy" className="mx-auto w-32 motion-safe:animate-deal sm:w-36" />
+      <AiWave className="mx-auto w-40 motion-safe:animate-deal sm:w-64" />
       <h2 className="mt-5 text-balance text-[clamp(28px,4vw,40px)] font-semibold leading-[1.1] tracking-[-0.04em]">{t('welcome')}</h2>
       <p className="mx-auto mt-3 max-w-[46ch] text-[16px] leading-[1.5] text-soft">{t('welcomeDescription')}</p>
       <div className="mx-auto mt-7 grid max-w-[620px] gap-2 sm:grid-cols-2">
         {examples.map((key) => {
           const question = t(`examples.${key}`)
           return (
-            <button key={key} type="button" onClick={() => onPick(question)} className="rounded-[24px] bg-surface-cream px-5 py-4 text-left text-[15px] leading-[1.4] text-[#efe3cf] transition duration-200 hover:brightness-125 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blush">
+            <button key={key} type="button" onClick={() => onPick(question)} className="rounded-[24px] bg-surface-lilac px-5 py-4 text-left text-[15px] leading-[1.4] text-[#e6def5] transition duration-200 hover:brightness-125 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blush">
               {question}
             </button>
           )

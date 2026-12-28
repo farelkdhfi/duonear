@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 import { Heart, Plus } from 'lucide-react'
-import hello from '@/assets/fluffy/pink-hello.webp'
 import { FluffyProvider } from '@/components/fluffy/fluffy-stage'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
@@ -58,7 +57,7 @@ export function CountdownScreen() {
           {current ? (
             <FluffyProvider><CountdownHero key={current.id} countdown={current} /></FluffyProvider>
           ) : (
-            <EmptyState stacked image={hello} title={t('emptyTitle')} description={t('emptyDescription')} action={<Button onClick={add}>{t('create')}</Button>} />
+            <EmptyState stacked object="hourglass" title={t('emptyTitle')} description={t('emptyDescription')} action={<Button onClick={add}>{t('create')}</Button>} />
           )}
           {met.length > 0 && (
             <section>

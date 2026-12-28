@@ -3,18 +3,17 @@
 @theme {
   --color-primary: #0F0F0F;
 
-  /* Pink and blue stand for the two people, cream for the AI. All on dark surfaces. */
+  /* Pink and blue stand for the two people, lilac for the AI, where the two meet. All on dark surfaces. */
   --color-blush: #f6b0d0;
   --color-mist: #b4d8fc;
-  --color-cream: #f7e3c4;
+  --color-lilac: #e2d7fb;
   --color-ink: #1d1519;
   --color-soft: #b3aeb7;
   --color-faint: #98949d;
   --color-surface: #1b1a1d;
   --color-surface-pink: #2e1c26;
   --color-surface-blue: #172534;
-  --color-surface-cream: #2a231a;
-
+  --color-surface-lilac: #211c2e;
 
   --animate-heartbeat: heartbeat 1.8s ease-in-out infinite;
   --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -81,6 +80,57 @@
     from { opacity: 0; transform: scale(0.6); }
     to { opacity: 1; transform: scale(1); }
   }
+}
+
+/* How the 3D objects move. They are outside the theme, because Tailwind leaves out keyframes that no class names. */
+@keyframes object-beat {
+  0%, 40%, 100% { transform: none; }
+  12% { transform: scale(1.07); }
+  22% { transform: scale(0.99); }
+  30% { transform: scale(1.04); }
+}
+@keyframes object-float {
+  0%, 100% { transform: translateY(3%) rotate(-2deg); }
+  50% { transform: translateY(-5%) rotate(3deg); }
+}
+@keyframes object-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes object-swing {
+  0%, 60%, 100% { transform: none; }
+  10% { transform: rotate(13deg); }
+  22% { transform: rotate(-10deg); }
+  34% { transform: rotate(7deg); }
+  46% { transform: rotate(-3deg); }
+}
+@keyframes object-hop {
+  0%, 45%, 100% { transform: none; }
+  8% { transform: scale(1.05, 0.93); }
+  22% { transform: translateY(-9%) scale(0.97, 1.04); }
+  36% { transform: scale(1.03, 0.96); }
+}
+@keyframes object-roll {
+  0%, 55%, 100% { transform: none; }
+  8% { transform: scale(1.05, 0.93); }
+  26% { transform: translateY(-13%) rotate(-16deg); }
+  42% { transform: translateY(0) rotate(7deg); }
+}
+@keyframes object-turn {
+  0%, 38% { transform: none; }
+  48%, 88% { transform: rotate(180deg); }
+  98%, 100% { transform: rotate(360deg); }
+}
+@keyframes object-search {
+  0%, 100% { transform: rotate(-14deg); }
+  30% { transform: rotate(17deg); }
+  48% { transform: rotate(-6deg); }
+  66% { transform: rotate(9deg); }
+}
+@keyframes object-launch {
+  0%, 100% { transform: translate(-3%, 4%); }
+  50% { transform: translate(4%, -6%) rotate(2deg); }
+  20%, 70% { transform: translate(0, -1%) rotate(-1deg); }
 }
 
 html {

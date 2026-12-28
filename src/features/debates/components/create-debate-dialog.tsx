@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { AiMark } from '@/components/ai-wave/ai-mark'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { TextField } from '@/components/ui/field'
@@ -11,7 +12,6 @@ import { useSpace } from '@/features/relationship/space'
 import { getDebateErrorKey, getDebateErrorParams } from '../errors'
 import { useCreateDebate } from '../queries'
 import type { AiPersona } from '../types'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
 
 const personas: AiPersona[] = ['lembut', 'formal', 'kasar', 'lebay']
 
@@ -42,9 +42,9 @@ export function CreateDebateDialog({ open, onClose }: { open: boolean; onClose: 
           <legend className="mb-2 text-[14px] font-medium text-[#c4bfc8]">{t('create.mediator')}</legend>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             {personas.map((persona) => (
-              <label key={persona} className="group relative flex cursor-pointer flex-col items-center gap-2 rounded-[28px] bg-white/[0.05] px-3 pb-4 pt-4 text-center outline-2 -outline-offset-2 outline-transparent transition duration-200 hover:bg-white/[0.09] has-checked:bg-surface-cream has-checked:outline-cream has-focus-visible:outline-blush sm:flex-row sm:gap-4 sm:px-4 sm:pt-4 sm:text-left">
+              <label key={persona} className="group relative flex cursor-pointer flex-col items-center gap-2 rounded-[28px] bg-white/[0.05] px-3 pb-4 pt-4 text-center outline-2 -outline-offset-2 outline-transparent transition duration-200 hover:bg-white/[0.09] has-checked:bg-surface-lilac has-checked:outline-lilac has-focus-visible:outline-blush sm:flex-row sm:gap-4 sm:px-4 sm:pt-4 sm:text-left">
                 <input type="radio" name="persona" value={persona} checked={aiPersona === persona} onChange={() => setAiPersona(persona)} className="sr-only" />
-                <MediatorImage look={persona} className="w-20 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-has-checked:scale-110" />
+                <AiMark look={persona} className="w-20 transition-transform duration-300 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-checked:scale-115" />
                 <span className="min-w-0">
                   <span className="block text-[17px] font-semibold">{t(`personas.${persona}.label`)}</span>
                   <span className="block text-[14px] leading-snug text-soft">{t(`personas.${persona}.description`)}</span>

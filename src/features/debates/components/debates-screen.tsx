@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useFormatter, useTimeZone, useTranslations } from 'next-intl'
 import { Plus, Trash2 } from 'lucide-react'
-import duo from '@/assets/fluffy/duo.webp'
+import { AiMark } from '@/components/ai-wave/ai-mark'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Button } from '@/components/ui/button'
@@ -21,7 +21,6 @@ import { getDebateErrorKey } from '../errors'
 import { useDebates, useDeleteDebate } from '../queries'
 import type { Debate } from '../types'
 import { CreateDebateDialog } from './create-debate-dialog'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
 import { StatusTag } from './status-tag'
 
 const PAGE_SIZE = 12
@@ -61,7 +60,7 @@ export function DebatesScreen() {
       actions={debates.length > 0 && create}
     >
       {error ? <ErrorState title={t(`errors.${getDebateErrorKey(error)}`)} onRetry={refetch} />
-        : debates.length === 0 ? <EmptyState stacked image={duo} title={t('list.empty.all.title')} description={t('list.empty.all.description')} action={create} />
+        : debates.length === 0 ? <EmptyState stacked object="scales" title={t('list.empty.all.title')} description={t('list.empty.all.description')} action={create} />
         : (
           <>
             <Segmented
@@ -93,7 +92,7 @@ function DebateCard({ debate }: { debate: Debate }) {
   const date = format.dateTime(new Date(debate.created_at), { day: 'numeric', month: 'long', year: 'numeric' })
   return (
     <li className={cardClass('plain', 'group relative flex items-center gap-4 p-4 pr-3 transition duration-200 has-[>div>h2>a:hover]:brightness-125 sm:gap-5 sm:p-5')}>
-      <MediatorImage look={debate.ai_persona} className="w-16 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-105 sm:w-20" />
+      <AiMark look={debate.ai_persona} className="w-16 transition-transform duration-300 ease-out motion-safe:group-hover:scale-110 sm:w-20" />
       <div className="min-w-0 flex-1">
         <h2 className="line-clamp-2 break-words text-[18px] font-semibold leading-snug tracking-[-0.015em]">
           <Link href={`/debates/${debate.id}`} className="outline-none after:absolute after:inset-0 after:rounded-[32px] focus-visible:after:outline-2 focus-visible:after:outline-blush">{debate.title}</Link>

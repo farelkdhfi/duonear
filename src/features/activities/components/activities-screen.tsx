@@ -2,7 +2,6 @@
 
 import { useFormatter, useTranslations } from 'next-intl'
 import { CalendarDays, CheckCircle2, HeartHandshake, NotebookPen, PiggyBank, Target, type LucideIcon } from 'lucide-react'
-import hello from '@/assets/fluffy/pink-hello.webp'
 import { Page } from '@/components/layout/page'
 import { PageLoader } from '@/components/layout/page-loader'
 import { Avatar } from '@/components/ui/avatar'
@@ -40,7 +39,7 @@ export function ActivitiesScreen() {
   return (
     <Page title={t('page.title')} description={t('page.description')} width="narrow">
       {error ? <ErrorState title={t(`errors.${getActivityErrorKey(error)}`)} onRetry={refetch} />
-        : activities.length === 0 ? <EmptyState stacked image={hello} title={t('feed.emptyTitle')} description={t('feed.emptyDescription')} />
+        : activities.length === 0 ? <EmptyState stacked object="bell" title={t('feed.emptyTitle')} description={t('feed.emptyDescription')} />
         : (
           <div className="space-y-8">
             {[...days].map(([day, items]) => (

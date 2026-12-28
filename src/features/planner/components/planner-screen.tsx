@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useFormatter, useTimeZone, useTranslations } from 'next-intl'
 import { Plus } from 'lucide-react'
-import hello from '@/assets/fluffy/pink-hello.webp'
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -81,7 +80,7 @@ export function PlannerScreen() {
               : (
                 <Card surface="pink" className="flex p-6">
                   <EmptyState
-                    image={hello}
+                    object="calendar"
                     title={t('timeline.emptyDayTitle')}
                     description={t(events.length === 0 ? 'list.emptyTitle' : 'timeline.emptyDayDescription')}
                     action={<Button size="sm" variant="quiet" onClick={() => setIsCreating(true)}>{t('list.addHere')}</Button>}

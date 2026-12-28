@@ -3,13 +3,13 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ChevronDown } from 'lucide-react'
+import { AiMark } from '@/components/ai-wave/ai-mark'
 import { buttonClass } from '@/components/ui/button'
 import { ChatField } from '@/components/ui/chat-field'
 import { Notice } from '@/components/ui/notice'
 import { getDebateErrorKey } from '../errors'
 import { useSendDebateMessage } from '../queries'
 import type { AiProvider, Debate, DebateMessage } from '../types'
-import { MediatorImage } from '@/components/fluffy/mediator-image'
 
 const UNLIMITED = 999_999
 const providers = { auto: null, openrouter: 'OpenRouter', groq: 'Groq' }
@@ -58,9 +58,9 @@ export function Composer({ debate, messages, isThinking, error, onAsk }: {
                 type="button"
                 disabled={!hasNews || isThinking}
                 onClick={() => onAsk(provider === 'auto' ? undefined : provider)}
-                className={buttonClass({ variant: 'quiet', size: 'sm', className: '!bg-surface-cream !pl-2 text-cream enabled:hover:brightness-125' })}
+                className={buttonClass({ variant: 'quiet', size: 'sm', className: '!bg-surface-lilac !pl-2 text-lilac enabled:hover:brightness-125' })}
               >
-                <MediatorImage look="happy" className="w-7" />
+                <AiMark look={debate.ai_persona} className="w-7" />
                 {t('composer.ask')}
               </button>
               <label className="relative flex h-10 items-center rounded-full text-[14px] text-soft transition hover:text-white has-focus-visible:outline-2 has-focus-visible:outline-blush">

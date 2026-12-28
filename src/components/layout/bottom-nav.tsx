@@ -1,9 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Menu } from 'lucide-react'
-import duo from '@/assets/fluffy/duo.webp'
+import { AiMark } from '@/components/ai-wave/ai-mark'
 import { navItems, type NavItemKey } from './nav-config'
 import { NavLink } from './nav-link'
 
@@ -32,9 +31,7 @@ export function BottomNav({ onMore }: { onMore: () => void }) {
         <Tab item="overview" />
         <Tab item="planner" />
         <NavLink item="assistant" className={tab}>
-          <span className="relative h-[21px] w-[78px]">
-            <Image src={duo} alt="" sizes="78px" draggable={false} className="absolute -bottom-0.5 left-0 h-auto w-full" />
-          </span>
+          <AiMark className="-my-2 w-[38px]" />
           <span>{t('assistantShort')}</span>
         </NavLink>
         <Tab item="goals" />

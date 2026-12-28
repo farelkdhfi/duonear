@@ -1,24 +1,19 @@
 'use client'
 
-import Image, { type StaticImageData } from 'next/image'
 import { useTranslations } from 'next-intl'
-import blueCurious from '@/assets/fluffy/blue-curious.webp'
-import blueLaugh from '@/assets/fluffy/blue-laugh.webp'
-import duo from '@/assets/fluffy/duo-large.webp'
-import pinkGiggle from '@/assets/fluffy/pink-giggle.webp'
-import pinkHello from '@/assets/fluffy/pink-hello.webp'
+import { ObjectImage, type ObjectName } from '@/components/objects/object-image'
 import { cardClass, type Surface } from '@/components/ui/card'
 import { Notice } from '@/components/ui/notice'
 import { getQnaErrorKey } from '../errors'
 import { useStartNewQna } from '../queries'
 import type { QnaCategory } from '../types'
 
-const categories: { id: QnaCategory; image: StaticImageData; surface: Surface; wide?: boolean }[] = [
-  { id: 'love_and_us', image: duo, surface: 'plain', wide: true },
-  { id: 'deep_talk', image: blueCurious, surface: 'blue' },
-  { id: 'future', image: pinkHello, surface: 'pink' },
-  { id: 'memories', image: pinkGiggle, surface: 'plain' },
-  { id: 'fun_and_random', image: blueLaugh, surface: 'blue' },
+const categories: { id: QnaCategory; object: ObjectName; surface: Surface; wide?: boolean }[] = [
+  { id: 'love_and_us', object: 'hearts', surface: 'plain', wide: true },
+  { id: 'deep_talk', object: 'bubbles', surface: 'blue' },
+  { id: 'future', object: 'rocket', surface: 'pink' },
+  { id: 'memories', object: 'camera', surface: 'plain' },
+  { id: 'fun_and_random', object: 'dice', surface: 'blue' },
 ]
 
 /** Every category is a button that starts a session with a random question. */
@@ -29,7 +24,7 @@ export function CategoryGrid() {
     <>
       {error && <div className="mb-4"><Notice tone="error">{t(`errors.${getQnaErrorKey(error)}`)}</Notice></div>}
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {categories.map(({ id, image, surface, wide }) => {
+        {categories.map(({ id, object, surface, wide }) => {
           const isStarting = isPending && variables === id
           return (
             <button
@@ -44,14 +39,7 @@ export function CategoryGrid() {
                 <span className="block text-[22px] font-semibold leading-tight tracking-[-0.03em] sm:text-[26px]">{t(`categories.${id}.name`)}</span>
                 <span className="mt-1.5 block text-[15px] leading-[1.45] text-soft">{isStarting ? t('picker.preparing') : t(`categories.${id}.description`)}</span>
               </span>
-              <Image
-                src={image}
-                alt=""
-                sizes={wide ? '320px' : '144px'}
-                priority={wide}
-                draggable={false}
-                className={`h-auto shrink-0 select-none transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-105 ${wide ? 'w-28 sm:order-last sm:w-[46%] sm:max-w-[300px]' : 'w-20 sm:w-32'}`}
-              />
+              <ObjectImage name={object} sizes={wide ? '320px' : '144px'} priority={wide} className={wide ? 'w-28 sm:order-last sm:w-[46%] sm:max-w-[300px]' : 'w-20 sm:w-32'} />
             </button>
           )
         })}

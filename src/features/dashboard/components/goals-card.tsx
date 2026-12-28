@@ -1,7 +1,6 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import wink from '@/assets/fluffy/blue-wink.webp'
 import { Meter } from '@/components/ui/meter'
 import { useGoalsWithSavingsSummary } from '@/features/savings/queries'
 import { percentOf, sumSavings } from '@/features/savings/totals'
@@ -18,7 +17,7 @@ export function GoalsCard({ relationshipId }: { relationshipId: string }) {
   const total = goals.reduce((sum, goal) => sum + goal.saved, 0)
   const withTarget = goals.filter((goal) => goal.target_amount).slice(0, MAX_GOALS)
   return (
-    <SummaryCard name="goals" href="/goals" surface="blue" emptyImage={wink} query={query} isEmpty={goals.length === 0}>
+    <SummaryCard name="goals" href="/goals" surface="blue" emptyObject="target" query={query} isEmpty={goals.length === 0}>
       <p className="text-[36px] font-semibold leading-none tracking-[-0.04em] tabular-nums">{rupiahCompact(total)}</p>
       <p className="mt-2 text-[15px] text-soft">{t('saved', { count: goals.length })}</p>
       <div className="mt-auto space-y-4 pt-6">

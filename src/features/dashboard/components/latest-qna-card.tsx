@@ -1,7 +1,6 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import curious from '@/assets/fluffy/blue-curious.webp'
 import { getLocalizedQuestion } from '@/features/qna/localization'
 import { useQnaHistory } from '@/features/qna/queries'
 import { LatestItem } from './latest-item'
@@ -13,7 +12,7 @@ export default function LatestQnaCard() {
   const query = useQnaHistory()
   const latest = query.data?.[0] // Newest first.
   return (
-    <SummaryCard name="qna" href="/qna" emptyImage={curious} query={query} isEmpty={!latest}>
+    <SummaryCard name="qna" href="/qna" emptyObject="bubbles" query={query} isEmpty={!latest}>
       {latest && (
         <LatestItem href="/qna" text={getLocalizedQuestion(latest, locale)} tag={t(`${latest.category}.name`)} createdAt={latest.created_at} />
       )}

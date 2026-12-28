@@ -1,9 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 import { X } from 'lucide-react'
-import curious from '@/assets/fluffy/pink-hello.webp'
+import { ObjectImage } from '@/components/objects/object-image'
 import { ButtonLink } from '@/components/ui/button'
 import { useSpace } from '@/features/relationship/space'
 import { useExpireDrawRound } from '../queries'
@@ -48,7 +47,7 @@ export function Game({ round }: { round: DrawRound }) {
         <main className="my-auto py-8">
           {round.is_drawer ? <WordPicker roundId={round.round_id} /> : (
             <div className="mx-auto max-w-[420px] text-center">
-              <Image src={curious} alt="" sizes="160px" draggable={false} className="mx-auto h-auto w-40 select-none motion-safe:animate-[bob_3s_ease-in-out_infinite]" />
+              <ObjectImage name="palette" className="mx-auto w-40" />
               <h1 className="mt-6 text-balance text-[28px] font-semibold leading-tight tracking-[-0.035em]">{t('game.partnerChooses', { name: drawer.name })}</h1>
               <p className="mt-2 text-[16px] leading-[1.5] text-soft">{t('game.getReady')}</p>
             </div>
