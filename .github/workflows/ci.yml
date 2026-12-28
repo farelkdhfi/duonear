@@ -100,8 +100,9 @@ jobs:
       - name: Verify Docker
         run: docker version
 
+      # The tests do not use these services. Fewer images mean fewer registry limits.
       - name: Start local Supabase
-        run: npx --no-install supabase start
+        run: npx --no-install supabase start --exclude studio,postgres-meta,mailpit,imgproxy,logflare,vector,supavisor
 
       # Pinned, so a change in PayRecon cannot break this pipeline unnoticed.
       - name: Checkout PayRecon
@@ -126,7 +127,7 @@ jobs:
           PAYRECON_TEST_REQUIRED: 'true'
 
       - name: Show PayRecon logs
-        if: failure()
+        if: failure() && env.PAYRECON_TEST_LOG
         run: cat "$PAYRECON_TEST_LOG"
 
       - name: Stop local Supabase
