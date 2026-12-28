@@ -60,7 +60,7 @@ function PlanCard({ plan, isCurrent, children }: { plan: SubscriptionPlanType; i
         <Image src={image} alt="" sizes="96px" draggable={false} className="-mr-1 -mt-1 h-auto w-20 shrink-0 select-none" />
       </div>
       <p className="mt-3 text-[34px] font-semibold leading-none tracking-[-0.04em] tabular-nums">{rupiah(now)}</p>
-      <p className="mt-2 min-h-5 text-[14px] leading-tight text-soft">
+      <p className="mt-2 min-h-5 text-[14px] lg:max-xl:min-h-9 leading-tight text-soft">
         {before ? t.rich('choose.price', { before: rupiah(before), s: (chunks) => <s>{chunks}</s> }) : t('choose.free')}
       </p>
       <div className="mb-6 mt-5"><FeatureList plan={plan} /></div>
