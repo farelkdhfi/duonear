@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 /** 16px text keeps iPhones from zooming in on focus. */
-const inputLook = 'w-full bg-white/[0.07] text-[16px] text-white outline-2 -outline-offset-2 outline-transparent transition placeholder:text-[#8f8b94] hover:bg-white/10 focus:outline-blush aria-invalid:outline-[#ff8fa8] disabled:cursor-not-allowed disabled:opacity-50'
+export const inputLook = 'w-full bg-white/[0.07] text-[16px] text-white outline-2 -outline-offset-2 outline-transparent transition placeholder:text-[#8f8b94] hover:bg-white/10 focus:outline-blush aria-invalid:outline-[#ff8fa8] disabled:cursor-not-allowed disabled:opacity-50'
 
 export const inputClass = `h-13 rounded-full px-5 ${inputLook}`
 

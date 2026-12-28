@@ -1,6 +1,6 @@
 // One furry character: its meshes, its springs, and its face.
 import * as THREE from 'three'
-import { ALONE, FACES, REST, type Face, type FaceName, type Poke, type Pose } from './faces'
+import { ALONE, FACES, pickFace, REST, type Face, type FaceName, type Poke, type Pose } from './faces'
 import { clamp, dirFrom, FLOOR, smooth } from './math'
 import {
   BROW, makeBrow, makeEye, makeFur, makeMouth, makePhone, noBlocks, PALETTE,
@@ -180,8 +180,8 @@ export class Fluffy {
   }
   // Picks something this character has not shown recently.
   improvise(now: number, moods: FaceName[] = ALONE) {
-    const choices = moods.filter((n) => !this.recent.includes(n)), name = choices[Math.floor(Math.random() * choices.length)]
-    this.recent.push(name); if (this.recent.length > Math.min(6, moods.length - 2)) this.recent.shift()
+    const name = pickFace(moods, this.recent)
+    this.recent.push(name); while (this.recent.length > Math.min(6, Math.max(0, moods.length - 2))) this.recent.shift()
     this.show(name, now)
   }
   /** Takes on the current face at once, for people who prefer less motion. */

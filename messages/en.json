@@ -842,32 +842,31 @@
   },
   "debates": {
     "page": {
-      "title": "AI Debates",
-      "subtitle": "Resolve disagreements",
-      "noRelationship": "You need to connect with your partner first."
+      "title": "Debates",
+      "subtitle": "Talk through a disagreement, with an AI in the middle."
     },
     "status": {
       "active": "Active",
-      "pending_verdict": "Thinking",
+      "pending_verdict": "Awaiting verdict",
       "resolved": "Resolved",
       "archived": "Archived"
     },
     "personas": {
       "formal": {
         "label": "Formal",
-        "description": "Neutral & structured"
+        "description": "Neutral and structured"
       },
       "lembut": {
         "label": "Lembut",
-        "description": "Calm & empathetic"
+        "description": "Calm and full of empathy"
       },
       "kasar": {
         "label": "Nyeletuk",
-        "description": "Casual & witty"
+        "description": "Casual and blunt"
       },
       "lebay": {
         "label": "Lebay",
-        "description": "Expressive & dramatic"
+        "description": "Expressive and dramatic"
       }
     },
     "list": {
@@ -877,157 +876,68 @@
         "in_progress": "In progress",
         "resolved": "Resolved"
       },
-      "count": "{count, plural, one {# debate} other {# debates}}",
-      "aiMediated": "AI mediated",
-      "mediatorAlt": "DUONEAR mediator",
       "deleteAria": "Delete {title}",
-      "cancelDeleteAria": "Cancel delete",
-      "viewMode": {
-        "groupLabel": "Debate view mode",
-        "cards": "Card view",
-        "list": "List view"
-      },
-      "carousel": {
-        "goTo": "Go to debate {number}",
-        "previous": "Previous debate",
-        "next": "Next debate"
-      },
-      "pagination": {
-        "previous": "Previous page",
-        "next": "Next page"
-      },
-      "create": {
-        "button": "Create debate",
-        "limitReached": "Limit reached",
-        "tooltip": "Start a new debate",
-        "limitTitle": "Monthly limit reached ({used}/{max})"
-      },
+      "create": "New debate",
       "empty": {
         "all": {
-          "title": "No debates yet.",
-          "description": "Start your first debate whenever you need a little help finding common ground."
+          "title": "No debates yet",
+          "description": "Start one when you disagree and could use help finding common ground."
         },
         "today": {
-          "title": "No debates today.",
-          "description": "Start a conversation whenever you need a little help finding common ground."
+          "title": "No debates today."
         },
         "in_progress": {
-          "title": "Nothing in progress.",
-          "description": "Your active debates will appear here."
+          "title": "No debates in progress."
         },
         "resolved": {
-          "title": "No resolved debates.",
-          "description": "Resolved conversations will appear here."
+          "title": "No finished debates yet."
         }
-      }
+      },
+      "usage": "{used} of {max} debates used this month.",
+      "filterLabel": "Filter debates",
+      "more": "Show more",
+      "limitTitle": "No debates left this month",
+      "deleteTitle": "Delete this debate?",
+      "deleteBody": "All messages in \"{title}\" are deleted too. This can't be undone.",
+      "deleteConfirm": "Delete"
     },
     "room": {
-      "you": "You",
-      "partnerFallback": "Partner",
-      "backToList": "Back to discussions",
-      "mediator": {
-        "menuLabel": "Mediator menu",
-        "open": "Open mediator menu",
-        "close": "Close mediator menu",
-        "ask": "Ask AI",
-        "asking": "AI is replying",
-        "history": "View answers",
-        "end": "End discussion",
-        "providerLabel": "AI provider",
-        "providerAuto": "Auto",
-        "label": "{persona} mediator",
-        "tapHint": "Tap the AI avatar to open the menu",
-        "hintWaitAi": "Wait for the AI to finish replying first",
-        "hintNoAi": "No answers from the AI yet",
-        "confirmTitle": "End this discussion?",
-        "confirmBody": "The discussion will be closed and DUONEAR AI will prepare a final verdict for you both.",
-        "confirmYes": "Yes, end it"
-      },
-      "partners": {
-        "groupLabel": "Switch between partners",
-        "showLatest": "Show {name}'s latest message"
-      },
-      "bubble": {
-        "emptyYou": "You haven't sent a message yet.",
-        "emptyPartner": "{name} hasn't sent a message yet.",
-        "previous": "{count, plural, one {# earlier message} other {# earlier messages}}",
-        "tapHint": "Tap an avatar to see the conversation"
-      },
-      "pocket": {
-        "eyebrow": "Memory pocket",
-        "title": "{name}'s thoughts",
-        "close": "Close memory pocket"
-      },
-      "empty": {
-        "title": "Start with what you feel.",
-        "description": "There is no need to be right here. Just say what is on your mind."
-      },
-      "ai": {
-        "waiting": "Waiting for AI response...",
-        "requesting": "{name} is requesting AI assistance",
-        "sendFirst": "Send a message before asking the AI",
-        "sendAgain": "Send a new message before asking the AI again",
-        "failed": "AI failed to respond.",
-        "retryShort": "Retry"
-      }
-    },
-    "aiMemory": {
-      "eyebrow": "Memory pocket",
-      "title": "DUONEAR AI",
-      "count": "{count, plural, one {# saved response} other {# saved responses}}",
-      "close": "Close AI memory pocket"
+      "backToList": "Back to debates",
+      "mediator": "With the {persona} AI in the middle",
+      "empty": "Write down what you think first. Either of you can call in the AI at any time.",
+      "end": "End",
+      "confirmTitle": "End this debate?",
+      "confirmBody": "You can't write any more messages. The AI reads everything and gives a final verdict.",
+      "confirmYes": "End debate"
     },
     "composer": {
-      "placeholderBusy": "Waiting for the mediator...",
-      "placeholder": "Say what's on your mind...",
-      "send": "Share thought",
-      "hintDesktop": "Enter to share · Shift + Enter for a new line",
-      "hintMobile": "Enter to share",
-      "mediatorListening": "The mediator is listening...",
-      "partnerInvited": "{name} invited the mediator",
-      "partnerFallback": "Your partner",
-      "shareAnother": "Share another thought to invite the mediator again.",
-      "preparing": "The mediator is preparing your resolution.",
-      "ended": "This discussion has ended."
+      "placeholder": "Write what you think...",
+      "send": "Send",
+      "ended": "This debate is over.",
+      "label": "Your message",
+      "ask": "Ask the AI",
+      "provider": "AI provider",
+      "providerAuto": "Automatic",
+      "sendFirst": "Send a message before you ask the AI.",
+      "sendAgain": "Send a new message before you ask the AI again.",
+      "count": "{count} of {max} messages"
     },
     "create": {
-      "dialogLabel": "Create debate",
-      "eyebrow": "New debate",
-      "titleStep1": "What do you want to talk about?",
-      "titleStep2": "Choose your mediator",
-      "closeAria": "Close create debate modal",
-      "swipeHint": "Swipe to change persona",
-      "placeholder": "e.g. Where should we spend New Year's Eve?",
-      "continue": "Continue",
+      "placeholder": "Where should we spend New Year's Eve?",
       "creating": "Creating...",
       "start": "Start debate",
-      "selectPersona": "Select {name}"
-    },
-    "intro": {
-      "perspectives": "Two perspectives",
+      "title": "New debate",
       "topic": "Topic",
-      "yourMediator": "Your mediator",
-      "middle": "Find a place in the middle"
-    },
-    "overlay": {
-      "resolutionTag": "Resolution",
-      "closeAria": "Close AI response",
-      "eyebrow": "{persona} mediator",
-      "processingResolution": "Finding your middle ground",
-      "processingComment": "Listening to both sides",
-      "subtitleVerdict": "DUONEAR AI is preparing the final verdict.",
-      "subtitleRequester": "{name} invited DUONEAR AI into the discussion.",
-      "subtitleDefault": "DUONEAR is reading both perspectives.",
-      "doneResolution": "A calmer place to meet in the middle.",
-      "doneComment": "Here is what DUONEAR heard.",
-      "disclaimer": "● AI responses can make mistakes"
+      "mediator": "Mediator"
     },
     "message": {
-      "someone": "Someone",
-      "strongerArgument": "Stronger argument",
+      "strongerArgument": "The stronger argument",
       "facts": "Facts",
       "perspectives": "Perspectives",
-      "commonGround": "Common ground"
+      "commonGround": "Common ground",
+      "mediator": "What the AI says",
+      "verdict": "Final verdict",
+      "disclaimer": "The AI can be wrong. You know each other best."
     },
     "errors": {
       "notAuthenticated": "Your session has expired. Please sign in again.",
@@ -1039,36 +949,29 @@
       "aiFailed": "The AI couldn't respond. Please try again.",
       "network": "Connection problem. Check your internet and try again.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "thinking": {
+      "comment": "The AI is reading both sides...",
+      "invited": "{name} called in the AI. One moment...",
+      "verdict": "The AI is working on the final verdict..."
     }
   },
   "qna": {
-    "notConnected": {
-      "title": "Not connected yet",
-      "description": "Connect with your partner first to start using Q&A together."
-    },
     "menu": {
-      "title": "Q&A",
-      "subtitle": "A little closer",
-      "activeEyebrow": "Session in progress",
-      "waitingTitle": "Your partner is waiting :)",
-      "continueTitle": "Let's continue this conversation.",
-      "waitingBody": "It's your turn to answer now.",
-      "continueBody": "One of you already started a Q&A session. Let's continue.",
-      "continueCta": "Continue session",
-      "historyHint": "Conversations you've started",
-      "categoryHint": "Pick something to talk about together",
-      "tabCategories": "Categories",
+      "title": "Questions",
+      "subtitle": "One question, two answers. They open once you have both answered.",
+      "waitingTitle": "{name} has answered",
+      "continueTitle": "There is a question still open",
+      "waitingBody": "It's your turn. After that, both answers open together.",
+      "continueBody": "Finish this one before you start another.",
+      "continueCta": "Open question",
+      "tabCategories": "New question",
       "tabHistory": "History"
     },
     "session": {
-      "eyebrow": "Q&A",
-      "title": "Answer anything.",
-      "backAria": "Back to Q&A",
-      "endedEyebrow": "Session over",
-      "endedTitle": "This session has ended.",
-      "endedBody": "There's no conversation in progress. You can go back to Q&A and pick something you'd like to talk about.",
-      "backCta": "Back to Q&A",
-      "preparing": "Preparing session"
+      "endedTitle": "No question is open",
+      "endedBody": "Pick a new topic to start, or look back at your old answers in the history.",
+      "backCta": "Pick another topic"
     },
     "categories": {
       "love_and_us": {
@@ -1093,45 +996,30 @@
       }
     },
     "picker": {
-      "groupLabel": "Choose a category",
-      "previous": "Previous category",
-      "next": "Next category",
-      "select": "Choose {name}",
-      "swipeHint": "Swipe to change",
-      "tapToStart": "Tap to start"
+      "preparing": "Finding a question..."
     },
     "card": {
-      "shuffling": "Shuffling the question",
-      "change": "Change",
-      "rerollExhausted": "No more questions in this category. You can't reroll again."
+      "change": "Another question",
+      "rerollExhausted": "There are no other questions left in this topic."
     },
     "answer": {
       "mine": "Your answer",
-      "syncing": "Syncing your answers...",
-      "waitingPartner": "Waiting for your partner to answer...",
-      "privacy": "Private until you both answer",
+      "waitingPartner": "Now it's up to {name}.",
+      "privacy": "Hidden until you have both answered.",
       "placeholder": "Write what you're thinking...",
-      "partnerAnswered": "Your partner has answered. Answer now to see their response.",
-      "submit": "Submit answer"
+      "partnerAnswered": "{name} has answered. The answer opens once you have answered too.",
+      "submit": "Submit answer",
+      "partnerThinking": "{name} hasn't answered yet."
     },
     "reveal": {
-      "loading": "Loading answers",
-      "myAnswer": "Your answer",
-      "meBadge": "You",
-      "partnerAnswer": "Your partner's answer",
-      "partnerBadge": "Partner",
-      "newQuestion": "New question",
-      "close": "Close"
+      "newQuestion": "New question"
     },
     "history": {
-      "emptyTitle": "No stories yet",
-      "emptyDescription": "Answers from your conversations will be saved here.",
-      "me": "You",
-      "partner": "Partner",
-      "deleteAria": "Delete session",
+      "emptyTitle": "No answers yet",
+      "emptyDescription": "Questions you have both answered show up here.",
       "delete": "Delete",
-      "previousPage": "Previous page",
-      "nextPage": "Next page"
+      "deleteTitle": "Delete this question?",
+      "deleteBody": "Both of your answers are deleted too. This can't be undone."
     },
     "errors": {
       "notAuthenticated": "Your session has expired. Please sign in again.",
@@ -1227,8 +1115,6 @@
     "duonearGivesYouMoreRoomForTheMomentsThatMatter": "DUONEAR gives you more room for the moments that matter.",
     "privateForTwo": "Private for two",
     "close": "Close",
-    "youAreNotConnectedWithAPartnerYet": "You are not connected with a partner yet.",
-    "drawGuessAndGrowYourChemistry": "Draw, guess, and grow your chemistry",
     "backToDashboard": "Back to dashboard",
     "back": "Back",
     "chooseYourPlan": "Choose your plan",
@@ -1258,55 +1144,15 @@
     "description": "Description",
     "time": "Time",
     "cancel": "Cancel",
-    "creating": "Creating...",
     "processing": "Processing...",
     "download": "Download",
     "share": "Share",
-    "preparingFinalVerdict": "Preparing final verdict",
-    "aiIsAnalyzing": "AI is analyzing",
-    "correctGuesses": "Correct guesses",
-    "viewAchievementCard": "View achievement card",
-    "achievementCard": "Achievement card",
-    "correctGuesses2": "correct guesses",
-    "madeWithDuonear2": "made with duonear",
-    "shareYourChemistry": "Share your chemistry",
     "clue": "Clue",
-    "oneMoreLetterWillBeRevealedAfter30Seconds": "One more letter will be revealed after 30 seconds.",
-    "allCluesAreRevealed": "All clues are revealed.",
     "you": "You",
-    "isChoosingAWord": "is choosing a word...",
     "round": "Round",
     "draw": "Draw:",
-    "youAreDrawing": "You are drawing",
-    "finished": "Finished",
-    "timeIsUp": "Time is up",
-    "theAnswer": "The answer:",
-    "youHaveSolvedAllTheWordsStayTunedForNewOnes": "🎉 You have solved all the words! Stay tuned for new ones.",
-    "endGame": "End game",
     "guesses": "Guesses",
-    "guessTheDrawing": "Guess the drawing...",
-    "notQuiteRightTryAgain": "Not quite right. Try again! 💪",
-    "thisRoundHasEnded": "This round has ended.",
-    "failedToSubmitYourGuessTryAgain": "Failed to submit your guess. Try again.",
-    "yourPartnerIsGuessingYourDrawing": "Your partner is guessing your drawing...",
-    "noGuessesYet": "No guesses yet.",
-    "takeTurnsDrawingAndGuessing": "Take turns drawing and guessing",
-    "eachCorrectGuessAdds": "Each correct guess adds",
-    "forBothOfYou": "for both of you.",
     "of": "of",
-    "yourPartnerMustJoinBeforeYouCanPlay": "Your partner must join before you can play.",
-    "startGame": "Start game",
-    "failedToStartTheGameTryAgain": "Failed to start the game. Try again.",
-    "correctGuess": "Correct guess",
-    "correctGuess2": "Correct guess",
-    "gotItRight": "got it right!",
-    "theAnswerIs": "The answer is",
-    "points": "Points",
-    "viewDrawing": "View drawing",
-    "yourTurnToDraw": "Your turn to draw",
-    "chooseAWord": "Choose a word",
-    "yourPartnerCannotSeeTheseChoicesThe60SecondTimerStartsWhenYouChoose": "Your partner cannot see these choices. The 60-second timer starts when you choose.",
-    "failedToChooseAWordTryAgain": "Failed to choose a word. Try again.",
     "paymentSuccessful": "Payment successful 🎉",
     "isNowActiveForBothOfYou": "is now active for both of you.",
     "paymentExpired": "Payment expired.",
@@ -1453,21 +1299,15 @@
     "moodCheckIn": "Mood check-in",
     "shareCard": "Share card",
     "manageDuonearAccessAndSeeWhatIsAvailableForYourRelationship": "Manage DUONEAR access and see what is available for your relationship.",
-    "chooseAWordDraw": "Choose a word & draw",
-    "60SecondTimer": "60-second timer",
-    "partnerGuesses": "Partner guesses",
-    "ourChemistryOnDuonear": "Our chemistry on DUONEAR",
     "enterAValidPhoneNumberEG081234567890": "Enter a valid phone number, e.g. 081234567890",
     "savedTogether": "Saved together",
     "meetups": "Meetups",
     "mostFrequentMood2": "Most frequent mood",
     "start": "Start",
-    "middle": "Middle",
     "end": "End",
     "yourEmotionalRhythm": "Your emotional rhythm",
     "meetupsDistance": "Meetups & distance",
     "goalsSavings": "Goals & savings",
-    "yourPartner": "your partner",
     "visitsAndDistanceTraveled": "Visits and distance traveled",
     "thingsYouReBuildingTogether": "Things you're building together",
     "yourDigitalTimeTogether": "Your digital time together",
@@ -1476,13 +1316,9 @@
     "heart": "Heart",
     "star": "Star",
     "moon": "Moon",
-    "youLower": "you",
     "endsInDays": "Ends in {days, plural, one {# day} other {# days}}",
     "daysLeft": "{days, plural, one {# day} other {# days}} left",
     "payAmount": "Pay {price}",
-    "nextRound": "Next round ({name} draws)",
-    "isDrawing": "{name} is drawing",
-    "winnerGuess": "{name} guessed correctly! +20 Chemistry",
     "coupleGoalsCount": "{count, plural, one {# couple goal} other {# couple goals}}",
     "distanceTraveled": "{distance, number} km traveled",
     "moodCount": "{count, number} of {total, number} check-ins",
@@ -1503,9 +1339,7 @@
     "paymentErrorUnknown": "Payment could not be processed. Please try again.",
     "trialErrorUsed": "You have already used your trial.",
     "trialErrorUnknown": "Could not activate the trial. Please try again.",
-    "yourPartnerCapital": "Your partner",
     "partner": "Partner",
-    "wordProgress": "{remaining, number} of {total, number} words remaining",
     "moodHappy": "Happy",
     "moodNeutral": "Neutral",
     "moodSad": "Sad",
@@ -1519,11 +1353,7 @@
     "templateBloom": "Romantic, airy and softly layered",
     "templateNight": "Cinematic dark with subtle blue glow",
     "builtTogether": "Built together",
-    "screenTimeStreak": "Screen time & streak",
-    "drawDifficultyEasy": "Easy",
-    "drawDifficultyMedium": "Medium",
-    "drawDifficultyHard": "Hard",
-    "drawTotalChemistry": "Total Chemistry"
+    "screenTimeStreak": "Screen time & streak"
   },
   "countdown": {
     "title": "Countdown",
@@ -1592,5 +1422,100 @@
     "customColor": "Pick your own colour",
     "animation": "Animation",
     "animationHint": "A soft, slow glow"
+  },
+  "drawGuess": {
+    "title": "Draw and Guess",
+    "description": "Take turns drawing and guessing from afar.",
+    "alt": "The fluffy pink and blue characters",
+    "allSolved": "You have guessed every word. New ones are on the way.",
+    "lobby": {
+      "title": "One draws, the other guesses",
+      "howTo": "Pick a word and draw it in 60 seconds while {name} guesses. Make sure you both have this page open.",
+      "needsPartner": "This game takes two. Wait for your partner to join first.",
+      "start": "Start playing"
+    },
+    "chemistry": {
+      "title": "Your chemistry",
+      "guesses": "{count, plural, one {From # right guess.} other {From # right guesses.}} Every right guess adds 20 points.",
+      "share": "Share your chemistry",
+      "shareText": "Our chemistry on DUONEAR"
+    },
+    "words": {
+      "title": "Words you got",
+      "label": "Guessed",
+      "progress": "{solved, number} of {total, number}"
+    },
+    "picker": {
+      "title": "What will you draw?",
+      "description": "{name} can't see these. The 60 seconds start as soon as you choose."
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "game": {
+      "leave": "Back to the overview",
+      "round": "Round {number}",
+      "partnerDraws": "{name} is drawing",
+      "partnerChooses": "{name} is choosing a word",
+      "getReady": "Get ready to guess. The drawing appears here.",
+      "drawThis": "Draw: {word}",
+      "youDraw": "You are drawing",
+      "secondsLeft": "{count} seconds left"
+    },
+    "canvas": {
+      "label": "Drawing board",
+      "colors": "Colours",
+      "sizes": "Line width",
+      "clear": "Clear",
+      "color": {
+        "black": "Black",
+        "red": "Red",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "green": "Green",
+        "blue": "Blue",
+        "purple": "Purple",
+        "pink": "Pink"
+      },
+      "size": {
+        "thin": "Thin",
+        "medium": "Medium",
+        "thick": "Thick"
+      }
+    },
+    "clue": {
+      "title": "Clue",
+      "hidden": "Hidden letter",
+      "more": "Another letter opens soon.",
+      "all": "That's every letter you get."
+    },
+    "guesses": {
+      "wrong": "Not quite. Try again!",
+      "yours": "What is {name} drawing?",
+      "theirs": "{name} is guessing your drawing.",
+      "label": "Your guess",
+      "placeholder": "Guess the drawing...",
+      "send": "Send guess",
+      "closed": "This round is over.",
+      "list": "Guesses so far",
+      "theirsWrong": "Not that one!"
+    },
+    "result": {
+      "guessed": "{name} got it!",
+      "timeout": "Time's up",
+      "answer": "It was <b>{word}</b>",
+      "points": "+20 points. Your chemistry is now {total}.",
+      "next": "Next, {name} draws",
+      "end": "Stop playing"
+    },
+    "errors": {
+      "load": "The game couldn't load.",
+      "start": "The game couldn't start. Try again.",
+      "choose": "That word couldn't be picked. Try again.",
+      "guess": "Your guess wasn't sent. Try again.",
+      "next": "Something went wrong. Try again."
+    }
   }
 }

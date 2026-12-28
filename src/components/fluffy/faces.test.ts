@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ALONE, APART, DUETS, FACES, POKES, REST, REUNION } from './faces'
+import { ALONE, APART, DUETS, FACES, pickFace, POKES, REST, REUNION } from './faces'
 
 const poseKeys = Object.keys(REST)
 const extras = ['time', 'shake', 'talk', 'nod', 'puff', 'slow']
@@ -32,5 +32,10 @@ describe('fluffy faces', () => {
   // A character never repeats one of its last six moods, so it needs more.
   it('has enough moods to stay unpredictable', () => {
     expect(new Set(ALONE).size).toBeGreaterThan(8)
+  })
+
+  it('avoids recent moods, unless there is nothing else', () => {
+    expect(pickFace(['happy', 'laugh'], ['happy'])).toBe('laugh')
+    expect(pickFace(['happy'], ['happy', 'laugh'])).toBe('happy')
   })
 })
